@@ -1,40 +1,75 @@
+'use client';
 // app/page.tsx
+import { useEffect, useState } from 'react';
 import { NewsCard } from '@/components/cards/NewsCard';
+import { EphemerisCard } from '@/components/cards/EphemerisCard';
+import { PhotoOfDayCard } from '@/components/cards/PhotoOfDayCard';
+import type { FeedItem, NewsItem, GroupedNewsItem, EphemerisItem, PhotoOfDayItem } from '@/lib/types';
 
 export default function Home() {
+  const [items, setItems] = useState<FeedItem[] | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let mounted = true;
+    fetch('/api/feed')
+      .then((r) => r.json())
+      .then((data) => {
+        if (mounted) setItems(data.items ?? []);
+      })
+      .catch(() => setError('No se pudo cargar el feed.'));
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
   return (
     <div className='space-y-6'>
       <h2 className='text-2xl font-bold text-gray-800 dark:text-gray-200 mb-4'>Últimas Noticias (Feed Principal)</h2>
 
-      {/* Tarjeta 1: Noticia Agrupada y Destacada (Mejor Artículo) */}
-      <NewsCard
-        title='¡Bomba en el mercado! River Plate cerca de cerrar el fichaje de un central de élite'
-        aiSummary='La dirigencia de River avanzó a pasos agigantados por el defensor central, superando la oferta de clubes brasileños. El acuerdo se cerraría en las próximas 48 horas con el club europeo.'
-        sourceName='TyCSports'
-        publishedAt='Hace 10 minutos'
-        isGrouped={true}
-        groupCount={5}
-        isFeatured={true}
-      />
+      {!items && !error && <p className='text-sm text-gray-500'>Cargando noticias...</p>}
+      {error && <p className='text-sm text-red-600'>{error}</p>}
+      {items && items.length === 0 && <p className='text-sm text-gray-500'>Aún no hay noticias. Vuelve a intentarlo en unos minutos.</p>}
 
-      {/* Tarjeta 2: Noticia Simple (no agrupada) */}
-      <NewsCard
-        title='La joya de la Reserva que Gallardo sigue de cerca para la pretemporada'
-        aiSummary='El joven mediocampista ha destacado en las inferiores y se entrena con el plantel principal por primera vez. Su debut podría ser inminente en el próximo amistoso.'
-        sourceName='La Página Millonaria'
-        publishedAt='Hace 2 horas'
-        isGrouped={false}
-      />
-
-      {/* Tarjeta 3: Noticia Agrupada (Secundaria) */}
-      <NewsCard
-        title='El futuro incierto de Enzo Pérez: ¿Jugará su último superclásico?'
-        aiSummary='El contrato del capitán finaliza en diciembre y las negociaciones están en pausa. El cuerpo técnico lo quiere retener, pero el jugador analiza propuestas de retiro.'
-        sourceName='Olé'
-        publishedAt='Hace 5 horas'
-        isGrouped={true}
-        groupCount={3}
-      />
+      {items &&
+        items.map((item) => {
+          if (item.type === 'ephemeris') {
+            const eph = item as EphemerisItem;
+            return <EphemerisCard key={item.id} id={eph.id} title={eph.title} shortSummary={eph.shortSummary} />;
+          }
+          if (item.type === 'photo_of_day') {
+            const ph = item as PhotoOfDayItem;
+            return <PhotoOfDayCard key={item.id} imageUrl={ph.imageUrl} caption={ph.caption} originalPostUrl={ph.originalPostUrl} />;
+          }
+          if (item.type === 'news_group') {
+            const group = item as GroupedNewsItem;
+            return (
+              <NewsCard
+                key={item.id}
+                id={group.id}
+                title={group.title}
+                aiSummary={group.aiSummary}
+                sourceName={group.articles[0]?.source.name ?? 'Varias fuentes'}
+                publishedAt={new Date(group.createdAt).toLocaleString()}
+                isGrouped={true}
+                groupCount={group.totalSources}
+                isFeatured={group.featuredArticleId === group.articles[0]?.id}
+              />
+            );
+          }
+          const news = item as NewsItem;
+          return (
+            <NewsCard
+              key={item.id}
+              id={news.id}
+              title={news.title}
+              aiSummary={news.aiSummary}
+              sourceName={news.source.name}
+              publishedAt={new Date(news.publishedAt).toLocaleString()}
+              isGrouped={false}
+            />
+          );
+        })}
     </div>
   );
 }
