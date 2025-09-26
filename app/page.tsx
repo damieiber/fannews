@@ -27,7 +27,18 @@ export default function Home() {
     <div className='space-y-6'>
       <h2 className='text-2xl font-bold text-gray-800 dark:text-gray-200 mb-4'>Últimas Noticias (Feed Principal)</h2>
 
-      {!items && !error && <p className='text-sm text-gray-500'>Cargando noticias...</p>}
+      {!items && !error && (
+        <div className='grid gap-4'>
+          {[...Array(4)].map((_, i) => (
+            <div key={i} className='rounded-xl border border-gray-200 dark:border-gray-800 p-4 animate-pulse bg-white/40 dark:bg-gray-900/40'>
+              <div className='h-4 w-32 bg-gray-200 dark:bg-gray-800 rounded mb-3' />
+              <div className='h-5 w-3/4 bg-gray-200 dark:bg-gray-800 rounded mb-2' />
+              <div className='h-4 w-5/6 bg-gray-200 dark:bg-gray-800 rounded mb-6' />
+              <div className='h-3 w-24 bg-gray-200 dark:bg-gray-800 rounded' />
+            </div>
+          ))}
+        </div>
+      )}
       {error && <p className='text-sm text-red-600'>{error}</p>}
       {items && items.length === 0 && <p className='text-sm text-gray-500'>Aún no hay noticias. Vuelve a intentarlo en unos minutos.</p>}
 

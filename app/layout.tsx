@@ -19,8 +19,7 @@ export default function RootLayout({
   return (
     <html lang='es'>
       <body className={inter.className}>
-        <div className='min-h-screen flex flex-col items-center bg-gray-50 dark:bg-gray-900'>
-          {/* max-w-4xl: Contenedor centrado para que se vea bien en desktop [cite: 161] */}
+        <div className='min-h-screen flex flex-col items-center bg-gradient-to-b from-red-50 via-white to-gray-50 dark:from-gray-950 dark:via-gray-900 dark:to-gray-950'>
           <div className='w-full max-w-4xl'>
             <Header />
             <main className='flex-grow p-4'>
