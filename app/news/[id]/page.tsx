@@ -2,8 +2,9 @@ import { notFound } from 'next/navigation';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { findNewsOrGroupById } from '@/lib/mockFeed';
 
-export default async function NewsDetail({ params }: { params: { id: string } }) {
-  const found = findNewsOrGroupById(params.id);
+export default async function NewsDetail({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const found = findNewsOrGroupById(id);
   if (!found) return notFound();
 
   if (found.type === 'news_group') {

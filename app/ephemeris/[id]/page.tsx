@@ -2,8 +2,9 @@ import { notFound } from 'next/navigation';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { findEphemerisById } from '@/lib/mockFeed';
 
-export default async function EphemerisDetail({ params }: { params: { id: string } }) {
-  const item = findEphemerisById(params.id);
+export default async function EphemerisDetail({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const item = findEphemerisById(id);
   if (!item) return notFound();
 
   return (
