@@ -1,5 +1,3 @@
-#!/usr/bin/env node
-
 require('dotenv').config({ path: '.env.local' });
 
 async function testGeminiAPI() {
@@ -101,11 +99,6 @@ async function testGeminiAPI() {
   }
 
   console.log('🎉 Gemini API testing completed!');
-  console.log('\nNext steps:');
-  console.log('1. Configure Supabase: supabase db push');
-  console.log('2. Initialize database: npm run init-db');
-  console.log('3. Run application: npm run dev');
-  console.log('4. Test ingestion: http://localhost:3000/api/ingest');
 }
 
 testGeminiAPI().catch(console.error);
