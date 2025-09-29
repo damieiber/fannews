@@ -20,9 +20,9 @@ export default function RootLayout({
     <html lang='es'>
       <body className={inter.className}>
         <div className='min-h-screen flex flex-col items-center bg-gradient-to-b from-red-50 via-white to-gray-50 dark:from-gray-950 dark:via-gray-900 dark:to-gray-950'>
-          <div className='w-full max-w-4xl'>
-            <Header />
-            <main className='flex-grow p-4'>
+          <Header />
+          <div className='w-full max-w-4xl flex-grow p-4'>
+            <main>
               {children} {/* Aquí se renderizarán las páginas (como page.tsx) */}
             </main>
           </div>
