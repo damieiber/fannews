@@ -41,3 +41,62 @@ export async function getOrCreateTeamId(teamKey: string): Promise<string> {
 
   return newTeam!.id;
 }
+
+interface OriginalArticleLink {
+  url: string;
+  source_name: string;
+  title: string;
+}
+
+export async function saveThemedArticle(
+  title: string,
+  summary: string,
+  teamId: string,
+  originalArticles: OriginalArticleLink[]
+): Promise<void> {
+  console.log(`Saving themed article to database: "${title}"`);
+
+  // Step 1: Insert the main themed article
+  const { data: themedArticle, error: themedArticleError } = await supabase
+    .from('themed_articles')
+    .insert({
+      title,
+      summary,
+      team_id: teamId,
+      published_at: new Date().toISOString(),
+    })
+    .select('id')
+    .single();
+
+  if (themedArticleError) {
+    console.error('Error saving themed article:', themedArticleError);
+    throw themedArticleError;
+  }
+
+  const themedArticleId = themedArticle.id;
+  console.log(`Themed article saved with ID: ${themedArticleId}`);
+
+  // Step 2: Prepare the links to the original articles
+  const linksToInsert = originalArticles.map(article => ({
+    themed_article_id: themedArticleId,
+    url: article.url,
+    source_name: article.source_name,
+    title: article.title,
+  }));
+
+  // Step 3: Insert all the original article links
+  const { error: linksError } = await supabase
+    .from('original_article_links')
+    .insert(linksToInsert);
+
+  if (linksError) {
+    // If this fails, we have an orphaned themed_article.
+    // For a more robust system, this should be a transaction or an RPC call.
+    console.error('Error saving original article links:', linksError);
+    // We might want to delete the orphaned themed_article here as a cleanup step.
+    // await supabase.from('themed_articles').delete().eq('id', themedArticleId);
+    throw linksError;
+  }
+
+  console.log(`Successfully saved ${linksToInsert.length} original article links for "${title}".`);
+}
