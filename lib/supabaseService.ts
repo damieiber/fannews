@@ -27,38 +27,10 @@ export async function getOrCreateTeamId(teamKey: string): Promise<string> {
     throw selectError;
   }
 
-  // If team not found, create it. For MVP, we assume 'soccer' sport exists.
-  // In a more robust system, we'd also get or create the sport_id.
-  const { data: sport, error: sportError } = await supabase
-    .from('sports')
-    .select('id')
-    .eq('key', 'soccer') // Assuming 'soccer' is the default sport for River Plate
-    .single();
-
-  let sportId: string;
-  if (sport) {
-    sportId = sport.id;
-  } else if (sportError && sportError.code !== 'PGRST116') {
-    console.error('Error fetching sport:', sportError);
-    throw sportError;
-  } else {
-    // If 'soccer' sport doesn't exist, create it
-    const { data: newSport, error: insertSportError } = await supabase
-      .from('sports')
-      .insert({ id: uuidv4(), key: 'soccer' })
-      .select('id')
-      .single();
-
-    if (insertSportError) {
-      console.error('Error inserting new sport:', insertSportError);
-      throw insertSportError;
-    }
-    sportId = newSport!.id;
-  }
-
+  // If team not found, create it.
   const { data: newTeam, error: insertError } = await supabase
     .from('teams')
-    .insert({ id: uuidv4(), key: teamKey, sport_id: sportId })
+    .insert({ id: uuidv4(), key: teamKey })
     .select('id')
     .single();
 
