@@ -1,36 +1,9 @@
 import { NextResponse } from 'next/server';
 import { NewsItem } from '@/lib/types';
-import { extractNewsDataFromHtml } from '@/lib/aiService';
-import { promises as fs } from 'fs';
-import path from 'path';
-
-// This is the same data handling logic from the file I just deleted.
-const dataPath = path.join(process.cwd(), 'lib', 'data.json');
-
-async function readData(): Promise<NewsItem[]> {
-  try {
-    const fileContent = await fs.readFile(dataPath, 'utf-8');
-    if (!fileContent.trim() || fileContent.trim() === '[]') {
-      return [];
-    }
-    return JSON.parse(fileContent);
-  } catch (error) {
-    if (error.code === 'ENOENT') {
-      return [];
-    }
-    console.error('Error reading data.json:', error);
-    throw error;
-  }
-}
-
-async function writeData(data: NewsItem[]): Promise<void> {
-  try {
-    await fs.writeFile(dataPath, JSON.stringify(data, null, 2), 'utf-8');
-  } catch (error) {
-    console.error('Error writing to data.json:', error);
-    throw error;
-  }
-}
+import { getSummary } from '@/lib/aiService';
+import { extractTitleAndContent } from '@/lib/htmlProcessor';
+import { supabase, getOrCreateTeamId } from '@/lib/supabaseService';
+import { v4 as uuidv4 } from 'uuid';
 
 
 export async function POST(request: Request) {
@@ -53,40 +26,56 @@ export async function POST(request: Request) {
     }
     const html = await response.text();
 
-    // 2. Extract data using AI
-    const extractedData = await extractNewsDataFromHtml(html);
+    // 2. Extract title and content from HTML
+    const { title: extractedTitle, content: extractedContent } = extractTitleAndContent(html);
 
-    if (!extractedData.title || !extractedData.summary) {
-      throw new Error('Failed to extract data from HTML.');
+    if (!extractedTitle || !extractedContent) {
+      throw new Error('Failed to extract title or content from HTML.');
     }
 
-    // 3. Read existing data and add the new item
-    const existingNews = await readData();
-    const existingUrls = new Set(existingNews.map((item) => item.originalUrl));
+    // 3. Generate AI summary
+    const aiSummary = await getSummary(extractedTitle, extractedContent);
 
-    if (existingUrls.has(url)) {
+    // 4. Check for existing URL in Supabase
+    const { data: existingArticle, error: fetchError } = await supabase
+      .from('articles')
+      .select('id')
+      .eq('original_url', url)
+      .single();
+
+    if (fetchError && fetchError.code !== 'PGRST116') { // PGRST116 means no rows found
+      console.error('Error checking for existing article:', fetchError);
+      throw fetchError;
+    }
+
+    if (existingArticle) {
       return NextResponse.json({ message: 'URL already ingested' });
     }
 
-    const newItem: NewsItem = {
-      id: url,
-      type: 'news',
-      teamKey: 'river-plate',
-      createdAt: new Date().toISOString(),
-      title: extractedData.title,
-      aiSummary: extractedData.summary,
-      source: {
-        id: new URL(url).hostname.replace(/\./g, '-'),
-        name: extractedData.source || new URL(url).hostname,
-      },
-      publishedAt: new Date().toISOString(),
-      originalUrl: url,
-    };
+    // 5. Get or create team_id for 'river-plate'
+    const teamId = await getOrCreateTeamId('river-plate');
 
-    const combinedNews = [...existingNews, newItem];
-    await writeData(combinedNews);
+    // 6. Insert new item into Supabase
+    const { data: newArticle, error: insertError } = await supabase
+      .from('articles')
+      .insert({
+        id: uuidv4(),
+        title: extractedTitle,
+        summary_ai: aiSummary,
+        original_url: url,
+        source_name: new URL(url).hostname, // Use hostname as source name for now
+        published_at: new Date().toISOString(),
+        team_id: teamId,
+      })
+      .select()
+      .single();
 
-    return NextResponse.json({ message: `Successfully ingested ${url}`, item: newItem });
+    if (insertError) {
+      console.error('Error inserting new article:', insertError);
+      throw insertError;
+    }
+
+    return NextResponse.json({ message: `Successfully ingested ${url}`, item: newArticle });
 
   } catch (error) {
     console.error('Ingest failed:', error);

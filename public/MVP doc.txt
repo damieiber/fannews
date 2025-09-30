@@ -1,234 +1,258 @@
-Documento de VisiÛn, Requisitos y ConstrucciÛn - AI-Powered Fan Hub (VersiÛn Maestra)
+Documento de Visi√≥n, Requisitos y Construcci√≥n - AI-Powered Fan Hub (Versi√≥n Maestra)
 
-Parte 1: Resumen Ejecutivo, Problema, SoluciÛn, Modelo de Negocio y MonetizaciÛn
+Parte 1: Resumen Ejecutivo, Problema, Soluci√≥n, Modelo de Negocio y Monetizaci√≥n
 1.1. Resumen Ejecutivo
-Este proyecto consiste en desarrollar "AI-Powered Fan Hub", una plataforma que resuelve la sobrecarga de informaciÛn para los fan·ticos del deporte. La soluciÛn ofrece un feed de noticias e insights hiper-personalizado, usando IA para agregar, resumir, curar y jerarquizar contenido. El MVP se centrar· en un ˙nico nicho de alto valor (hinchas de River Plate) para validar la tecnologÌa y el modelo de negocio, con un diseÒo que permite la escalabilidad a otros clubes, deportes y eventos.
+Este proyecto consiste en desarrollar "AI-Powered Fan Hub", una plataforma que resuelve la sobrecarga de informaci√≥n para los fan√°ticos del deporte. La soluci√≥n ofrece un feed de noticias e insights hiper-personalizado, usando IA para agregar, resumir, curar y jerarquizar contenido. El MVP se centrar√° en un √∫nico nicho de alto valor (hinchas de River Plate) para validar la tecnolog√≠a y el modelo de negocio, con un dise√±o que permite la escalabilidad a otros clubes, deportes y eventos.
 1.2. El Problema
-Los fan·ticos deportivos apasionados pierden tiempo y energÌa navegando por un ecosistema de medios fragmentado, lleno de contenido repetitivo, muros de pago y clickbait. No existe una soluciÛn que centralice la informaciÛn y, m·s importante a˙n, la cure de forma inteligente para ofrecer solo los insights de mayor calidad.
-1.3. La SoluciÛn Propuesta
-Crearemos una plataforma centralizada que act˙a como el "hub definitivo" para el hincha. La plataforma ofrecer·:
-* AgregaciÛn Inteligente: Recopila noticias de una amplia gama de fuentes (nacionales, internacionales, blogs, etc.).
-* CuraciÛn y JerarquizaciÛn por IA: Utiliza IA para eliminar duplicados, agrupar noticias sobre el mismo tema, traducir artÌculos y generar res˙menes concisos. Adem·s, la IA evaluar· y destacar· el artÌculo m·s completo sobre un mismo tema dentro de un grupo.
-* Hiper-PersonalizaciÛn: Permite a los usuarios no solo seguir a su equipo, sino tambiÈn personalizar su feed con temas de interÈs especÌficos (ej. "Modo Rival", jugadores especÌficos, rumores de mercado, etc. - funcionalidad post-MVP).
-* Contenido de Engagement Diario: Ofrece contenido variado como efemÈrides con detalles generados por IA y fotos del dÌa, para fomentar el h·bito de uso y una conexiÛn emocional.
-* Experiencia Emocional: La interfaz de usuario (UI) se adaptar· visualmente a los colores y la identidad del club del usuario, creando una conexiÛn personal.
-1.4. Modelo de Negocio y MonetizaciÛn
-La plataforma operar· bajo un modelo Freemium:
-* VersiÛn Gratuita: Ofrecer· el feed b·sico con noticias resumidas y agrupadas, mostrando el artÌculo m·s completo, contenido de engagement diario (efemÈrides, foto del dÌa) y la experiencia personalizada para un equipo. El objetivo es atraer un gran volumen de usuarios y demostrar el valor principal.
-* VersiÛn Premium (SuscripciÛn): Desbloquear· funciones avanzadas que aÒadir·n un valor superior para el fan·tico m·s exigente. Esto incluir·:
-* "Modo Rival": Acceso a noticias curadas y an·lisis de los equipos competidores.
-* An·lisis avanzados de datos y estadÌsticas por IA.
-* PersonalizaciÛn visual extendida y tem·tica.
-* Acceso a mÛdulos de eventos especiales (ej. Copa del Mundo, Champions League).
-* Motor de personalizaciÛn explÌcita (selecciÛn de categorÌas de interÈs, feedback "pulgar arriba/abajo" estilo Netflix).
-* (Potencialmente) Res˙menes con validaciÛn de doble IA para m·xima precisiÛn.
+Los fan√°ticos deportivos apasionados pierden tiempo y energ√≠a navegando por un ecosistema de medios fragmentado, lleno de contenido repetitivo, muros de pago y clickbait. No existe una soluci√≥n que centralice la informaci√≥n y, m√°s importante a√∫n, la cure de forma inteligente para ofrecer solo los insights de mayor calidad.
+1.3. La Soluci√≥n Propuesta
+Crearemos una plataforma centralizada que act√∫a como el "hub definitivo" para el hincha. La plataforma ofrecer√°:
+* Agregaci√≥n Inteligente: Recopila noticias de una amplia gama de fuentes (nacionales, internacionales, blogs, etc.).
+* Curaci√≥n y Jerarquizaci√≥n por IA: Utiliza IA para eliminar duplicados, agrupar noticias sobre el mismo tema, traducir art√≠culos y generar res√∫menes concisos. Adem√°s, la IA evaluar√° y destacar√° el art√≠culo m√°s completo sobre un mismo tema dentro de un grupo.
+* Hiper-Personalizaci√≥n: Permite a los usuarios no solo seguir a su equipo, sino tambi√©n personalizar su feed con temas de inter√©s espec√≠ficos (ej. "Modo Rival", jugadores espec√≠ficos, rumores de mercado, etc. - funcionalidad post-MVP).
+* Contenido de Engagement Diario: Ofrece contenido variado como efem√©rides con detalles generados por IA y fotos del d√≠a, para fomentar el h√°bito de uso y una conexi√≥n emocional.
+* Experiencia Emocional: La interfaz de usuario (UI) se adaptar√° visualmente a los colores y la identidad del club del usuario, creando una conexi√≥n personal.
+1.4. Modelo de Negocio y Monetizaci√≥n
+La plataforma operar√° bajo un modelo Freemium:
+* Versi√≥n Gratuita: Ofrecer√° el feed b√°sico con noticias resumidas y agrupadas, mostrando el art√≠culo m√°s completo, contenido de engagement diario (efem√©rides, foto del d√≠a) y la experiencia personalizada para un equipo. El objetivo es atraer un gran volumen de usuarios y demostrar el valor principal.
+* Versi√≥n Premium (Suscripci√≥n): Desbloquear√° funciones avanzadas que a√±adir√°n un valor superior para el fan√°tico m√°s exigente. Esto incluir√°:
+* "Modo Rival": Acceso a noticias curadas y an√°lisis de los equipos competidores.
+* An√°lisis avanzados de datos y estad√≠sticas por IA.
+* Personalizaci√≥n visual extendida y tem√°tica.
+* Acceso a m√≥dulos de eventos especiales (ej. Copa del Mundo, Champions League).
+* Motor de personalizaci√≥n expl√≠cita (selecci√≥n de categor√≠as de inter√©s, feedback "pulgar arriba/abajo" estilo Netflix).
+* (Potencialmente) Res√∫menes con validaci√≥n de doble IA para m√°xima precisi√≥n.
 
-Parte 2: Requisitos del Producto MÌnimo Viable (MVP) Post-Refinamiento
-Epic 1: FundaciÛn y Experiencia del Hincha de River Plate
-Este Epic cubre todas las funcionalidades necesarias para lanzar una primera versiÛn del producto, enfocada 100% en el nicho de River Plate para validar las hipÛtesis clave de valor y usabilidad.
-Historia 1.1: ConfiguraciÛn del Sistema para Soportar M˙ltiples Deportes y Equipos
-* Tipo: TÈcnica (Enabler para escalabilidad futura)
-* Historia: Como desarrollador, necesito que la arquitectura de datos estÈ diseÒada desde el principio para soportar m˙ltiples deportes y equipos, de modo que en el futuro podamos expandir la plataforma a nuevos nichos (otros clubes, otros deportes) de forma r·pida y sin necesidad de rediseÒar la base de datos.
-* Criterios de AceptaciÛn (ACs):
+Parte 2: Requisitos del Producto M√≠nimo Viable (MVP) Post-Refinamiento
+Epic 1: Fundaci√≥n y Experiencia del Hincha de River Plate
+Este Epic cubre todas las funcionalidades necesarias para lanzar una primera versi√≥n del producto, enfocada 100% en el nicho de River Plate para validar las hip√≥tesis clave de valor y usabilidad.
+Historia 1.1: Configuraci√≥n del Sistema para Soportar M√∫ltiples Deportes y Equipos
+* Tipo: T√©cnica (Enabler para escalabilidad futura)
+* Historia: Como desarrollador, necesito que la arquitectura de datos est√© dise√±ada desde el principio para soportar m√∫ltiples deportes y equipos, de modo que en el futuro podamos expandir la plataforma a nuevos nichos (otros clubes, otros deportes) de forma r√°pida y sin necesidad de redise√±ar la base de datos.
+* Criterios de Aceptaci√≥n (ACs):
 1. AC1: En la base de datos, la tabla articles debe contener una columna team_id para asociar cada noticia con un equipo.
-2. AC2: La tabla teams debe contener id, un campo key (ej. 'river-plate'), y una clave for·nea sport_id que la vincule con su deporte correspondiente. El key debe ser un identificador ˙nico y program·tico en inglÈs.
-3. AC3: El cÛdigo encargado de recopilar noticias (ingestion_service) debe asignar correctamente el team_id al guardar nuevos artÌculos.
-4. AC4: El cÛdigo que muestra las noticias (feed_service) debe filtrar los artÌculos por team_id (en el MVP, siempre el de River Plate).
-5. AC5: No debe haber ninguna opciÛn visible en la interfaz para que el usuario seleccione equipo o deporte. La experiencia debe ser 100% de River Plate por defecto.
-6. AC6: Debe existir una tabla sports que contenga, como mÌnimo, un id y un campo key (ej. 'soccer'). El valor key debe ser un identificador ˙nico y program·tico en inglÈs.
-7. AC7: El nombre visible para el usuario (ej. "F˙tbol") NO se almacenar· en la tabla sports. La traducciÛn del key ('soccer' a "F˙tbol") se gestionar· en la capa de presentaciÛn.
-Historia 1.2: Ingesta de Contenido B·sico y GestiÛn de Salud de Fuentes
-* Tipo: TÈcnica (Backend)
-* Historia: Como sistema, necesito poder conectarme de forma periÛdica a una lista predefinida de fuentes de noticias (blogs, portales, etc.) para recopilar, procesar y almacenar nuevos artÌculos relevantes para los equipos configurados, y gestionar de forma inteligente la fiabilidad de esas fuentes.
-* Criterios de AceptaciÛn (ACs):
+2. AC2: La tabla teams debe contener id, un campo key (ej. 'river-plate'), y una clave for√°nea sport_id que la vincule con su deporte correspondiente. El key debe ser un identificador √∫nico y program√°tico en ingl√©s.
+3. AC3: El c√≥digo encargado de recopilar noticias (ingestion_service) debe asignar correctamente el team_id al guardar nuevos art√≠culos.
+4. AC4: El c√≥digo que muestra las noticias (feed_service) debe filtrar los art√≠culos por team_id (en el MVP, siempre el de River Plate).
+5. AC5: No debe haber ninguna opci√≥n visible en la interfaz para que el usuario seleccione equipo o deporte. La experiencia debe ser 100% de River Plate por defecto.
+6. AC6: Debe existir una tabla sports que contenga, como m√≠nimo, un id y un campo key (ej. 'soccer'). El valor key debe ser un identificador √∫nico y program√°tico en ingl√©s.
+7. AC7: El nombre visible para el usuario (ej. "F√∫tbol") NO se almacenar√° en la tabla sports. La traducci√≥n del key ('soccer' a "F√∫tbol") se gestionar√° en la capa de presentaci√≥n.
+Historia 1.2: Ingesta de Contenido B√°sico y Gesti√≥n de Salud de Fuentes
+* Tipo: T√©cnica (Backend)
+* Historia: Como sistema, necesito poder conectarme de forma peri√≥dica a una lista predefinida de fuentes de noticias (blogs, portales, etc.) para recopilar, procesar y almacenar nuevos art√≠culos relevantes para los equipos configurados, y gestionar de forma inteligente la fiabilidad de esas fuentes.
+* Criterios de Aceptaci√≥n (ACs):
 1. AC1: El sistema debe ser capaz de procesar una lista configurable de fuentes (para el MVP, 15-20 fuentes para River Plate).
-2. AC2: Por cada artÌculo nuevo encontrado, el sistema debe extraer y guardar la siguiente informaciÛn mÌnima: tÌtulo, URL del artÌculo original, un breve resumen o descripciÛn (si est· disponible), fecha de publicaciÛn y la fuente de origen.
-3. AC3: Antes de guardar un nuevo artÌculo, el sistema debe verificar que la URL del mismo no exista ya en la base de datos para evitar duplicados exactos.
-4. AC4: El proceso de ingesta de noticias debe ejecutarse autom·ticamente de forma programada (ej. cada 30 minutos) sin necesidad de intervenciÛn manual.
-5. AC5: El sistema debe implementar una polÌtica de retenciÛn de datos configurable, con un valor por defecto de 30 dÌas. Los artÌculos m·s antiguos que este perÌodo se eliminar·n autom·ticamente para controlar el crecimiento y los costos de la base de datos.
-6. AC6 (Nuevo): El sistema implementar· un mecanismo de salud de fuentes. Cada fuente tendr· un estado (active, quarantined) y un contador de fallos consecutivos (consecutive_failures).
-7. AC7 (Nuevo): Si una fuente falla consecutivamente un n˙mero configurable de veces (ej. 20), su estado cambiar· autom·ticamente a quarantined y se enviar· una alerta.
-8. AC8 (Nuevo): Se configurar·n dos servicios de ingesta: uno de alta frecuencia (ej. cada 30 min) para fuentes active, y uno de baja frecuencia (ej. una vez al dÌa) para re-verificar las fuentes en quarantined. Si una fuente en cuarentena vuelve a funcionar, su estado regresar· autom·ticamente a active y se resetear· su contador de fallos.
-Historia 1.3: VisualizaciÛn del Feed B·sico
+2. AC2: Por cada art√≠culo nuevo encontrado, el sistema debe extraer y guardar la siguiente informaci√≥n m√≠nima: t√≠tulo, URL del art√≠culo original, un breve resumen o descripci√≥n (si est√° disponible), fecha de publicaci√≥n y la fuente de origen.
+3. AC3: Antes de guardar un nuevo art√≠culo, el sistema debe verificar que la URL del mismo no exista ya en la base de datos para evitar duplicados exactos.
+4. AC4: El proceso de ingesta de noticias debe ejecutarse autom√°ticamente de forma programada (ej. cada 30 minutos) sin necesidad de intervenci√≥n manual.
+5. AC5: El sistema debe implementar una pol√≠tica de retenci√≥n de datos configurable, con un valor por defecto de 30 d√≠as. Los art√≠culos m√°s antiguos que este per√≠odo se eliminar√°n autom√°ticamente para controlar el crecimiento y los costos de la base de datos.
+6. AC6 (Nuevo): El sistema implementar√° un mecanismo de salud de fuentes. Cada fuente tendr√° un estado (active, quarantined) y un contador de fallos consecutivos (consecutive_failures).
+7. AC7 (Nuevo): Si una fuente falla consecutivamente un n√∫mero configurable de veces (ej. 20), su estado cambiar√° autom√°ticamente a quarantined y se enviar√° una alerta.
+8. AC8 (Nuevo): Se configurar√°n dos servicios de ingesta: uno de alta frecuencia (ej. cada 30 min) para fuentes active, y uno de baja frecuencia (ej. una vez al d√≠a) para re-verificar las fuentes en quarantined. Si una fuente en cuarentena vuelve a funcionar, su estado regresar√° autom√°ticamente a active y se resetear√° su contador de fallos.
+Historia 1.3: Visualizaci√≥n del Feed B√°sico
 * Tipo: Funcional (Frontend/UI)
-* Historia: Como un hincha de River, quiero ver un feed de noticias claro y ordenado cronolÛgicamente, para poder ponerme al dÌa r·pidamente con todo lo que se publica sobre mi equipo en un solo lugar.
-* Criterios de AceptaciÛn (ACs):
-1. AC1: La pantalla principal de la aplicaciÛn debe mostrar una lista de los artÌculos almacenados en la base de datos (recopilados por la Historia 1.2).
-2. AC2: Los artÌculos en el feed deben estar ordenados por fecha de publicaciÛn, mostrando siempre el m·s reciente primero.
-3. AC3: Cada "tarjeta" de noticia en el feed debe mostrar, como mÌnimo: el tÌtulo del artÌculo, el nombre de la fuente (ej. "La P·gina Millonaria") y la fecha/hora de publicaciÛn.
-4. AC4: Al hacer clic en cualquier parte de la tarjeta de una noticia, el usuario debe ser redirigido al artÌculo original en la web de la fuente. El enlace debe abrirse en una nueva pestaÒa del navegador para no perder la aplicaciÛn.
-5. AC5: Mientras se cargan las noticias, la aplicaciÛn debe mostrar un indicador visual de carga (ej. un spinner o un texto "Cargando noticias...").
-6. AC6: Si por alguna razÛn no hay noticias para mostrar (ej. es la primera vez que se ejecuta el sistema), la pantalla no debe quedar en blanco, sino mostrar un mensaje claro como "A˙n no hay noticias. Vuelve a intentarlo en unos minutos".
-Historia 1.4a: Implementar Res˙menes por IA (MVP de la Capa de IA)
+* Historia: Como un hincha de River, quiero ver un feed de noticias claro y ordenado cronol√≥gicamente, para poder ponerme al d√≠a r√°pidamente con todo lo que se publica sobre mi equipo en un solo lugar.
+* Criterios de Aceptaci√≥n (ACs):
+1. AC1: La pantalla principal de la aplicaci√≥n debe mostrar una lista de los art√≠culos almacenados en la base de datos (recopilados por la Historia 1.2).
+2. AC2: Los art√≠culos en el feed deben estar ordenados por fecha de publicaci√≥n, mostrando siempre el m√°s reciente primero.
+3. AC3: Cada "tarjeta" de noticia en el feed debe mostrar, como m√≠nimo: el t√≠tulo del art√≠culo, el nombre de la fuente (ej. "La P√°gina Millonaria") y la fecha/hora de publicaci√≥n.
+4. AC4: Al hacer clic en cualquier parte de la tarjeta de una noticia, el usuario debe ser redirigido al art√≠culo original en la web de la fuente. El enlace debe abrirse en una nueva pesta√±a del navegador para no perder la aplicaci√≥n.
+5. AC5: Mientras se cargan las noticias, la aplicaci√≥n debe mostrar un indicador visual de carga (ej. un spinner o un texto "Cargando noticias...").
+6. AC6: Si por alguna raz√≥n no hay noticias para mostrar (ej. es la primera vez que se ejecuta el sistema), la pantalla no debe quedar en blanco, sino mostrar un mensaje claro como "A√∫n no hay noticias. Vuelve a intentarlo en unos minutos".
+Historia 1.4a: Implementar Res√∫menes por IA (MVP de la Capa de IA)
 * Tipo: Funcional (Backend + Frontend)
-* Historia: Como hincha ocupado, quiero que cada noticia en mi feed venga con un resumen conciso generado por IA para entender r·pidamente de quÈ trata, sin contenido malicioso.
-* Criterios de AceptaciÛn (ACs):
-1. AC1: El sistema generar· un resumen de IA de 2-3 frases para cada artÌculo recopilado, usando un prompt de "anclaje" (grounding) diseÒado para asegurar la fidelidad al texto original y minimizar alucinaciones.
-2. AC2 (Nuevo): Todas las respuestas de la IA deben pasar obligatoriamente por un "Pipeline de SanitizaciÛn" (usando librerÌas como DOMPurify) que elimine cualquier cÛdigo malicioso (XSS) o contenido malformado antes de ser guardadas en la base de datos.
-3. AC3: Este resumen generado por IA debe almacenarse en la base de datos junto con el artÌculo correspondiente.
+* Historia: Como hincha ocupado, quiero que cada noticia en mi feed venga con un resumen conciso generado por IA para entender r√°pidamente de qu√© trata, sin contenido malicioso.
+* Criterios de Aceptaci√≥n (ACs):
+1. AC1: El sistema generar√° un resumen de IA de 2-3 frases para cada art√≠culo recopilado, usando un prompt de "anclaje" (grounding) dise√±ado para asegurar la fidelidad al texto original y minimizar alucinaciones.
+2. AC2 (Nuevo): Todas las respuestas de la IA deben pasar obligatoriamente por un "Pipeline de Sanitizaci√≥n" (usando librer√≠as como DOMPurify) que elimine cualquier c√≥digo malicioso (XSS) o contenido malformado antes de ser guardadas en la base de datos.
+3. AC3: Este resumen generado por IA debe almacenarse en la base de datos junto con el art√≠culo correspondiente.
 4. AC4: La "tarjeta" de noticia en el feed (definida en la Historia 1.3) ahora debe mostrar este resumen de IA debajo del titular.
-Historia 1.4b: Implementar AgrupaciÛn Sem·ntica de Noticias
+Historia 1.4b: Implementar Agrupaci√≥n Sem√°ntica de Noticias
 * Tipo: Funcional (Backend + Frontend)
-* Historia: Como hincha ocupado, quiero que las noticias que hablan del mismo evento se agrupen en mi feed para no ver informaciÛn repetida y obtener una visiÛn consolidada.
-* Criterios de AceptaciÛn (ACs):
-1. AC1: El sistema debe usar tÈcnicas de IA (ej. embeddings vectoriales y pgvector en la base de datos) para identificar artÌculos que tratan sobre el mismo evento o noticia fundamental, aunque estÈn redactados de manera diferente por distintas fuentes.
-2. AC2: En el feed, en lugar de mostrar todas las noticias similares por separado, se debe mostrar una sola "tarjeta maestra" sobre el evento. Esta tarjeta debe tener una indicaciÛn visual de que agrupa varias fuentes (ej. un Ìcono que diga "+5 fuentes").
-3. AC3: Al hacer clic en esta tarjeta maestra, el usuario deberÌa poder expandirla para ver los enlaces a todos los artÌculos originales de las diferentes fuentes que cubrieron esa misma noticia.
-Historia 1.4c: Implementar JerarquizaciÛn del "Mejor ArtÌculo"
+* Historia: Como hincha ocupado, quiero que las noticias que hablan del mismo evento se agrupen en mi feed para no ver informaci√≥n repetida y obtener una visi√≥n consolidada.
+* Criterios de Aceptaci√≥n (ACs):
+1. AC1: El sistema debe usar t√©cnicas de IA (ej. embeddings vectoriales y pgvector en la base de datos) para identificar art√≠culos que tratan sobre el mismo evento o noticia fundamental, aunque est√©n redactados de manera diferente por distintas fuentes.
+2. AC2: En el feed, en lugar de mostrar todas las noticias similares por separado, se debe mostrar una sola "tarjeta maestra" sobre el evento. Esta tarjeta debe tener una indicaci√≥n visual de que agrupa varias fuentes (ej. un icono que diga "+5 fuentes").
+3. AC3: Al hacer clic en esta tarjeta maestra, el usuario deber√≠a poder expandirla para ver los enlaces a todos los art√≠culos originales de las diferentes fuentes que cubrieron esa misma noticia.
+Historia 1.4c: Implementar Jerarquizaci√≥n del "Mejor Art√≠culo"
 * Tipo: Funcional (Backend + Frontend)
-* Historia: Como hincha ocupado, quiero que, dentro de un grupo de noticias, la aplicaciÛn me destaque cu·l es el artÌculo m·s completo y relevante para que pueda ir directamente a la informaciÛn de mayor calidad.
-* Criterios de AceptaciÛn (ACs):
-1. AC1: Una vez que un grupo de noticias similares es identificado, el sistema debe evaluar los artÌculos para determinar cu·l es el "m·s completo" bas·ndose en el n˙mero de puntos de informaciÛn ˙nicos que la IA pueda extraer y sintetizar de cada fuente.
-2. AC2: La "tarjeta maestra" que se muestra en el feed principal debe usar el titular y el resumen de este artÌculo destacado.
-3. AC3: Al hacer clic para expandir la tarjeta maestra, el artÌculo destacado debe mostrarse de forma prominente (ej. en la parte superior, con una estrella ?), seguido por los enlaces a las fuentes secundarias o menos detalladas.
-Historia 1.5: MÛdulo de Engagement Diario con Profundidad y Variedad
+* Historia: Como hincha ocupado, quiero que, dentro de un grupo de noticias, la aplicaci√≥n me destaque cu√°l es el art√≠culo m√°s completo y relevante para que pueda ir directamente a la informaci√≥n de mayor calidad.
+* Criterios de Aceptaci√≥n (ACs):
+1. AC1: Una vez que un grupo de noticias similares es identificado, el sistema debe evaluar los art√≠culos para determinar cu√°l es el "m√°s completo" bas√°ndose en el n√∫mero de puntos de informaci√≥n √∫nicos que la IA pueda extraer y sintetizar de cada fuente.
+2. AC2: La "tarjeta maestra" que se muestra en el feed principal debe usar el titular y el resumen de este art√≠culo destacado.
+3. AC3: Al hacer clic para expandir la tarjeta maestra, el art√≠culo destacado debe mostrarse de forma prominente (ej. en la parte superior, con una estrella ?), seguido por los enlaces a las fuentes secundarias o menos detalladas.
+Historia 1.5: M√≥dulo de Engagement Diario con Profundidad y Variedad
 * Tipo: Funcional (Backend + Frontend)
-* Historia: Como hincha, quiero descubrir cada dÌa contenido interesante y variado sobre mi club m·s all· de las noticias del momento (como efemÈrides, la foto del dÌa o an·lisis de opiniÛn), para tener un motivo para abrir la aplicaciÛn y sentirme m·s conectado con la historia y la actualidad de mi equipo.
-* Criterios de AceptaciÛn (ACs):
-1. AC1: Para el MVP, el sistema implementar· al menos dos tipos de contenido de "engagement": (a) EfemÈrides y (b) Foto del DÌa. La arquitectura debe permitir agregar m·s tipos en el futuro.
-2. AC2: Este contenido de engagement debe mostrarse en una tarjeta especial y destacada en el feed, claramente diferenciada de las tarjetas de noticias normales (ej. con un diseÒo visual distinto o una etiqueta como "Recuerdo del DÌa"). Se mostrar· un m·ximo de una o dos de estas tarjetas por dÌa.
-3. AC3: Las efemÈrides se gestionar·n desde una tabla ephemerides que debe incluir una columna team_id para ser escalable y una columna importance para clasificar la relevancia. Para el MVP, solo se cargar·n los datos de River Plate y la lÛgica de selecciÛn priorizar· eventos de mayor importancia.
-4. AC4 (Revisado): El sistema, a travÈs de un proceso autom·tico diario, generar· el contenido detallado y contextualizado de la efemÈride del dÌa usando IA y lo almacenar· en la base de datos. Al hacer clic en la tarjeta de la EfemÈride, la aplicaciÛn mostrar· este contenido pre-generado de forma instant·nea en una vista interna.
-5. AC5: La recopilaciÛn de la "Foto del DÌa" debe ser un proceso automatizado que obtenga la ˙ltima imagen de la cuenta oficial del club (ej. Instagram/Twitter) una vez al dÌa.
-6. AC6: Al hacer clic en la tarjeta de la Foto del DÌa, el usuario ser· redirigido a la publicaciÛn original en la red social correspondiente.
+* Historia: Como hincha, quiero descubrir cada d√≠a contenido interesante y variado sobre mi club m√°s all√° de las noticias del momento (como efem√©rides, la foto del d√≠a o an√°lisis de opini√≥n), para tener un motivo para abrir la aplicaci√≥n y sentirme m√°s conectado con la historia y la actualidad de mi equipo.
+* Criterios de Aceptaci√≥n (ACs):
+1. AC1: Para el MVP, el sistema implementar√° al menos dos tipos de contenido de "engagement": (a) Efem√©rides y (b) Foto del D√≠a. La arquitectura debe permitir agregar m√°s tipos en el futuro.
+2. AC2: Este contenido de engagement debe mostrarse en una tarjeta especial y destacada en el feed, claramente diferenciada de las tarjetas de noticias normales (ej. con un dise√±o visual distinto o una etiqueta como "Recuerdo del D√≠a"). Se mostrar√° un m√°ximo de una o dos de estas tarjetas por d√≠a.
+3. AC3: Las efem√©rides se gestionar√°n desde una tabla ephemerides que debe incluir una columna team_id para ser escalable y una columna importance para clasificar la relevancia. Para el MVP, solo se cargar√°n los datos de River Plate y la l√≥gica de selecci√≥n priorizar√° eventos de mayor importancia.
+4. AC4 (Revisado): El sistema, a trav√©s de un proceso autom√°tico diario, generar√° el contenido detallado y contextualizado de la efem√©ride del d√≠a usando IA y lo almacenar√° en la base de datos. Al hacer clic en la tarjeta de la Efem√©ride, la aplicaci√≥n mostrar√° este contenido pre-generado de forma instant√°nea en una vista interna.
+5. AC5: La recopilaci√≥n de la "Foto del D√≠a" debe ser un proceso automatizado que obtenga la √∫ltima imagen de la cuenta oficial del club (ej. Instagram/Twitter) una vez al d√≠a.
+6. AC6: Al hacer clic en la tarjeta de la Foto del D√≠a, el usuario ser√° redirigido a la publicaci√≥n original en la red social correspondiente.
 
 Parte 3: Funcionalidad Clave Post-MVP, Roadmap Post-MVP, Estrategia de Escalabilidad y Mejoras Futuras de la Capa de IA
-3.1. Funcionalidad Clave Post-MVP: Motor de PersonalizaciÛn ExplÌcita
-Una vez validado el MVP, una de las primeras y m·s importantes mejoras ser· la introducciÛn de un sistema de personalizaciÛn explÌcita al estilo Netflix.
-* Funcionalidad: Los usuarios podr·n dar "Pulgar arriba/abajo" a las noticias. Esto entrenar· un perfil de preferencias personal. Los usuarios tambiÈn podr·n seleccionar categorÌas de interÈs en su configuraciÛn (ej. "Mercado de Pases", "Inferiores", "An·lisis T·ctico"). El feed se adaptar· para priorizar el contenido de interÈs.
-* TecnologÌa Subyacente: Requerir· el desarrollo de un agente de IA para la clasificaciÛn autom·tica de contenido por categorÌas y un algoritmo de recomendaciÛn para ordenar el feed.
-* Estrategia de MonetizaciÛn: Esta funcionalidad ser· el n˙cleo de la oferta Premium, sirviendo como un incentivo clave para la conversiÛn de usuarios gratuitos a suscriptores.
+3.1. Funcionalidad Clave Post-MVP: Motor de Personalizaci√≥n Expl√≠cita
+Una vez validado el MVP, una de las primeras y m√°s importantes mejoras ser√° la introducci√≥n de un sistema de personalizaci√≥n expl√≠cita al estilo Netflix.
+* Funcionalidad: Los usuarios podr√°n dar "Pulgar arriba/abajo" a las noticias. Esto entrenar√° un perfil de preferencias personal. Los usuarios tambi√©n podr√°n seleccionar categor√≠as de inter√©s en su configuraci√≥n (ej. "Mercado de Pases", "Inferiores", "An√°lisis T√°ctico"). El feed se adaptar√° para priorizar el contenido de inter√©s.
+* Tecnolog√≠a Subyacente: Requerir√° el desarrollo de un agente de IA para la clasificaci√≥n autom√°tica de contenido por categor√≠as y un algoritmo de recomendaci√≥n para ordenar el feed.
+* Estrategia de Monetizaci√≥n: Esta funcionalidad ser√° el n√∫cleo de la oferta Premium, sirviendo como un incentivo clave para la conversi√≥n de usuarios gratuitos a suscriptores.
 3.2. Roadmap de Producto Post-MVP
-* Fase 2: Introducir cuentas de usuario y el modelo de suscripciÛn. Lanzar las primeras funciones premium ("Modo Rival", personalizaciÛn de la UI, Motor de PersonalizaciÛn ExplÌcita). Expandir la plataforma para cubrir los 10 clubes m·s importantes de la regiÛn (Argentina y paÌses cercanos).
-* Fase 3: Expandir la plataforma a un segundo deporte (ej. F1 o NBA), demostrando la escalabilidad de la arquitectura multi-deporte. Lanzar el primer "MÛdulo de Evento" especial (ej. Copa del Mundo 2026, Champions League) para captar picos de interÈs masivos.
-* Largo Plazo: Convertirse en la plataforma de referencia para cualquier fan·tico de cualquier deporte que busque una experiencia informativa premium, personal y sin ruido.
-3.3. Estrategia de Escalabilidad del Contenido (EfemÈrides)
-La gestiÛn del contenido histÛrico (efemÈrides) evolucionar· para soportar la expansiÛn a cientos de equipos y deportes:
+* Fase 2: Introducir cuentas de usuario y el modelo de suscripci√≥n. Lanzar las primeras funciones premium ("Modo Rival", personalizaci√≥n de la UI, Motor de Personalizaci√≥n Expl√≠cita). Expandir la plataforma para cubrir los 10 clubes m√°s importantes de la regi√≥n (Argentina y pa√≠ses cercanos).
+* Fase 3: Expandir la plataforma a un segundo deporte (ej. F1 o NBA), demostrando la escalabilidad de la arquitectura multi-deporte. Lanzar el primer "M√≥dulo de Evento" especial (ej. Copa del Mundo 2026, Champions League) para captar picos de inter√©s masivos.
+* Largo Plazo: Convertirse en la plataforma de referencia para cualquier fan√°tico de cualquier deporte que busque una experiencia informativa premium, personal y sin ruido.
+3.3. Estrategia de Escalabilidad del Contenido (Efem√©rides)
+La gesti√≥n del contenido hist√≥rico (efem√©rides) evolucionar√° para soportar la expansi√≥n a cientos de equipos y deportes:
 * MVP: Carga manual de datos para el primer equipo (River Plate) para validar la funcionalidad con bajo costo y asegurar la calidad inicial.
-* Fase 2: Desarrollo de un "Scraper Inteligente" especializado en extraer datos histÛricos de fuentes estructuradas (ej. Wikipedia) para acelerar la expansiÛn a los siguientes 10-20 equipos. Esto reducir· el trabajo manual.
-* Fase 3: Desarrollo de un "Agente de InvestigaciÛn de IA" para poblar la historia de nuevos equipos de forma totalmente autom·tica (mediante b˙squedas web avanzadas y sÌntesis de informaciÛn). Alternativamente, o en combinaciÛn, se podrÌa implementar una herramienta de contribuciÛn comunitaria donde los propios hinchas expertos propongan efemÈrides.
+* Fase 2: Desarrollo de un "Scraper Inteligente" especializado en extraer datos hist√≥ricos de fuentes estructuradas (ej. Wikipedia) para acelerar la expansi√≥n a los siguientes 10-20 equipos. Esto reducir√° el trabajo manual.
+* Fase 3: Desarrollo de un "Agente de Investigaci√≥n de IA" para poblar la historia de nuevos equipos de forma totalmente autom√°tica (mediante b√∫squedas web avanzadas y s√≠ntesis de informaci√≥n). Alternativamente, o en combinaci√≥n, se podr√≠a implementar una herramienta de contribuci√≥n comunitaria donde los propios hinchas expertos propongan efem√©rides.
 3.4. Mejoras Futuras de la Capa de IA
-* Agente de IA Validador: Para futuras versiones premium, se evaluar· y potencialmente se implementar· un segundo agente de IA (un "Agente Revisor/Validador"). Su funciÛn serÌa recibir el resumen bruto y el artÌculo original, y validar la veracidad del resumen, respondiendo "APROBADO" o "RECHAZADO". Esto aumentarÌa la fiabilidad de los res˙menes generados de un ~95% a un ~99%, ofreciendo una caracterÌstica diferencial para usuarios de pago.
+* Agente de IA Validador: Para futuras versiones premium, se evaluar√° y potencialmente se implementar√° un segundo agente de IA (un "Agente Revisor/Validador"). Su funci√≥n ser√≠a recibir el resumen bruto y el art√≠culo original, y validar la veracidad del resumen, respondiendo "APROBADO" o "RECHAZADO". Esto aumentar√≠a la fiabilidad de los res√∫menes generados de un ~95% a un ~99%, ofreciendo una caracter√≠stica diferencial para usuarios de pago.
 
-Parte 4: Toda la Experiencia del Usuario (UX) y DiseÒo de Interfaz (UI)
-4.1. Principios de DiseÒo de UX
-1. Cero FricciÛn en el MVP: No se requerir· registro ni inicio de sesiÛn para la primera versiÛn. El objetivo es que el usuario obtenga valor de forma inmediata sin barreras.
-2. DiferenciaciÛn Visual Clara: La interfaz debe comunicar sutilmente el tipo de cada tarjeta (noticia simple, agrupada, efemÈride, foto del dÌa) antes de la interacciÛn, usando Ìconos distintivos, variaciones de diseÒo o texto claro (ej. "+X fuentes").
-3. Consistencia de la InteracciÛn: El comportamiento al hacer clic debe ser universal y predecible. Cualquier clic en una tarjeta de noticia (simple o agrupada) llevar· primero a una vista de resumen detallado interno, no directamente a la fuente externa.
-4. JerarquÌa de la InformaciÛn: El contenido en las tarjetas y vistas detalladas debe presentarse en orden de importancia para el usuario que escanea: TÌtulo > Resumen > Metadatos (Fuente, Fecha).
-5. Control y Libertad del Usuario: El sistema har· recomendaciones claras (ej. artÌculo destacado), pero el usuario siempre tendr· acceso f·cil a todas las opciones relevantes (ej. todas las fuentes de una noticia agrupada).
+Parte 4: Toda la Experiencia del Usuario (UX) y Dise√±o de Interfaz (UI)
+4.1. Principios de Dise√±o de UX
+1. Cero Fricci√≥n en el MVP: No se requerir√° registro ni inicio de sesi√≥n para la primera versi√≥n. El objetivo es que el usuario obtenga valor de forma inmediata sin barreras.
+2. Diferenciaci√≥n Visual Clara: La interfaz debe comunicar sutilmente el tipo de cada tarjeta (noticia simple, agrupada, efem√©ride, foto del d√≠a) antes de la interacci√≥n, usando iconos distintivos, variaciones de dise√±o o texto claro (ej. "+X fuentes").
+3. Consistencia de la Interacci√≥n: El comportamiento al hacer clic debe ser universal y predecible. Cualquier clic en una tarjeta de noticia (simple o agrupada) llevar√° primero a una vista de resumen detallado interno, no directamente a la fuente externa.
+4. Jerarqu√≠a de la Informaci√≥n: El contenido en las tarjetas y vistas detalladas debe presentarse en orden de importancia para el usuario que escanea: T√≠tulo > Resumen > Metadatos (Fuente, Fecha).
+5. Control y Libertad del Usuario: El sistema har√° recomendaciones claras (ej. art√≠culo destacado), pero el usuario siempre tendr√° acceso f√°cil a todas las opciones relevantes (ej. todas las fuentes de una noticia agrupada).
 4.2. Flujo de Usuario Principal del MVP
-Este diagrama describe el "camino feliz" del usuario en su primera visita y consumo diario, centr·ndose en la simplicidad y el acceso inmediato al valor.
+Este diagrama describe el "camino feliz" del usuario en su primera visita y consumo diario, centrando en la simplicidad y el acceso inmediato al valor.
 graph TD
     A[Inicio: Usuario abre la App] --> B[Muestra Feed Principal];
     subgraph "Interacciones Posibles en el Feed"
         B --> C1(Clic en Noticia Simple/Agrupada);
-        B --> C2(Clic en EfemÈride);
-        B --> C3(Clic en Foto del DÌa);
+        B --> C2(Clic en Efem√©ride);
+        B --> C3(Clic en Foto del D√≠a);
     end
     C1 --> D1[Abre Vista de Resumen Detallado Interno];
-    C2 --> D2[Abre Vista de EfemÈride con IA Interna];
+    C2 --> D2[Abre Vista de Efem√©ride con IA Interna];
     C3 --> D3[Fin: Redirige a Red Social Externa];
-    D1 --> E1{Clic en "Leer ArtÌculo Completo"};
+    D1 --> E1{Clic en "Leer Art√≠culo Completo"};
     E1 --> F1[Fin: Redirige a Fuente Original Externa];
 4.3. Wireframes de Baja Fidelidad (Planos de Pantalla)
-Estos bocetos representan la estructura de las pantallas clave, priorizando la disposiciÛn y la jerarquÌa de los elementos.
+Estos bocetos representan la estructura de las pantallas clave, priorizando la disposici√≥n y la jerarqu√≠a de los elementos.
 A. Pantalla del Feed Principal
-* Objetivo: Presentar de forma clara y atractiva la variedad de contenido (noticias curadas, efemÈrides, foto del dÌa) con diferenciaciÛn visual.
+* Objetivo: Presentar de forma clara y atractiva la variedad de contenido (noticias curadas, efem√©rides, foto del d√≠a) con diferenciaci√≥n visual.
 +-----------------------------------------------------+
 | [AI-POWERED FAN HUB]             [Icono Config.?]   |  <- Header con propuesta de valor
 | [Tu feed de noticias inteligente]                   |
 +-----------------------------------------------------+
 |                                                     |
-|          [ TARJETA DE EFEM…RIDE ]                     |  <- DiseÒo con tono sepia/look antiguo
-|          [ [Icono pelota antigua] "Un dÌa como hoy..." ] |
-|          [ Breve descripciÛn de la efemÈride ]      |
+|          [ TARJETA DE EFEM√âRIDE ]                     |  <- Dise√±o con tono sepia/look antiguo
+|          [ [Icono pelota antigua] "Un d√≠a como hoy..." ] |
+|          [ Breve descripci√≥n de la efem√©ride ]      |
 |                                                     |
 +-----------------------------------------------------+
 |                                                     |
-|          [ TARJETA DE NOTICIA AGRUPADA ]              |  <- TÌtulo del artÌculo m·s completo
+|          [ TARJETA DE NOTICIA AGRUPADA ]              |  <- T√≠tulo del art√≠culo m√°s completo
 |          [ Resumen generado por IA...          ]      |  <- Resumen primero
-|          [ [Icono Grupo] +4 fuentes m·s        ]      |  <- Metadatos al final
+|          [ [Icono Grupo] +4 fuentes m√°s        ]      |  <- Metadatos al final
 |                                                     |
 +-----------------------------------------------------+
 |                                                     |
-|          [ TARJETA DE NOTICIA SIMPLE ]                |  <- TÌtulo del artÌculo
+|          [ TARJETA DE NOTICIA SIMPLE ]                |  <- T√≠tulo del art√≠culo
 |          [ Resumen generado por IA...          ]      |  <- Resumen primero
-|          [ Fuente: La P·gina Millonaria        ]      |  <- Metadatos al final
+|          [ Fuente: La P√°gina Millonaria        ]      |  <- Metadatos al final
 |                                                     |
 +-----------------------------------------------------+
 |                                                     |
-|          [ TARJETA DE ENGAGEMENT: FOTO DEL DÕA ]      |  <- Imagen destacada
-|          [ [Imagen de Instagram/Twitter del dÌa] ]      |
-|          [ Texto: "La foto del dÌa de River Plate" ]      |
+|          [ TARJETA DE ENGAGEMENT: FOTO DEL D√çA ]      |  <- Imagen destacada
+|          [ [Imagen de Instagram/Twitter del d√≠a] ]      |
+|          [ Texto: "La foto del d√≠a de River Plate" ]      |
 |                                                     |
 +-----------------------------------------------------+
 |                        ...                          |
-|                 (M·s noticias y contenido)          |
+|                 (M√°s noticias y contenido)          |
 B. Vista de Resumen Detallado (Universal para todas las noticias)
 * Objetivo: Proporcionar un "briefing de inteligencia" completo antes de que el usuario decida ir a la fuente original. Consistente para noticias simples y agrupadas.
 +-----------------------------------------------------+
-| [ ? Volver al Feed ]      [COMPARTIR ICONO]       |  <- NavegaciÛn y acciones
+| [ ? Volver al Feed ]      [COMPARTIR ICONO]       |  <- Navegaci√≥n y acciones
 +-----------------------------------------------------+
 |                                                     |
-|  [ TÌtulo Principal del Evento/Noticia ]            |  <- TÌtulo grande y claro
+|  [ T√≠tulo Principal del Evento/Noticia ]            |  <- T√≠tulo grande y claro
 |                                                     |
-|  [ Resumen Largo Generado por IA ]                    |  <- Resumen detallado (2-3 p·rrafos)
+|  [ Resumen Largo Generado por IA ]                    |  <- Resumen detallado (2-3 p√°rrafos)
 |  [ (Proporciona todo el contexto necesario) ]         |
 |                                                     |
 +-----------------------------------------------------+
-|  [ FUENTE(S) ]                                      |  <- SecciÛn claramente marcada
+|  [ FUENTE(S) ]                                      |  <- Secci√≥n claramente marcada
 +-----------------------------------------------------+
 |                                                     |
-|          [ ? ARTÕCULO DESTACADO (si aplica) ]       |  <- Tu "killer feature"
-|          [ TÌtulo del artÌculo de TyCSports ]       |
-|          [ [Logo TyCSports] ∑ Hace 2 horas ]        |
-|          [ **LEER ARTÕCULO COMPLETO ?** ]           |  <- CTA CLARO para leer original
+|          [ ? ART√çCULO DESTACADO (si aplica) ]       |  <- Tu "killer feature"
+|          [ T√≠tulo del art√≠culo de TyCSports ]       |
+|          [ [Logo TyCSports] ‚Äì Hace 2 horas ]        |
+|          [ **LEER ART√çCULO COMPLETO ?** ]           |  <- CTA CLARO para leer original
 |                                                     |
 +-----------------------------------------------------+
 |                                                     |
 |          [ OTRAS FUENTES (si aplica) ]                |  <- Fuentes secundarias
-|          [ TÌtulo del artÌculo de OlÈ         ]       |
-|          [ [Logo OlÈ] ∑ Hace 3 horas          ]       |
-|          [ **LEER ARTÕCULO COMPLETO ?** ]           |  <- CTA CLARO
+|          [ T√≠tulo del art√≠culo de Ol√©         ]       |
+|          [ [Logo Ol√©] ‚Äì Hace 3 horas          ]       |
+|          [ **LEER ART√çCULO COMPLETO ?** ]           |  <- CTA CLARO
 |                                                     |
 +-----------------------------------------------------+
 |                        ...                          |
-C. Vista de EfemÈride Detallada
-* Objetivo: Recompensar el clic del usuario con un contenido histÛrico rico y curado por IA, ofreciendo una experiencia inmersiva.
+C. Vista de Efem√©ride Detallada
+* Objetivo: Recompensar el clic del usuario con un contenido hist√≥rico rico y curado por IA, ofreciendo una experiencia inmersiva.
 +-----------------------------------------------------+
-| [ ? Volver al Feed ]      [COMPARTIR ICONO]       |  <- NavegaciÛn y acciones
+| [ ? Volver al Feed ]      [COMPARTIR ICONO]       |  <- Navegaci√≥n y acciones
 +-----------------------------------------------------+
 |                                                     |
-|  [ FOTO HIST”RICA DEL EVENTO (si es posible) ]      |  <- Impacto visual
+|  [ FOTO HIST√ìRICA DEL EVENTO (si es posible) ]      |  <- Impacto visual
 |                                                     |
-|  [ TÌtulo Grande: "A 25 A—OS DE LA LIBERTADORES '96" ] |  <- TÌtulo evocador
+|  [ T√≠tulo Grande: "A 25 A√ëOS DE LA LIBERTADORES '96" ] |  <- T√≠tulo evocador
 |                                                     |
 +-----------------------------------------------------+
-|  [ RESUMEN GENERADO POR IA ]                          |  <- P·rrafo explicando la importancia
-|  [ (Contexto histÛrico y relevancia del evento) ]     |
+|  [ RESUMEN GENERADO POR IA ]                          |  <- P√°rrafo explicando la importancia
+|  [ (Contexto hist√≥rico y relevancia del evento) ]     |
 +-----------------------------------------------------+
 |                                                     |
 |  [ LAS FORMACIONES / DATOS CURIOSOS ]                 |  <- Datos estructurados y valor agregado
 |  [ River Plate: Burgos, Ayala, Berizzo... ]         |
-|  [ AmÈrica de Cali: CÛrdoba, Berm˙dez... ]          |
-|  [ "SabÌas que ese dÌa debutÛ...? El partido de ida..." ] |
+|  [ Am√©rica de Cali: C√≥rdoba, Berm√∫dez... ]          |
+|  [ "Sab√≠as que ese d√≠a debut√≥...? El partido de ida..." ] |
 |                                                     |
 +-----------------------------------------------------+
 
-GuÌa de Arquitectura y Stack TecnolÛgico para Desarrolladores
+Gu√≠a de Arquitectura y Stack Tecnol√≥gico para Desarrolladores
 Proyecto: AI-Powered Fan Hub
-1. VisiÛn General de la Arquitectura (Full-Stack TypeScript)
-Hemos optado por una arquitectura Full-Stack TypeScript, lo que significa que utilizaremos un ˙nico lenguaje (TypeScript) y un framework (Next.js) para gestionar tanto el frontend (lo que el usuario ve) como el backend (la lÛgica de servidor, APIs, y el procesamiento de datos).
-* øPor quÈ esta elecciÛn?
+1. Visi√≥n General de la Arquitectura (Full-Stack TypeScript)
+Hemos optado por una arquitectura Full-Stack TypeScript, lo que significa que utilizaremos un √∫nico lenguaje (TypeScript) y un framework (Next.js) para gestionar tanto el frontend (lo que el usuario ve) como el backend (la l√≥gica de servidor, APIs, y el procesamiento de datos).
+* ¬øPor qu√© esta elecci√≥n?
 * Eficiencia: Un solo lenguaje y ecosistema para todo el proyecto reduce la complejidad y acelera el desarrollo.
-* Seguridad y Consistencia: La comparticiÛn de tipos (interfaces) entre frontend y backend elimina una clase entera de errores comunes y mejora la calidad del cÛdigo.
-* Productividad: Unifica el conocimiento necesario, haciendo que el desarrollador pueda moverse m·s f·cilmente entre diferentes partes del proyecto.
+* Seguridad y Consistencia: La compartici√≥n de tipos (interfaces) entre frontend y backend elimina una clase entera de errores comunes y mejora la calidad del c√≥digo.
+* Productividad: Unifica el conocimiento necesario, haciendo que el desarrollador pueda moverse m√°s f√°cilmente entre diferentes partes del proyecto.
 
-2. Stack TecnolÛgico Detallado (Componentes Clave)
-CategorÌaTecnologÌa SeleccionadaJustificaciÛn Clave (para el desarrollador)Framework PrincipalNext.jsElegido por su capacidad full-stack (frontend + backend APIs), renderizado hÌbrido (SSR/SSG), optimizaciÛn autom·tica y excelente ecosistema. Es la base de nuestro desarrollo.Lenguaje de ProgramaciÛnTypeScriptProporciona tipado est·tico a JavaScript, lo que mejora la detectabilidad de errores en tiempo de desarrollo, la legibilidad del cÛdigo y el mantenimiento a largo plazo.Base de DatosPostgreSQL (gestionado por Supabase)Una base de datos relacional robusta y escalable. Supabase facilita su gestiÛn, ofrece herramientas de desarrollo r·pido y, crucialmente, soporta la extensiÛn pgvector para manejar nuestros embeddings de IA de manera eficiente.AutenticaciÛnSupabase AuthIntegrado directamente con nuestra base de datos. Nos ofrece soluciones listas para usar para la gestiÛn de usuarios (necesarias para fases post-MVP) sin aÒadir complejidad adicional de desarrollo.Estilos y UITailwind CSS + Shadcn/UITailwind es un framework CSS utilitario que permite construir interfaces complejas de forma r·pida y consistente. Shadcn/UI es una librerÌa de componentes React construida sobre Tailwind, que acelera la creaciÛn de UI accesibles y estÈticamente agradables.Hosting y DespliegueVercelOptimizado para Next.js. Ofrece despliegues automatizados desde Git, entornos de previsualizaciÛn (Preview Deployments) por cada Pull Request y la ejecuciÛn de "Cron Jobs" (para ingesta de datos) como Serverless Functions, todo con planes muy generosos para empezar.IntegraciÛn de IAAPIs de OpenAI / Google Gemini / Cohere (Modelo agnÛstico)No construiremos la IA, la consumiremos. Nuestro backend actuar· como orquestador de llamadas a servicios de IA externos. Esto nos permite flexibilidad para cambiar de proveedor o usar el mejor modelo para cada tarea (generaciÛn de texto, embeddings).
+2. Stack Tecnol√≥gico Detallado (Componentes Clave)
+Categor√≠a
+Tecnolog√≠a Seleccionada
+Justificaci√≥n Clave (para el desarrollador)
+Framework Principal
+Next.js
+Elegido por su capacidad full-stack (frontend + backend APIs), renderizado h√≠brido (SSR/SSG), optimizaci√≥n autom√°tica y excelente ecosistema. Es la base de nuestro desarrollo.
+Lenguaje de Programaci√≥n
+TypeScript
+Proporciona tipado est√°tico a JavaScript, lo que mejora la detectabilidad de errores en tiempo de desarrollo, la legibilidad del c√≥digo y el mantenimiento a largo plazo.
+Base de Datos
+PostgreSQL (gestionado por Supabase)
+Una base de datos relacional robusta y escalable. Supabase facilita su gesti√≥n, ofrece herramientas de desarrollo r√°pido y, crucialmente, soporta la extensi√≥n pgvector para manejar nuestros embeddings de IA de manera eficiente.
+Autenticaci√≥n
+Supabase Auth
+Integrado directamente con nuestra base de datos. Nos ofrece soluciones listas para usar para la gesti√≥n de usuarios (necesarias para fases post-MVP) sin a√±adir complejidad adicional de desarrollo.
+Estilos y UI
+Tailwind CSS + Shadcn/UI
+Tailwind es un framework CSS utilitario que permite construir interfaces complejas de forma r√°pida y consistente. Shadcn/UI es una librer√≠a de componentes React construida sobre Tailwind, que acelera la creaci√≥n de UI accesibles y est√©ticamente agradables.
+Hosting y Despliegue
+Vercel
+Optimizado para Next.js. Ofrece despliegues automatizados desde Git, entornos de previsualizaci√≥n (Preview Deployments) por cada Pull Request y la ejecuci√≥n de "Cron Jobs" (para ingesta de datos) como Serverless Functions, todo con planes muy generosos para empezar.
+Integraci√≥n de IA
+APIs de OpenAI / Google Gemini / Cohere (Modelo agn√≥stico)
+No construiremos la IA, la consumiremos. Nuestro backend actuar√° como orquestador de llamadas a servicios de IA externos. Esto nos permite flexibilidad para cambiar de proveedor o usar el mejor modelo para cada tarea (generaci√≥n de texto, embeddings).
+
 3. Diagrama de Arquitectura de Alto Nivel
-Este diagrama visualiza cÛmo interact˙an los componentes clave de nuestro sistema.
+Este diagrama visualiza c√≥mo interact√∫an los componentes clave de nuestro sistema.
 graph TD
     subgraph "Navegador del Usuario"
         A[Frontend App (Next.js/React)]
@@ -239,11 +263,11 @@ graph TD
     end
     subgraph "Plataforma Supabase"
         D[Base de Datos (PostgreSQL + pgvector)]
-        E[AutenticaciÛn de Usuarios (Supabase Auth)]
+        E[Autenticaci√≥n de Usuarios (Supabase Auth)]
     end
     subgraph "Servicios Externos de IA"
-        F[API de Gemini/OpenAI (GeneraciÛn de Texto)]
-        G[API de Embeddings (GeneraciÛn de Vectores)]
+        F[API de Gemini/OpenAI (Generaci√≥n de Texto)]
+        G[API de Embeddings (Generaci√≥n de Vectores)]
     end
     subgraph "Fuentes de Noticias"
         H[RSS Feeds / APIs de Medios]
@@ -258,49 +282,47 @@ graph TD
     B -- Gestiona Usuarios --> E
 Flujo Clave para el Desarrollador:
 * El Frontend (Next.js/React) consume datos del Backend API (Next.js).
-* Los Servicios de Ingesta y Procesamiento de IA (Cron Jobs en Vercel) se ejecutan periÛdicamente:
+* Los Servicios de Ingesta y Procesamiento de IA (Cron Jobs en Vercel) se ejecutan peri√≥dicamente:
 1. Obtienen noticias de las Fuentes Externas.
-2. EnvÌan el contenido a las APIs de IA (GeneraciÛn de Texto, Embeddings) para procesar (resumir, generar vectores).
+2. Env√≠an el contenido a las APIs de IA (Generaci√≥n de Texto, Embeddings) para procesar (resumir, generar vectores).
 3. Almacenan los resultados en la Base de Datos (PostgreSQL en Supabase).
 
 4. Principios Clave de Desarrollo
-* Monorepo: Frontend y Backend (API Routes y Serverless Functions) residir·n en el mismo repositorio de Git, facilitando la cohesiÛn y el reuso de cÛdigo (especialmente tipos de TypeScript).
-* Convenciones de CÛdigo: Se seguir·n las convenciones est·ndar de Next.js/TypeScript. Se utilizar· Prettier y ESLint para mantener un cÛdigo limpio y consistente.
-* Modularidad: Se buscar· crear mÛdulos de cÛdigo bien definidos (ej. lib/aiService.ts, services/ingestionService.ts) para facilitar el mantenimiento y la extensibilidad.
-* Testabilidad: Aunque para el MVP la prioridad es la funcionalidad, la estructura del cÛdigo debe permitir la adiciÛn de tests unitarios e de integraciÛn en el futuro.
-* Seguridad: Se priorizar· la seguridad en la gestiÛn de claves de API (variables de entorno), la sanitizaciÛn de inputs (especialmente de IA), y la protecciÛn de endpoints.
+* Monorepo: Frontend y Backend (API Routes y Serverless Functions) residir√°n en el mismo repositorio de Git, facilitando la cohesi√≥n y el reuso de c√≥digo (especialmente tipos de TypeScript).
+* Convenciones de C√≥digo: Se seguir√°n las convenciones est√°ndar de Next.js/TypeScript. Se utilizar√° Prettier y ESLint para mantener un c√≥digo limpio y consistente.
+* Modularidad: Se buscar√° crear m√≥dulos de c√≥digo bien definidos (ej. lib/aiService.ts, services/ingestionService.ts) para facilitar el mantenimiento y la extensibilidad.
+* Testabilidad: Aunque para el MVP la prioridad es la funcionalidad, la estructura del c√≥digo debe permitir la adici√≥n de tests unitarios e de integraci√≥n en el futuro.
+* Seguridad: Se priorizar√° la seguridad en la gesti√≥n de claves de API (variables de entorno), la sanitizaci√≥n de inputs (especialmente de IA), y la protecci√≥n de endpoints.
 
 5. Flujo de Trabajo para el Desarrollador
 1. Clonar Repositorio: git clone [URL_DEL_REPOSITORIO]
 2. Instalar Dependencias: npm install o yarn install
-3. Configurar Entorno: Crear archivo .env.local con las claves de Supabase y las APIs de Gemini (se proporcionar·n).
+3. Configurar Entorno: Crear archivo .env.local con las claves de Supabase y las APIs de Gemini (se proporcionar√°n).
 4. Ejecutar Desarrollo Local: npm run dev o yarn dev para iniciar el servidor de desarrollo.
-5. Trabajar por Historias: Implementar las tareas de cada historia de usuario siguiendo el desglose tÈcnico detallado.
-6. Despliegue de Pre-visualizaciÛn: Cada Pull Request (PR) a una rama de desarrollo generar· autom·ticamente un "Preview Deployment" en Vercel, que permitir· la revisiÛn por parte del Product Owner y otros stakeholders.
-7. Despliegue a ProducciÛn: Una vez que un PR es aprobado y fusionado a la rama principal (main), Vercel desplegar· autom·ticamente los cambios a la URL de producciÛn.
+5. Trabajar por Historias: Implementar las tareas de cada historia de usuario siguiendo el desglose t√©cnico detallado.
+6. Despliegue de Pre-visualizaci√≥n: Cada Pull Request (PR) a una rama de desarrollo generar√° autom√°ticamente un "Preview Deployment" en Vercel, que permitir√° la revisi√≥n por parte del Product Owner y otros stakeholders.
+7. Despliegue a Producci√≥n: Una vez que un PR es aprobado y fusionado a la rama principal (main), Vercel desplegar√° autom√°ticamente los cambios a la URL de producci√≥n.
 
 6. Consideraciones Adicionales para el Desarrollo
-6.1. GestiÛn de Claves de API y Secretos
-* Nunca cometer secretos: Las claves de API de Gemini, Supabase y cualquier otra credencial sensible jam·s deben ser commiteadas al repositorio de Git. Siempre se gestionar·n a travÈs de .env.local para desarrollo local y como "Environment Variables" seguras en Vercel para los entornos de preview y producciÛn.
-* RotaciÛn: Mantener en mente que las claves de API deben ser rotadas periÛdicamente como medida de seguridad.
+6.1. Gesti√≥n de Claves de API y Secretos
+* Nunca cometer secretos: Las claves de API de Gemini, Supabase y cualquier otra credencial sensible jam√°s deben ser commiteadas al repositorio de Git. Siempre se gestionar√°n a trav√©s de .env.local para desarrollo local y como "Environment Variables" seguras en Vercel para los entornos de preview y producci√≥n.
+* Rotaci√≥n: Mantener en mente que las claves de API deben ser rotadas peri√≥dicamente como medida de seguridad.
 6.2. Manejo de Errores y Logging
-* Errores Resilientes: Toda interacciÛn con servicios externos (APIs de IA, RSS feeds, Supabase) debe estar envuelta en bloques try-catch robustos para manejar fallos gracefully.
-* Logging Efectivo: Implementar un sistema de logging (ej. pino o simplemente console.log estructurado para el MVP) para registrar eventos importantes, errores y advertencias en los servicios de backend. Esto es crucial para depurar problemas en producciÛn (especialmente en los Cron Jobs).
-6.3. OptimizaciÛn de Costos de IA
-* Cacheo de Resultados: Para respuestas de IA que no cambian frecuentemente (ej. el contenido detallado de una efemÈride), se deben almacenar en la base de datos y reutilizar. Evitar llamadas innecesarias a la IA.
-* Monitoreo de Uso: Estar atento a los costos de uso de las APIs de IA. Las plataformas (OpenAI, Google Cloud) suelen tener paneles de control para ello. Considerar lÌmites de gasto para evitar sorpresas.
-* Modelos Adecuados: Siempre usar el modelo de IA m·s econÛmico que cumpla con el requisito de calidad para cada tarea (ej. un modelo m·s pequeÒo para embeddings si es suficiente).
-6.4. GestiÛn de la Base de Datos (Supabase)
-* CLI de Supabase: Familiarizarse con la CLI de Supabase para gestionar migraciones de esquema y sincronizaciÛn de bases de datos localmente con el entorno de desarrollo.
-* Seguridad (RLS): Aunque el MVP no tendr· autenticaciÛn, es bueno tener en mente las "Row Level Security" (RLS) de PostgreSQL/Supabase para proteger los datos cuando se implementen usuarios y roles.
+* Errores Resilientes: Toda interacci√≥n con servicios externos (APIs de IA, RSS feeds, Supabase) debe estar envuelta en bloques try-catch robustos para manejar fallos gracefully.
+* Logging Efectivo: Implementar un sistema de logging (ej. pino o simplemente console.log estructurado para el MVP) para registrar eventos importantes, errores y advertencias en los servicios de backend. Esto es crucial para depurar problemas en producci√≥n (especialmente en los Cron Jobs).
+6.3. Optimizaci√≥n de Costos de IA
+* Cacheo de Resultados: Para respuestas de IA que no cambian frecuentemente (ej. el contenido detallado de una efem√©ride), se deben almacenar en la base de datos y reutilizar. Evitar llamadas innecesarias a la IA.
+* Monitoreo de Uso: Estar atento a los costos de uso de las APIs de IA. Las plataformas (OpenAI, Google Cloud) suelen tener paneles de control para ello. Considerar l√≠mites de gasto para evitar sorpresas.
+* Modelos Adecuados: Siempre usar el modelo de IA m√°s econ√≥mico que cumpla con el requisito de calidad para cada tarea (ej. un modelo m√°s peque√±o para embeddings si es suficiente).
+6.4. Gesti√≥n de la Base de Datos (Supabase)
+* CLI de Supabase: Familiarizarse con la CLI de Supabase para gestionar migraciones de esquema y sincronizaci√≥n de bases de datos localmente con el entorno de desarrollo.
+* Seguridad (RLS): Aunque el MVP no tendr√° autenticaci√≥n, es bueno tener en mente las "Row Level Security" (RLS) de PostgreSQL/Supabase para proteger los datos cuando se implementen usuarios y roles.
 6.5. Rendimiento del Frontend
-* OptimizaciÛn de Im·genes: Usar el componente next/image para optimizar la carga de im·genes.
-* Carga Perezosa (Lazy Loading): Implementar lazy loading para componentes o datos que no son crÌticos para la carga inicial de la p·gina.
+* Optimizaci√≥n de Im√°genes: Usar el componente next/image para optimizar la carga de im√°genes.
+* Carga Perezosa (Lazy Loading): Implementar lazy loading para componentes o datos que no son cr√≠ticos para la carga inicial de la p√°gina.
 6.6. Pruebas (MVP y Futuro)
-* Pruebas Manuales: Para el MVP, el enfoque principal ser· en pruebas manuales exhaustivas por parte del equipo de QA y el Product Owner, utilizando los entornos de preview de Vercel.
-* Estructura para Pruebas: Aunque no se implementar·n tests automatizados en el MVP, el cÛdigo debe ser modular y estructurado de manera que facilite la adiciÛn de tests unitarios e de integraciÛn en el futuro.
-6.7. ComunicaciÛn y ColaboraciÛn
-* Pull Requests (PRs): Cada nueva funcionalidad o correcciÛn debe ser entregada a travÈs de un Pull Request. Esto facilita la revisiÛn del cÛdigo y la activaciÛn de los despliegues de preview de Vercel.
-* DocumentaciÛn: Si se toma alguna decisiÛn tÈcnica importante que no estÈ reflejada en este documento o en el PRD, documentarla adecuadamente (en el cÛdigo o en un README.md).
-
-
+* Pruebas Manuales: Para el MVP, el enfoque principal ser√° en pruebas manuales exhaustivas por parte del equipo de QA y el Product Owner, utilizando los entornos de preview de Vercel.
+* Estructura para Pruebas: Aunque no se implementar√°n tests automatizados en el MVP, el c√≥digo debe ser modular y estructurado de manera que facilite la adici√≥n de tests unitarios e de integraci√≥n en el futuro.
+6.7. Comunicaci√≥n y Colaboraci√≥n
+* Pull Requests (PRs): Cada nueva funcionalidad o correcci√≥n debe ser entregada a trav√©s de un Pull Request. Esto facilita la revisi√≥n del c√≥digo y la activaci√≥n de los despliegues de preview de Vercel.
+* Documentaci√≥n: Si se toma alguna decisi√≥n t√©cnica importante que no est√° reflejada en este documento o en el PRD, documentarla adecuadamente (en el c√≥digo o en un README.md).

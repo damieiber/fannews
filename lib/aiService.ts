@@ -54,10 +54,23 @@ export async function extractNewsDataFromHtml(html: string): Promise<Partial<New
   };
 }
 
-async function getSummary(title: string, existingContent: string = ''): Promise<string> {
-  // AI is disabled, returning existing content or title as fallback.
-  console.warn('AI is disabled for summary generation. Returning existing content or title.');
-  return existingContent || title;
+export async function getSummary(title: string, content: string): Promise<string> {
+  if (!content) {
+    return title; // If no content, return title as a fallback
+  }
+
+  const prompt = `Please provide a concise, 2-3 sentence summary of the following article. Focus on the main points and ensure the summary is accurate and free of hallucinations.
+Article Title: ${title}
+Article Content: ${content}
+Summary:`;
+
+  try {
+    const rawSummary = await generateContentWithGemini(prompt);
+    return sanitizeHtml(rawSummary);
+  } catch (error) {
+    console.error('Error generating AI summary:', error);
+    return content.substring(0, 150) + '...' || title; // Fallback to truncated content or title on error
+  }
 }
 
 async function getCategory(title: string): Promise<string> {
@@ -73,7 +86,14 @@ export async function getEnhancedFeed(feed: FeedItem[]): Promise<FeedItem[]> {
 }
 
 export async function generateEphemerisDetail(title: string, date: string): Promise<string> {
-  // AI is disabled, returning fallback string
-  console.warn('AI is disabled for ephemeris detail generation. Returning fallback string.');
-  return `Detalle de efeméride de prueba para: ${title} en la fecha ${date} (IA Desactivada).`;
+  const prompt = `Generate a detailed and contextualized historical account for the ephemeris titled "${title}" which occurred on ${date}. Include relevant historical facts, key figures, and the significance of the event. The response should be engaging and informative, suitable for a fan hub.
+Ephemeris Detail:`;
+
+  try {
+    const rawDetail = await generateContentWithGemini(prompt);
+    return sanitizeHtml(rawDetail);
+  } catch (error) {
+    console.error('Error generating ephemeris detail:', error);
+    return `Detalle de efeméride para: ${title} en la fecha ${date} (Error al generar con IA).`; // Fallback on error
+  }
 }

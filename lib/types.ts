@@ -20,7 +20,7 @@ export interface NewsItem extends BaseFeedItem {
   type: 'news';
   title: string;
   aiSummary: string;
-  source: SourceMeta;
+  sourceName: string;
   publishedAt: string; // ISO date
   originalUrl: string;
 }
