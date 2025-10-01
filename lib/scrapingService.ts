@@ -24,36 +24,42 @@ async function fetchHtml(url: string): Promise<string> {
  * @param limit The maximum number of article links to return.
  * @returns A promise that resolves to an array of unique, absolute article URLs.
  */
-export async function getLinksFromSource(sourceUrl: string, limit: number = 10): Promise<string[]> {
-  console.log(`Scraping links from source: ${sourceUrl}`);
+export async function getLinksFromSource(sourceUrl: string, limit: number = 30, teamKey?: string, keywords?: string[] | null): Promise<string[]> {
+  console.log(`Scraping potential links from source: ${sourceUrl}`);
   const html = await fetchHtml(sourceUrl);
   const $ = cheerio.load(html);
   const articleUrls = new Set<string>();
 
-  // This selector is generic. For better results, it might need to be
-  // customized per source to target the specific list of articles.
   $('a').each((i, element) => {
-    if (articleUrls.size >= limit) {
-      return; // Stop if we have reached the limit
-    }
     const href = $(element).attr('href');
     if (href) {
       try {
         const absoluteUrl = new URL(href, sourceUrl).toString();
-        // Basic filter to avoid non-article links. This could be improved.
-        // e.g., check if the path has more than 2 segments.
-        const pathSegments = new URL(absoluteUrl).pathname.split('/').filter(Boolean);
-        if (absoluteUrl !== sourceUrl && pathSegments.length > 1) {
+        const isNotFragment = !absoluteUrl.includes('#');
+        const isSameOrigin = new URL(absoluteUrl).origin === new URL(sourceUrl).origin;
+
+        // Filter by teamKey relevance
+        const isRelevantToTeam = teamKey ?
+          (absoluteUrl.toLowerCase().includes(teamKey.toLowerCase()) || $(element).text().toLowerCase().includes(teamKey.toLowerCase())) :
+          false; // If no teamKey, assume not relevant by default if keywords are present
+
+        // Filter by additional keywords relevance
+        const isRelevantByKeywords = (keywords && keywords.length > 0) ?
+          keywords.some(keyword => absoluteUrl.toLowerCase().includes(keyword.toLowerCase()) || $(element).text().toLowerCase().includes(keyword.toLowerCase())) :
+          false; // If no keywords, assume not relevant by default if teamKey is not present
+
+        // A link is relevant if it matches the teamKey OR any of the provided keywords
+        const isRelevant = isRelevantToTeam || isRelevantByKeywords;
+
+        if (isNotFragment && isSameOrigin && isRelevant) {
           articleUrls.add(absoluteUrl);
         }
-      } catch (e) {
-        // Ignore invalid URLs
-      }
+      } catch (e) { /* Ignore invalid URLs */ }
     }
   });
 
-  console.log(`Found ${articleUrls.size} unique article links.`);
-  return Array.from(articleUrls);
+  console.log(`Found ${articleUrls.size} potential links.`);
+  return Array.from(articleUrls).slice(0, limit);
 }
 
 /**

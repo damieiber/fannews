@@ -1,5 +1,5 @@
 import { GoogleGenerativeAI, HarmCategory, HarmBlockThreshold } from '@google/generative-ai';
-import { sanitizeHtml } from './sanitize';
+import { sanitizeHtml } from './sanitize.js';
 
 // Define the structure for the articles we'll be processing
 export interface ArticleData {
@@ -7,6 +7,7 @@ export interface ArticleData {
   title: string;
   content: string;
   sourceName: string;
+  teamId: string; // Added teamId
 }
 
 // Define the structure for the output of the clustering function

@@ -1,97 +1,163 @@
-import { supabase, saveThemedArticle } from '../lib/supabaseService';
-import { getLinksFromSource, getContentFromUrl } from '../lib/scrapingService';
-import { clusterArticlesByTheme, summarizeThemedArticles, ArticleData } from '../lib/aiService';
+import { supabase, saveThemedArticle } from '../lib/supabaseService.js';
+import { getLinksFromSource, getContentFromUrl } from '../lib/scrapingService.js';
+import { clusterArticlesByTheme, summarizeThemedArticles, ArticleData } from '../lib/aiService.js';
+
+interface SourceWithTeamKey {
+  url: string;
+  name: string;
+  team_id: string;
+  teams: { key: string }[]; // Explicitly define teams as an array of objects
+  keywords: string[] | null; // Added keywords column
+}
+
+const MAX_LINKS_PER_SOURCE = 100;
+const VALID_ARTICLES_PER_SOURCE = 10;
+const MIN_CONTENT_LENGTH = 500;
+
+// Global unhandled promise rejection handler
+process.on('unhandledRejection', (reason, promise) => {
+  console.error('🚨 Unhandled Rejection at:', promise, 'reason:', reason);
+  // process.exit(1); // Optionally exit if this is a fatal unhandled rejection
+});
+
+// Global uncaught exception handler
+process.on('uncaughtException', (error) => {
+  console.error('🚨 Uncaught Exception:', error);
+  // process.exit(1); // Optionally exit if this is a fatal uncaught exception
+});
 
 async function main() {
-  console.log('🚀 Starting the full ingestion and clustering process...');
+  console.log('🚀 Starting the TEAM-CENTRIC ingestion and clustering process...');
 
   // 1. Fetch all sources from the database
-  console.log('1️⃣ Fetching news sources from the database...');
-  const { data: sources, error: sourcesError } = await supabase.from('sources').select('url, name, team_id');
+  console.log('1️⃣ Fetching news sources...');
+  const { data: fetchedSources, error: sourcesError } = await supabase.from('sources').select('url, name, team_id, teams(key), keywords');
   if (sourcesError) {
     console.error('Error fetching sources:', sourcesError);
     return;
   }
-  if (!sources || sources.length === 0) {
+  if (!fetchedSources || fetchedSources.length === 0) {
     console.log('No sources found. Exiting.');
     return;
   }
-  console.log(`Found ${sources.length} source(s).`);
+  console.log('Raw sources data fetched from Supabase:', JSON.stringify(fetchedSources, null, 2)); // Debug log
 
-  // 2. Scrape top 10 article links from each source
-  console.log('\n2️⃣ Scraping article links from each source...');
-  const allArticleUrls = new Set<string>();
-  const sourceUrlMap = new Map<string, { sourceName: string; teamId: string }>();
+  // Cast fetchedSources to the new interface
+  const sources: SourceWithTeamKey[] = fetchedSources as SourceWithTeamKey[];
 
-  for (const source of sources) {
-    const links = await getLinksFromSource(source.url, 10);
-    links.forEach(link => {
-        allArticleUrls.add(link);
-        sourceUrlMap.set(link, { sourceName: source.name, teamId: source.team_id });
-    });
-  }
-  console.log(`Found a total of ${allArticleUrls.size} unique article URLs across all sources.`);
+  // 2. Group sources by team_id
+  const sourcesByTeam: Record<string, { teamKey: string; sources: SourceWithTeamKey[] }> = {}; // Use SourceWithTeamKey[]
 
-  // 3. Fetch content for each unique article
-  console.log('\n3️⃣ Fetching content for each article...');
-  const articleContentPromises = Array.from(allArticleUrls).map(async (url): Promise<ArticleData | null> => {
-    try {
-      const { title, content } = await getContentFromUrl(url as string);
-      const { sourceName, teamId } = sourceUrlMap.get(url as string)!;
-      return { url: url as string, title, content, sourceName, teamId };
-    } catch (error) {
-      console.error(`Failed to fetch content from ${url}:`, (error as Error).message);
-      return null;
+  sources.forEach(source => {
+    const teamId = source.team_id;
+    let teamKey: string | undefined;
+
+    // Handle both array and object possibilities for source.teams
+    if (Array.isArray(source.teams)) {
+      teamKey = source.teams[0]?.key; // If it's an array, get key from first element
+    } else if (source.teams && typeof source.teams === 'object' && 'key' in source.teams) {
+      teamKey = (source.teams as { key: string }).key; // If it's an object, get key directly
     }
+
+    if (!teamId || !teamKey) return; // Skip sources without a team or teamKey
+
+    if (!sourcesByTeam[teamId]) {
+      sourcesByTeam[teamId] = { teamKey: teamKey, sources: [] };
+    }
+    sourcesByTeam[teamId].sources.push(source);
   });
-
-  const allArticles = (await Promise.all(articleContentPromises)).filter((a): a is ArticleData => a !== null && !!a.content);
-  console.log(`Successfully fetched content for ${allArticles.length} articles.`);
-
-  // 4. Cluster articles by theme using AI
-  console.log('\n4️⃣ Clustering articles by theme using AI...');
-  // For now, we assume all sources are for the same team if we process them all at once.
-  // A more advanced version could group sources by team_id first.
-  const themedGroups = await clusterArticlesByTheme(allArticles);
-  if (themedGroups.length === 0) {
-    console.log('AI could not identify any themes, or an error occurred. Exiting.');
-    return;
-  }
-  console.log(`AI identified ${themedGroups.length} unique themes.`);
-
-  // 5. Summarize and save each theme
-  console.log('\n5️⃣ Generating summaries and saving themed articles to the database...');
-  for (const group of themedGroups) {
-    console.log(`\n--- Processing theme: "${group.theme}" ---`);
-    console.log(`  Articles in this theme: ${group.articles.map(a => a.url).join(', ')}`);
-
-    // Generate summary
-    const summary = await summarizeThemedArticles(group.theme, group.articles);
-    console.log('  AI summary generated.');
-
-    // Save to database
-    // We'll use the team_id from the first article in the group.
-    // This assumes all articles in a theme will belong to the same team.
-    const teamId = group.articles[0]?.teamId;
-    if (!teamId) {
-        console.error(`Could not determine team_id for theme "${group.theme}". Skipping.`);
-        continue;
+  
+    console.log(`Found sources for ${Object.keys(sourcesByTeam).length} team(s).`);
+  
+    // 3. Process each team's sources separately
+    for (const teamId in sourcesByTeam) {
+      try { // <-- Start of team-level try/catch
+        const teamData = sourcesByTeam[teamId]; // Get teamData here
+        console.log(`\n\n🔥🔥🔥 Processing TEAM: ${teamData.teamKey} (ID: ${teamId}) 🔥🔥🔥`);
+        const teamSources = teamData.sources;
+        const allValidArticlesForTeam: ArticleData[] = [];
+  
+        // 3a. Scrape and validate articles for this team
+        console.log(`\n2️⃣ Scraping and validating articles for this team...`);
+        for (const source of teamSources) {
+          try { // <-- Start of source-level try/catch
+            console.log(`\n--- Processing source: ${source.name} ---`);
+            const potentialLinks = await getLinksFromSource(source.url, MAX_LINKS_PER_SOURCE, teamData.teamKey, source.keywords); // Pass teamData.teamKey and source.keywords
+            console.log(`  Found ${potentialLinks.length} potential links.`);
+            
+            let validArticlesCount = 0;
+            console.log(`  Validating links by fetching content sequentially (slower but more stable)...`);
+            for (const link of potentialLinks) {
+              if (validArticlesCount >= VALID_ARTICLES_PER_SOURCE) {
+                console.log(`  Reached limit of ${VALID_ARTICLES_PER_SOURCE} valid articles for this source.`);
+                break;
+              }
+              try {
+                const { title, content } = await getContentFromUrl(link);
+                if (content && content.length > MIN_CONTENT_LENGTH) {
+                  console.log(`    ✅ Valid article found: ${link}`);
+                  allValidArticlesForTeam.push({ url: link, title, content, sourceName: source.name, teamId });
+                  validArticlesCount++;
+                }
+              } catch (articleError) {
+                console.warn(`    ⚠️ Error fetching content for ${link}, skipping.`, (articleError as Error).message);
+              }
+            }
+          } catch (sourceError) {
+            console.error(`
+  🚨 Error processing source ${source.name} (${source.url}). Skipping.`, sourceError);
+          }
+        }
+  
+        console.log(`
+  Collected a total of ${allValidArticlesForTeam.length} valid articles for team ${teamId}.`);
+  
+        if (allValidArticlesForTeam.length === 0) {
+          console.log('No valid articles found for this team. Skipping to next team.');
+          continue;
+        }
+  
+        // 3b. Cluster articles for this team
+        console.log(`
+  3️⃣ Clustering articles for team ${teamId}...`);
+        const themedGroups = await clusterArticlesByTheme(allValidArticlesForTeam);
+        if (themedGroups.length === 0) {
+          console.log('AI could not identify any themes for this team. Skipping to next team.');
+          continue;
+        }
+        console.log(`AI identified ${themedGroups.length} unique themes for this team.`);
+  
+        // 3c. Summarize and save themes for this team
+        console.log(`
+  4️⃣ Generating summaries and saving themes for team ${teamId}...`);
+        for (const group of themedGroups) {
+          try { // <-- Start of group-level try/catch
+              console.log(`
+  --- Processing theme: "${group.theme}" ---`);
+              const summary = await summarizeThemedArticles(group.theme, group.articles);
+              console.log('  AI summary generated.');
+  
+              const originalLinks = group.articles.map(a => ({ url: a.url, source_name: a.sourceName, title: a.title }));
+              await saveThemedArticle(group.theme, summary, teamId, originalLinks);
+              console.log(`  ✅ Successfully saved theme "${group.theme}" to the database for team ${teamId}.`);
+          } catch (groupError) {
+              console.error(`
+  🚨 Error processing theme group "${group.theme}". Skipping.`, groupError);
+          }
+        }
+      } catch (teamError) {
+          console.error(`
+  
+  🚨🚨🚨 An unrecoverable error occurred while processing team ${teamId}. Skipping to next team. 🚨🚨🚨`, teamError);
+      }
     }
+  console.log(`
 
-    const originalLinks = group.articles.map(a => ({
-        url: a.url,
-        source_name: a.sourceName,
-        title: a.title
-    }));
-
-    await saveThemedArticle(group.theme, summary, teamId, originalLinks);
-    console.log(`  ✅ Successfully saved theme "${group.theme}" to the database.`);
-  }
-
-  console.log('\n🏁 Process complete.');
+🏁 Process complete.`);
 }
 
 main().catch(err => {
-  console.error('\nAn unexpected error occurred during the process:', err);
+  console.error(`
+An unexpected fatal error occurred during the process:`, err);
   process.exit(1);
 });

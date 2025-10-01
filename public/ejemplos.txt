@@ -1,0 +1,181 @@
+PS C:\Users\damie\DamiEiber\Laburo\FanNews\fanNews> npm run build:ingest  
+
+> fannews@0.1.0 build:ingest
+> tsc --project tsconfig.scripts.json
+
+PS C:\Users\damie\DamiEiber\Laburo\FanNews\fanNews> npm run ingest:sources
+
+> fannews@0.1.0 ingest:sources
+> npm run build:ingest && node --env-file .env.local dist/scripts/cluster-and-ingest.js
+
+
+> fannews@0.1.0 build:ingest
+> tsc --project tsconfig.scripts.json
+
+(node:37400) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/scripts/cluster-and-ingest.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\damie\DamiEiber\Laburo\FanNews\fannews\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+🚀 Starting the TEAM-CENTRIC ingestion and clustering process...
+1️⃣ Fetching news sources...
+Raw sources data fetched from Supabase: [
+  {
+    "url": "https://www.infobae.com/deportes/futbol/river-plate/",
+    "name": "Infobae - River Plate",
+    "team_id": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
+    "teams": {
+      "key": "River Plate"
+    }
+  },
+  {
+    "url": "https://tn.com.ar/tags/river-plate/",
+    "name": "TN - River Plate",
+    "team_id": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
+    "teams": {
+      "key": "River Plate"
+    }
+  },
+  {
+    "url": "https://www.clarin.com/tema/river-plate.html",
+    "name": "Clarín - River Plate",
+    "team_id": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
+    "teams": {
+      "key": "River Plate"
+    }
+  },
+  {
+    "url": "https://www.lanacion.com.ar/deportes/futbol/river-plate/",
+    "name": "La Nación - River Plate",
+    "team_id": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
+    "teams": {
+      "key": "River Plate"
+    }
+  },
+  {
+    "url": "https://www.mdzol.com/temas/river-plate-16.html",
+    "name": "Mdzol - River Plate",
+    "team_id": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
+    "teams": {
+      "key": "River Plate"
+    }
+  },
+  {
+    "url": "https://lapaginamillonaria.com/",
+    "name": "La Pagina Millonaria - River Plate",
+    "team_id": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
+    "teams": {
+      "key": "River Plate"
+    }
+  },
+  {
+    "url": "https://www.ole.com.ar/river-plate",
+    "name": "Olé - River Plate",
+    "team_id": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
+    "teams": {
+      "key": "River Plate"
+    }
+  }
+]
+Found sources for 1 team(s).
+
+
+🔥🔥🔥 Processing TEAM: River Plate (ID: f47ac10b-58cc-4372-a567-0e02b2c3d479) 🔥🔥🔥
+
+2️⃣ Scraping and validating articles for this team...
+
+--- Processing source: Infobae - River Plate ---
+Scraping potential links from source: https://www.infobae.com/deportes/futbol/river-plate/
+Found 6 potential links.
+  Found 6 potential links.
+  Validating links by fetching content sequentially (slower but more stable)...
+Scraping content from article: https://www.infobae.com/deportes/2025/09/29/video-la-reaccion-de-marcelo-gallardo-tras-la-derrota-de-river-plate-frente-deportivo-riestra/
+    ✅ Valid article found: https://www.infobae.com/deportes/2025/09/29/video-la-reaccion-de-marcelo-gallardo-tras-la-derrota-de-river-plate-frente-deportivo-riestra/
+Scraping content from article: https://www.infobae.com/deportes/2025/09/28/los-graves-errores-defensivos-de-river-plate-que-propiciaron-los-goles-de-deportivo-riestra/
+    ✅ Valid article found: https://www.infobae.com/deportes/2025/09/28/los-graves-errores-defensivos-de-river-plate-que-propiciaron-los-goles-de-deportivo-riestra/
+Scraping content from article: https://www.infobae.com/deportes/2025/09/25/la-sensible-baja-que-sufrio-racing-para-los-proximos-clasicos-ante-independiente-y-river-plate/
+    ✅ Valid article found: https://www.infobae.com/deportes/2025/09/25/la-sensible-baja-que-sufrio-racing-para-los-proximos-clasicos-ante-independiente-y-river-plate/
+Scraping content from article: https://www.infobae.com/colombia/deportes/2025/09/25/asi-califico-la-prensa-argentina-el-partido-de-kevin-castano-y-juan-fernando-quintero-con-river-plate-por-copa-libertadores-el-de-peor-rendimiento/
+    ✅ Valid article found: https://www.infobae.com/colombia/deportes/2025/09/25/asi-califico-la-prensa-argentina-el-partido-de-kevin-castano-y-juan-fernando-quintero-con-river-plate-por-copa-libertadores-el-de-peor-rendimiento/
+Scraping content from article: https://www.infobae.com/deportes/2025/09/25/gustavo-gomez-mostro-su-herida-de-guerra-tras-la-victoria-de-palmeiras-ante-river-plate-en-la-copa-libertadores/
+    ✅ Valid article found: https://www.infobae.com/deportes/2025/09/25/gustavo-gomez-mostro-su-herida-de-guerra-tras-la-victoria-de-palmeiras-ante-river-plate-en-la-copa-libertadores/
+Scraping content from article: https://www.infobae.com/deportes/2025/09/25/el-enojo-de-los-hinchas-de-river-plate-con-los-jugadores-en-brasil-tras-la-eliminacion-de-la-copa-libertadores-ante-palmeiras/
+    ✅ Valid article found: https://www.infobae.com/deportes/2025/09/25/el-enojo-de-los-hinchas-de-river-plate-con-los-jugadores-en-brasil-tras-la-eliminacion-de-la-copa-libertadores-ante-palmeiras/
+
+--- Processing source: TN - River Plate ---
+Scraping potential links from source: https://tn.com.ar/tags/river-plate/
+Found 0 potential links.
+  Found 0 potential links.
+  Validating links by fetching content sequentially (slower but more stable)...
+
+--- Processing source: Clarín - River Plate ---
+Scraping potential links from source: https://www.clarin.com/tema/river-plate.html
+Found 0 potential links.
+  Found 0 potential links.
+  Validating links by fetching content sequentially (slower but more stable)...
+
+--- Processing source: La Nación - River Plate ---
+Scraping potential links from source: https://www.lanacion.com.ar/deportes/futbol/river-plate/
+Found 0 potential links.
+  Found 0 potential links.
+  Validating links by fetching content sequentially (slower but more stable)...
+
+--- Processing source: Mdzol - River Plate ---
+Scraping potential links from source: https://www.mdzol.com/temas/river-plate-16.html
+Found 2 potential links.
+  Found 2 potential links.
+  Validating links by fetching content sequentially (slower but more stable)...
+Scraping content from article: https://www.mdzol.com/deportes/atento-gallardo-el-jugador-river-que-scaloni-podria-convocar-primera-vez-la-seleccion-argentina-n1349883
+    ✅ Valid article found: https://www.mdzol.com/deportes/atento-gallardo-el-jugador-river-que-scaloni-podria-convocar-primera-vez-la-seleccion-argentina-n1349883
+Scraping content from article: https://www.mdzol.com/deportes/sin-enzo-perez-el-nuevo-once-river-que-piensa-gallardo-jugar-la-final-contra-racing-n1349591
+    ✅ Valid article found: https://www.mdzol.com/deportes/sin-enzo-perez-el-nuevo-once-river-que-piensa-gallardo-jugar-la-final-contra-racing-n1349591
+
+--- Processing source: La Pagina Millonaria - River Plate ---
+Scraping potential links from source: https://lapaginamillonaria.com/
+Found 0 potential links.
+  Found 0 potential links.
+  Validating links by fetching content sequentially (slower but more stable)...
+
+--- Processing source: Olé - River Plate ---
+Scraping potential links from source: https://www.ole.com.ar/river-plate
+Found 0 potential links.
+  Found 0 potential links.
+  Validating links by fetching content sequentially (slower but more stable)...
+
+  Collected a total of 8 valid articles for team f47ac10b-58cc-4372-a567-0e02b2c3d479.
+
+  3️⃣ Clustering articles for team f47ac10b-58cc-4372-a567-0e02b2c3d479...
+AI identified 4 unique themes for this team.
+
+  4️⃣ Generating summaries and saving themes for team f47ac10b-58cc-4372-a567-0e02b2c3d479...
+
+  --- Processing theme: "La derrota de River Plate ante Deportivo Riestra" ---
+  AI summary generated.
+Saving themed article to database: "La derrota de River Plate ante Deportivo Riestra"
+Themed article saved with ID: 8e6d739f-a5dd-4931-8324-b41416c4fd7b
+Successfully saved 2 original article links for "La derrota de River Plate ante Deportivo Riestra".
+  ✅ Successfully saved theme "La derrota de River Plate ante Deportivo Riestra" to the database for team f47ac10b-58cc-4372-a567-0e02b2c3d479.
+
+  --- Processing theme: "La eliminación de River de la Copa Libertadores" ---
+  AI summary generated.
+Saving themed article to database: "La eliminación de River de la Copa Libertadores"
+Themed article saved with ID: 0fc924b2-464d-4415-8711-ec74a8c072f1
+Successfully saved 3 original article links for "La eliminación de River de la Copa Libertadores".
+  ✅ Successfully saved theme "La eliminación de River de la Copa Libertadores" to the database for team f47ac10b-58cc-4372-a567-0e02b2c3d479.
+
+  --- Processing theme: "Previa del partido River vs. Racing por Copa Argentina" ---
+  AI summary generated.
+Saving themed article to database: "Previa del partido River vs. Racing por Copa Argentina"
+Themed article saved with ID: e52c3dec-4f7f-44ae-8ebc-a781a7d1f06e
+Successfully saved 2 original article links for "Previa del partido River vs. Racing por Copa Argentina".
+  ✅ Successfully saved theme "Previa del partido River vs. Racing por Copa Argentina" to the database for team f47ac10b-58cc-4372-a567-0e02b2c3d479.
+
+  --- Processing theme: "Posible convocatoria de Lautaro Rivero a la Selección Argentina" ---
+  AI summary generated.
+Saving themed article to database: "Posible convocatoria de Lautaro Rivero a la Selección Argentina"
+Themed article saved with ID: 4bdb0b0f-ccf1-448e-9fdc-953bdaf37ad3
+Successfully saved 1 original article links for "Posible convocatoria de Lautaro Rivero a la Selección Argentina".
+  ✅ Successfully saved theme "Posible convocatoria de Lautaro Rivero a la Selección Argentina" to the database for team f47ac10b-58cc-4372-a567-0e02b2c3d479.
+
+
+🏁 Process complete.
+PS C:\Users\damie\DamiEiber\Laburo\FanNews\fanNews> 
