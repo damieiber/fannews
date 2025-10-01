@@ -2,9 +2,7 @@
 // app/page.tsx
 import { useEffect, useState } from 'react';
 import { NewsCard } from '@/components/cards/NewsCard';
-import { EphemerisCard } from '@/components/cards/EphemerisCard';
-import { PhotoOfDayCard } from '@/components/cards/PhotoOfDayCard';
-import type { FeedItem, NewsItem, GroupedNewsItem, EphemerisItem, PhotoOfDayItem } from '@/lib/types';
+import type { FeedItem, GroupedNewsItem } from '@/lib/types';
 
 export default function Home() {
   const [items, setItems] = useState<FeedItem[] | null>(null);
@@ -23,41 +21,25 @@ export default function Home() {
     };
   }, []);
 
-  const renderNewsCard = (item: NewsItem | GroupedNewsItem) => {
-    if (item.type === 'news_group') {
-      const group = item as GroupedNewsItem;
-      return (
-        <NewsCard
-          key={item.id}
-          id={group.id}
-          title={group.title}
-          aiSummary={group.aiSummary}
-          sourceName={group.articles[0]?.source.name ?? 'Varias fuentes'}
-          publishedAt={new Date(group.createdAt).toLocaleString()}
-          isGrouped={true}
-          groupCount={group.totalSources}
-          isFeatured={group.featuredArticleId === group.articles[0]?.id}
-        />
-      );
-    } else {
-      const news = item as NewsItem;
-      return (
-        <NewsCard
-          key={item.id}
-          id={news.id}
-          title={news.title}
-          aiSummary={news.aiSummary}
-          sourceName={news.source.name}
-          publishedAt={new Date(news.publishedAt).toLocaleString()}
-          isGrouped={false}
-        />
-      );
-    }
+  const renderNewsCard = (item: GroupedNewsItem) => {
+    const group = item as GroupedNewsItem;
+    return (
+      <NewsCard
+        key={item.id}
+        id={group.id}
+        title={group.title}
+        aiSummary={group.aiSummary}
+        sourceName={group.articles.length > 1 ? 'Varias fuentes' : group.articles[0]?.source.name ?? 'Fuente desconocida'}
+        publishedAt={new Date(group.publishedAt).toLocaleString()}
+        isGrouped={true}
+        groupCount={group.articles.length}
+      />
+    );
   };
 
   return (
     <div className='space-y-6'>
-      <h2 className='text-2xl font-bold text-gray-800 dark:text-gray-200 mb-4'>Últimas Noticias (Feed Principal)</h2>
+      <h2 className='text-2xl font-bold text-gray-800 dark:text-gray-200 mb-4'>Últimas Noticias</h2>
 
       {!items && !error && (
         <div className='grid gap-4'>
@@ -75,72 +57,9 @@ export default function Home() {
       {items && items.length === 0 && <p className='text-sm text-gray-500'>Aún no hay noticias. Vuelve a intentarlo en unos minutos.</p>}
 
       {items && items.length > 0 && (
-        <>
-          {(() => {
-            const photoOfDayItem = items.find((item): item is PhotoOfDayItem => item.type === 'photo_of_day');
-            const ephemerisItem = items.find((item): item is EphemerisItem => item.type === 'ephemeris');
-            const newsFeedItems = items.filter((item) => item.type === 'news' || item.type === 'news_group');
-
-            const renderedItems: JSX.Element[] = [];
-            let photoOfDayInserted = false;
-            let ephemerisInserted = false;
-
-            newsFeedItems.forEach((item, index) => {
-              // Render the current news item
-              renderedItems.push(renderNewsCard(item));
-
-              // Insert Photo of the Day after the first news item
-              if (index === 0 && photoOfDayItem && !photoOfDayInserted) {
-                renderedItems.push(
-                  <PhotoOfDayCard
-                    key={photoOfDayItem.id}
-                    imageUrl={photoOfDayItem.imageUrl}
-                    caption={photoOfDayItem.caption}
-                    originalPostUrl={photoOfDayItem.originalPostUrl}
-                  />
-                );
-                photoOfDayInserted = true;
-              }
-
-              // Insert Ephemeris after the second news item
-              if (index === 1 && ephemerisItem && !ephemerisInserted) {
-                renderedItems.push(
-                  <EphemerisCard
-                    key={ephemerisItem.id}
-                    id={ephemerisItem.id}
-                    title={ephemerisItem.title}
-                    shortSummary={ephemerisItem.shortSummary}
-                  />
-                );
-                ephemerisInserted = true;
-              }
-            });
-
-            // If Photo of the Day or Ephemeris were not inserted (e.g., insufficient news items), add them at the end
-            if (photoOfDayItem && !photoOfDayInserted) {
-              renderedItems.push(
-                <PhotoOfDayCard
-                  key={photoOfDayItem.id}
-                  imageUrl={photoOfDayItem.imageUrl}
-                  caption={photoOfDayItem.caption}
-                  originalPostUrl={photoOfDayItem.originalPostUrl}
-                />
-              );
-            }
-            if (ephemerisItem && !ephemerisInserted) {
-              renderedItems.push(
-                <EphemerisCard
-                  key={ephemerisItem.id}
-                  id={ephemerisItem.id}
-                  title={ephemerisItem.title}
-                  shortSummary={ephemerisItem.shortSummary}
-                />
-              );
-            }
-
-            return renderedItems;
-          })()}
-        </>
+        <div className="grid gap-4">
+          {items.map(item => renderNewsCard(item as GroupedNewsItem))}
+        </div>
       )}
     </div>
   );

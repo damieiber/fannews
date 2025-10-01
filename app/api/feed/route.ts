@@ -1,65 +1,108 @@
 import { NextResponse } from 'next/server';
-import { buildMockFeed } from '@/lib/mockFeed';
-import { generateEphemerisDetail } from '@/lib/aiService';
-import type { FeedItem, NewsItem, EphemerisItem } from '@/lib/types';
-import { promises as fs } from 'fs';
-import path from 'path';
+import { supabase } from '@/lib/supabaseService';
+import type { FeedItem } from '@/lib/types';
 
-const dataPath = path.join(process.cwd(), 'lib', 'data.json');
-
-async function readNewsData(): Promise<NewsItem[]> {
+export async function GET(request: Request) {
   try {
-    const fileContent = await fs.readFile(dataPath, 'utf-8');
-    return JSON.parse(fileContent);
-  } catch (error) {
-    if (error.code === 'ENOENT') {
-      return []; // Si no hay noticias, devuelve un array vacío
+    const { searchParams } = new URL(request.url);
+    const id = searchParams.get('id');
+
+    if (id) {
+      console.log(`🚀 Fetching feed item with id ${id} from Supabase...`);
+      const { data: themedArticle, error } = await supabase
+        .from('themed_articles')
+        .select(`
+          id,
+          title,
+          summary,
+          published_at,
+          created_at,
+          team_id,
+          original_article_links (
+            id,
+            url,
+            source_name,
+            title
+          )
+        `)
+        .eq('id', id)
+        .single();
+
+      if (error) {
+        console.error(`Error fetching themed article with id ${id}:`, error);
+        throw error;
+      }
+
+      if (!themedArticle) {
+        return new NextResponse('Not Found', { status: 404 });
+      }
+
+      const feedItem: FeedItem = {
+        id: themedArticle.id,
+        type: 'news_group',
+        title: themedArticle.title,
+        aiSummary: themedArticle.summary,
+        teamId: themedArticle.team_id,
+        createdAt: themedArticle.created_at,
+        publishedAt: themedArticle.published_at,
+        articles: themedArticle.original_article_links.map(link => ({
+          id: link.id,
+          title: link.title,
+          originalUrl: link.url,
+          source: { name: link.source_name },
+        })),
+      };
+
+      return NextResponse.json({ items: [feedItem] });
+
+    } else {
+      console.log('🚀 Fetching feed from Supabase...');
+
+      const { data: themedArticles, error } = await supabase
+        .from('themed_articles')
+        .select(`
+          id,
+          title,
+          summary,
+          published_at,
+          created_at,
+          team_id,
+          original_article_links (
+            id,
+            url,
+            source_name,
+            title
+          )
+        `)
+        .order('published_at', { ascending: false });
+
+      if (error) {
+        console.error('Error fetching themed articles:', error);
+        throw error;
+      }
+
+      const feedItems: FeedItem[] = themedArticles.map(article => ({
+        id: article.id,
+        type: 'news_group',
+        title: article.title,
+        aiSummary: article.summary,
+        teamId: article.team_id,
+        createdAt: article.created_at,
+        publishedAt: article.published_at,
+        articles: article.original_article_links.map(link => ({
+          id: link.id,
+          title: link.title,
+          originalUrl: link.url,
+          source: { name: link.source_name },
+        })),
+      }));
+
+      console.log(`✅ Feed built successfully with ${feedItems.length} items`);
+      return NextResponse.json({ items: feedItems });
     }
-    console.error('Error reading news data:', error);
-    return []; // Devuelve vacío en caso de otros errores
-  }
-}
 
-export async function GET() {
-  try {
-    console.log('🚀 Building feed with AI-powered content...');
-
-    // 1. Cargar noticias reales desde data.json
-    const realNews = await readNewsData();
-
-    // 2. Cargar items que no son noticias desde el mock (e.g., efemérides, foto del día)
-    const mockItems = buildMockFeed();
-    const otherItems = mockItems.filter((item) => item.type !== 'news' && item.type !== 'news_group');
-
-    const feedItems: FeedItem[] = [...realNews, ...otherItems];
-
-    // 3. Procesar y mejorar items con IA (ej: efemérides)
-    const processedFeed = await Promise.all(
-      feedItems.map(async (item) => {
-        if (item.type === 'ephemeris') {
-          console.log('🤖 Generating AI content for ephemeris:', item.title);
-          try {
-            const aiDetail = await generateEphemerisDetail(item.title, '1996-06-26');
-            return { ...item, detail: aiDetail };
-          } catch (error) {
-            console.error('Error generating AI content for ephemeris:', error);
-            return item; // Fallback al item original
-          }
-        }
-        return item;
-      })
-    );
-
-    // 4. Ordenar el feed por fecha de creación descendente
-    processedFeed.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
-
-    console.log(`✅ Feed built successfully with ${processedFeed.length} items`);
-    return NextResponse.json({ items: processedFeed });
   } catch (error) {
     console.error('Error building feed:', error);
-
-    // Fallback a los datos mock si todo lo demás falla
-    console.log('Falling back to mock data');
-    return NextResponse.json({ items: buildMockFeed() });
+    return new NextResponse('Internal Server Error', { status: 500 });
   }
 }

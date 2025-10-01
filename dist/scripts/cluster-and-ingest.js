@@ -18,7 +18,7 @@ async function main() {
     console.log('🚀 Starting the TEAM-CENTRIC ingestion and clustering process...');
     // 1. Fetch all sources from the database
     console.log('1️⃣ Fetching news sources...');
-    const { data: fetchedSources, error: sourcesError } = await supabase.from('sources').select('url, name, team_id, teams(key)');
+    const { data: fetchedSources, error: sourcesError } = await supabase.from('sources').select('url, name, team_id, teams(key), keywords');
     if (sourcesError) {
         console.error('Error fetching sources:', sourcesError);
         return;
@@ -62,7 +62,7 @@ async function main() {
             for (const source of teamSources) {
                 try { // <-- Start of source-level try/catch
                     console.log(`\n--- Processing source: ${source.name} ---`);
-                    const potentialLinks = await getLinksFromSource(source.url, MAX_LINKS_PER_SOURCE, teamData.teamKey); // Pass teamData.teamKey
+                    const potentialLinks = await getLinksFromSource(source.url, MAX_LINKS_PER_SOURCE, teamData.teamKey, source.keywords); // Pass teamData.teamKey and source.keywords
                     console.log(`  Found ${potentialLinks.length} potential links.`);
                     let validArticlesCount = 0;
                     console.log(`  Validating links by fetching content sequentially (slower but more stable)...`);

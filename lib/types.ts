@@ -12,26 +12,36 @@ export interface SourceMeta {
 export interface BaseFeedItem {
   id: string;
   type: 'news' | 'news_group' | 'ephemeris' | 'photo_of_day';
-  teamKey: TeamKey;
+  teamId: string; // Changed from teamKey
   createdAt: string; // ISO date
+}
+
+export interface ArticleLink {
+  id: string;
+  title: string;
+  originalUrl: string;
+  source: {
+    name: string;
+  };
 }
 
 export interface NewsItem extends BaseFeedItem {
   type: 'news';
   title: string;
   aiSummary: string;
-  sourceName: string;
   publishedAt: string; // ISO date
   originalUrl: string;
+  source: {
+    name: string;
+  };
 }
 
 export interface GroupedNewsItem extends BaseFeedItem {
   type: 'news_group';
-  title: string; // From best article
-  aiSummary: string; // From best article
-  featuredArticleId: string;
-  totalSources: number;
-  articles: Array<NewsItem>;
+  title: string;
+  aiSummary: string;
+  publishedAt: string; // ISO date
+  articles: ArticleLink[];
 }
 
 export interface EphemerisItem extends BaseFeedItem {

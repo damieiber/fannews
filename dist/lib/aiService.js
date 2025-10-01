@@ -95,10 +95,10 @@ export async function summarizeThemedArticles(theme, articles) {
     Tu tarea es leer y sintetizar la información de TODOS los artículos para crear un único resumen consolidado, coherente y bien redactado en **castellano**.
 
     El resumen debe:
-    - Ser objetivo y neutral, combinando los datos de las distintas fuentes.
+    - Ser objetivo, neutral y riguroso, combinando los datos de las distintas fuentes.
     - Tener una longitud de 3 a 5 párrafos.
     - No inventar información que no esté en los textos proporcionados.
-    - Estar escrito en un estilo atractivo y fácil de leer para un fanático del deporte.
+    - Estar escrito en un estilo periodístico, formal y objetivo, evitando el lenguaje coloquial.
 
     Aquí están los artículos para sintetizar:
     ${JSON.stringify(articlesInput)}

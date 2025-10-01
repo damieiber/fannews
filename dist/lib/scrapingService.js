@@ -22,7 +22,7 @@ async function fetchHtml(url) {
  * @param limit The maximum number of article links to return.
  * @returns A promise that resolves to an array of unique, absolute article URLs.
  */
-export async function getLinksFromSource(sourceUrl, limit = 30, teamKey) {
+export async function getLinksFromSource(sourceUrl, limit = 30, teamKey, keywords) {
     console.log(`Scraping potential links from source: ${sourceUrl}`);
     const html = await fetchHtml(sourceUrl);
     const $ = cheerio.load(html);
@@ -34,11 +34,17 @@ export async function getLinksFromSource(sourceUrl, limit = 30, teamKey) {
                 const absoluteUrl = new URL(href, sourceUrl).toString();
                 const isNotFragment = !absoluteUrl.includes('#');
                 const isSameOrigin = new URL(absoluteUrl).origin === new URL(sourceUrl).origin;
-                // New: Filter by teamKey relevance
+                // Filter by teamKey relevance
                 const isRelevantToTeam = teamKey ?
                     (absoluteUrl.toLowerCase().includes(teamKey.toLowerCase()) || $(element).text().toLowerCase().includes(teamKey.toLowerCase())) :
-                    true; // If no teamKey, assume all links are relevant
-                if (isNotFragment && isSameOrigin && isRelevantToTeam) {
+                    false; // If no teamKey, assume not relevant by default if keywords are present
+                // Filter by additional keywords relevance
+                const isRelevantByKeywords = (keywords && keywords.length > 0) ?
+                    keywords.some(keyword => absoluteUrl.toLowerCase().includes(keyword.toLowerCase()) || $(element).text().toLowerCase().includes(keyword.toLowerCase())) :
+                    false; // If no keywords, assume not relevant by default if teamKey is not present
+                // A link is relevant if it matches the teamKey OR any of the provided keywords
+                const isRelevant = isRelevantToTeam || isRelevantByKeywords;
+                if (isNotFragment && isSameOrigin && isRelevant) {
                     articleUrls.add(absoluteUrl);
                 }
             }

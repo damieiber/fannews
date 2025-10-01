@@ -6,7 +6,7 @@ import type { FeedItem, NewsItem, GroupedNewsItem } from '@/lib/types';
 
 async function getFeedItem(id: string): Promise<NewsItem | GroupedNewsItem | undefined> {
   try {
-    const response = await fetch(`http://localhost:3001/api/feed`, { cache: 'no-store' });
+    const response = await fetch(`http://localhost:3000/api/feed?id=${id}`, { cache: 'no-store' });
     if (!response.ok) {
       console.error('Failed to fetch feed', response.status, response.statusText);
       return undefined;
