@@ -7,13 +7,14 @@ interface NewsCardProps {
   id?: string;
   title: string;
   aiSummary: string; // Resumen generado por IA (Historia 1.4a)
+  shortSummary?: string; // The new, shorter summary for previews
   sourceName: string;
   publishedAt: string; // Fecha de publicación
   isGrouped: boolean;
   groupCount?: number; // Número de fuentes si está agrupada
 }
 
-export function NewsCard({ id, title, aiSummary, sourceName, publishedAt, isGrouped, groupCount = 1 }: NewsCardProps) {
+export function NewsCard({ id, title, aiSummary, shortSummary, sourceName, publishedAt, isGrouped, groupCount = 1 }: NewsCardProps) {
   const metadata = isGrouped ? `${sourceName}` : `Fuente: ${sourceName}`;
 
   const href = `/news/${id ?? 'unknown'}`;
@@ -30,10 +31,9 @@ export function NewsCard({ id, title, aiSummary, sourceName, publishedAt, isGrou
         </CardHeader>
 
         <CardContent>
-          <CardDescription className='text-base text-gray-700 dark:text-gray-300 mb-3'>
-            <Zap className='inline h-4 w-4 mr-1 text-red-500' />
-            {aiSummary}
-          </CardDescription>
+        <p className="text-sm text-gray-600 dark:text-gray-400 line-clamp-3">
+          {shortSummary ? shortSummary : aiSummary}
+        </p>
 
           <div className='flex flex-wrap justify-between items-center text-xs text-gray-600 dark:text-gray-400 mt-2 gap-2'>
             <span className='inline-flex items-center gap-1 rounded-full bg-gray-100 dark:bg-gray-800 px-2 py-1'>

@@ -111,10 +111,9 @@ async function main() {
                 try { // <-- Start of group-level try/catch
                     console.log(`
   --- Processing theme: "${group.theme}" ---`);
-                    const summary = await summarizeThemedArticles(group.theme, group.articles);
-                    console.log('  AI summary generated.');
-                    const originalLinks = group.articles.map(a => ({ url: a.url, source_name: a.sourceName, title: a.title }));
-                    await saveThemedArticle(group.theme, summary, teamId, originalLinks);
+                    const { fullSummary, shortSummary } = await summarizeThemedArticles(group.theme, group.articles);
+                    // 5. Save the themed article and its original links to the database
+                    await saveThemedArticle(group.theme, fullSummary, shortSummary, teamId, group.articles.map(a => ({ url: a.url, source_name: a.sourceName, title: a.title })));
                     console.log(`  ✅ Successfully saved theme "${group.theme}" to the database for team ${teamId}.`);
                 }
                 catch (groupError) {

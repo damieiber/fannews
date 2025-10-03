@@ -2,10 +2,10 @@
 Runtime ReferenceError
 
 ## Error Message
-Zap is not defined
+item is not defined
 
 
-    at NewsCard (components/cards/NewsCard.tsx:34:14)
+    at NewsCard (components/cards/NewsCard.tsx:34:12)
     at renderNewsCard (app/page.tsx:27:7)
     at <unknown> (app/page.tsx:61:30)
     at Array.map (<anonymous>:null:null)
@@ -13,11 +13,11 @@ Zap is not defined
 
 ## Code Frame
   32 |         <CardContent>
-  33 |           <CardDescription className='text-base text-gray-700 dark:text-gray-300 mb-3'>
-> 34 |             <Zap className='inline h-4 w-4 mr-1 text-red-500' />
-     |              ^
-  35 |             {aiSummary}
-  36 |           </CardDescription>
-  37 |
+  33 |         <p className="text-sm text-gray-600 dark:text-gray-400 line-clamp-3">
+> 34 |           {item.shortSummary ? item.shortSummary : item.aiSummary}
+     |            ^
+  35 |         </p>
+  36 |
+  37 |           <div className='flex flex-wrap justify-between items-center text-xs text-gray-600 dark:text-gray-400 mt-2 gap-2'>
 
 Next.js version: 15.5.4 (Turbopack)

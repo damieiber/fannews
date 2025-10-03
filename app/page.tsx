@@ -29,6 +29,7 @@ export default function Home() {
         id={group.id}
         title={group.title}
         aiSummary={group.aiSummary}
+        shortSummary={group.shortSummary} // Pass the new short summary
         sourceName={group.articles.length > 1 ? 'Varias fuentes' : group.articles[0]?.source.name ?? 'Fuente desconocida'}
         publishedAt={new Date(group.publishedAt).toLocaleString()}
         isGrouped={true}

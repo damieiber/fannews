@@ -20,20 +20,42 @@ const safetySettings = [
     { category: HarmCategory.HARM_CATEGORY_HATE_SPEECH, threshold: HarmBlockThreshold.BLOCK_MEDIUM_AND_ABOVE },
     { category: HarmCategory.HARM_CATEGORY_SEXUALLY_EXPLICIT, threshold: HarmBlockThreshold.BLOCK_MEDIUM_AND_ABOVE },
 ];
+const MAX_RETRIES = 3;
+const RETRY_DELAY = 5000; // 5 seconds
 async function generateContentWithGemini(prompt, json = false) {
     if (!genAI) {
         throw new Error('Gemini AI not available. Check API_KEY.');
     }
     const model = genAI.getGenerativeModel({
-        model: 'gemini-2.5-flash', // Using a more powerful model for complex tasks
+        model: 'gemini-2.5-flash',
         generationConfig: {
             ...generationConfig,
             responseMimeType: json ? 'application/json' : 'text/plain',
         },
         safetySettings,
     });
-    const result = await model.generateContent(prompt);
-    return result.response.text();
+    let lastError = null;
+    for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
+        try {
+            const result = await model.generateContent(prompt);
+            return result.response.text();
+        }
+        catch (error) {
+            lastError = error;
+            // Check if the error is a 503 Service Unavailable
+            if (error.status === 503) {
+                console.warn(`Attempt ${attempt} failed with 503 Service Unavailable. Retrying in ${RETRY_DELAY / 1000}s...`);
+                await new Promise(resolve => setTimeout(resolve, RETRY_DELAY));
+            }
+            else {
+                // For other errors, don't retry
+                throw error;
+            }
+        }
+    }
+    // If all retries failed
+    console.error('All retries failed.');
+    throw lastError;
 }
 /**
  * Takes a list of articles and groups them by common themes using an AI model.
@@ -47,17 +69,20 @@ export async function clusterArticlesByTheme(articles) {
     }
     const articlesInput = articles.map(a => ({ url: a.url, title: a.title, content: a.content.substring(0, 2000) }));
     const prompt = `
-    You are a sports news editor for a fan website. Your task is to analyze the following list of news articles and group them by the main event or theme they cover.
+    Task: Group the provided news articles by a highly specific, shared theme. 
 
-    Analyze the provided articles (URL, title, and content snippet) and identify the core underlying news story or event for each one. Some articles might be about the same event (e.g., a specific match, a player transfer, an injury report).
+    Rules:
+    1.  **Strict Grouping:** Only group articles that cover the exact same event, protagonist, or central news story. (e.g., multiple reports on a specific player's injury).
+    2.  **No Broad Themes:** Do not group articles on loosely related topics (e.g., a transfer rumor and a player injury are different themes).
+    3.  **Fallback Category:** If an article does not share a specific theme with at least one other, assign it the theme "Noticias Varias".
+    4.  **Theme Title:** Create a short, descriptive theme title in Spanish for each group.
 
-    Group the articles that cover the same main event. For each group, create a short, descriptive theme title (in Spanish) that summarizes the event.
+    Output Format: 
+    Return a valid JSON array of objects. Each object must have two keys:
+    1. "theme": The Spanish theme title.
+    2. "urls": An array of URL strings for that theme.
 
-    Provide the output as a JSON array of objects. Each object should have two keys:
-    1. "theme": A string with the theme title you created (e.g., "La lesión de Juan Pérez", "River Plate ganó la copa").
-    2. "urls": An array of strings, where each string is the URL of an article belonging to that theme.
-
-    Here is the list of articles to process:
+    Articles to Process:
     ${JSON.stringify(articlesInput)}
 
     JSON Output:
@@ -86,31 +111,44 @@ export async function clusterArticlesByTheme(articles) {
 export async function summarizeThemedArticles(theme, articles) {
     if (!genAI) {
         console.warn('AI disabled. Returning placeholder summary.');
-        return `Este es un resumen de marcador de posición para el tema "${theme}".`;
+        return {
+            shortSummary: `Este es un resumen corto para el tema "${theme}".`,
+            fullSummary: `Este es un resumen de marcador de posición para el tema "${theme}".`,
+        };
     }
     const articlesInput = articles.map(a => ({ source: a.sourceName, title: a.title, content: a.content }));
     const prompt = `
     Actúa como un periodista deportivo experto. A continuación, se te proporcionan varios artículos de diferentes fuentes, todos sobre el mismo tema: "${theme}".
 
-    Tu tarea es leer y sintetizar la información de TODOS los artículos para crear un único resumen consolidado, coherente y bien redactado en **castellano**.
+    Tu tarea es leer y sintetizar la información de TODOS los artículos para crear dos resúmenes en castellano y devolverlos en formato JSON.
 
-    El resumen debe:
-    - Ser objetivo, neutral y riguroso, combinando los datos de las distintas fuentes.
-    - Tener una longitud de 3 a 5 párrafos.
-    - No inventar información que no esté en los textos proporcionados.
-    - Estar escrito en un estilo periodístico, formal y objetivo, evitando el lenguaje coloquial.
+    1.  **fullSummary**: Un resumen consolidado, coherente y bien redactado. Debe ser objetivo, tener de 3 a 5 párrafos y combinar la información de todas las fuentes sin inventar datos.
+    2.  **shortSummary**: Un resumen de vista previa, mucho más corto. Debe consistir en una "bajada" (una frase introductoria potente) y un máximo de 2 párrafos cortos.
+
+    El formato de salida debe ser un objeto JSON con las claves "fullSummary" y "shortSummary".
 
     Aquí están los artículos para sintetizar:
     ${JSON.stringify(articlesInput)}
 
-    Resumen consolidado en castellano:
+    JSON Output:
   `;
     try {
-        const rawSummary = await generateContentWithGemini(prompt);
-        return sanitizeHtml(rawSummary);
+        const rawJson = await generateContentWithGemini(prompt, true);
+        // Basic cleanup to find the JSON object
+        const startIndex = rawJson.indexOf('{');
+        const endIndex = rawJson.lastIndexOf('}');
+        const jsonString = rawJson.substring(startIndex, endIndex + 1);
+        const summaries = JSON.parse(jsonString);
+        // Sanitize the output
+        summaries.fullSummary = sanitizeHtml(summaries.fullSummary || '');
+        summaries.shortSummary = sanitizeHtml(summaries.shortSummary || '');
+        return summaries;
     }
     catch (error) {
         console.error(`Error generating summary for theme "${theme}":`, error);
-        return `No se pudo generar el resumen para el tema "${theme}" debido a un error.`;
+        return {
+            shortSummary: `No se pudo generar el resumen corto para el tema "${theme}".`,
+            fullSummary: `No se pudo generar el resumen para el tema "${theme}" debido a un error.`,
+        };
     }
 }

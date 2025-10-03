@@ -39,7 +39,8 @@ export interface NewsItem extends BaseFeedItem {
 export interface GroupedNewsItem extends BaseFeedItem {
   type: 'news_group';
   title: string;
-  aiSummary: string;
+  aiSummary: string; // The full, detailed summary
+  shortSummary?: string; // The new, shorter summary for previews
   publishedAt: string; // ISO date
   articles: ArticleLink[];
 }

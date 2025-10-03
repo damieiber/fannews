@@ -50,7 +50,8 @@ interface OriginalArticleLink {
 
 export async function saveThemedArticle(
   title: string,
-  summary: string,
+  summary: string, // full summary
+  shortSummary: string,
   teamId: string,
   originalArticles: OriginalArticleLink[]
 ): Promise<void> {
@@ -61,7 +62,8 @@ export async function saveThemedArticle(
     .from('themed_articles')
     .insert({
       title,
-      summary,
+      summary, // full summary
+      short_summary: shortSummary,
       team_id: teamId,
       published_at: new Date().toISOString(),
     })
@@ -99,4 +101,45 @@ export async function saveThemedArticle(
   }
 
   console.log(`Successfully saved ${linksToInsert.length} original article links for "${title}".`);
+}
+
+export async function getThemedArticleWithOriginals(id: string) {
+  console.log(`Fetching themed article with ID: ${id}`);
+
+  const { data: themedArticle, error: themedArticleError } = await supabase
+    .from('themed_articles')
+    .select('*')
+    .eq('id', id)
+    .single();
+
+  if (themedArticleError) {
+    console.error('Error fetching themed article:', themedArticleError);
+    if (themedArticleError.code === 'PGRST116') return null; // Not found
+    throw themedArticleError;
+  }
+
+  if (!themedArticle) {
+    console.log(`No themed article found for ID: ${id}`);
+    return null;
+  }
+
+  console.log(`Found themed article: "${themedArticle.title}". Now fetching original links.`);
+
+  const { data: originalLinks, error: linksError } = await supabase
+    .from('original_article_links')
+    .select('*')
+    .eq('themed_article_id', themedArticle.id);
+
+  if (linksError) {
+    console.error('Error fetching original article links:', linksError);
+    // We still have the main article, so we could potentially return it with empty links
+    throw linksError;
+  }
+
+  console.log(`Found ${originalLinks?.length || 0} original links.`);
+
+  return {
+    ...themedArticle,
+    original_article_links: originalLinks || [],
+  };
 }

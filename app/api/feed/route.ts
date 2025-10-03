@@ -58,47 +58,39 @@ export async function GET(request: Request) {
     } else {
       console.log('🚀 Fetching feed from Supabase...');
 
-      const { data: themedArticles, error } = await supabase
-        .from('themed_articles')
-        .select(`
-          id,
-          title,
-          summary,
-          published_at,
-          created_at,
-          team_id,
-          original_article_links (
-            id,
-            url,
-            source_name,
-            title
-          )
-        `)
-        .order('published_at', { ascending: false });
+    const { data: themedArticles, error } = await supabase
+      .from('themed_articles')
+      .select('id, title, summary, short_summary, published_at, team_id, original_article_links(id, url, source_name, title)')
+      .order('published_at', { ascending: false })
+      .limit(50);
 
-      if (error) {
-        console.error('Error fetching themed articles:', error);
-        throw error;
-      }
+    if (error) {
+      console.error('Error fetching themed articles:', error);
+      throw error;
+    }
 
-      const feedItems: FeedItem[] = themedArticles.map(article => ({
-        id: article.id,
-        type: 'news_group',
-        title: article.title,
-        aiSummary: article.summary,
-        teamId: article.team_id,
-        createdAt: article.created_at,
-        publishedAt: article.published_at,
-        articles: article.original_article_links.map(link => ({
-          id: link.id,
-          title: link.title,
-          originalUrl: link.url,
-          source: { name: link.source_name },
-        })),
-      }));
+    console.log(`✅ Feed built successfully with ${themedArticles.length} items`);
 
-      console.log(`✅ Feed built successfully with ${feedItems.length} items`);
-      return NextResponse.json({ items: feedItems });
+    // Map to the GroupedNewsItem type
+    const groupedNewsItems: GroupedNewsItem[] = themedArticles.map(article => ({
+      id: article.id,
+      type: 'news_group',
+      title: article.title,
+      aiSummary: article.summary, // This is the full summary
+      shortSummary: article.short_summary, // This is the new short summary
+      publishedAt: article.published_at,
+      teamId: article.team_id,
+      articles: article.original_article_links.map(link => ({
+        id: link.id,
+        title: link.title,
+        originalUrl: link.url,
+        source: {
+          name: link.source_name,
+        },
+      })),
+    }));
+
+    return NextResponse.json({ items: groupedNewsItems });
     }
 
   } catch (error) {
