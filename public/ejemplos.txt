@@ -1,45 +1,46 @@
-11:38:46.971 Running build in Washington, D.C., USA (East) – iad1
-11:38:46.972 Build machine configuration: 2 cores, 8 GB
-11:38:46.988 Cloning github.com/damieiber/fannews (Branch: main, Commit: 98105a0)
-11:38:47.126 Previous build caches not available
-11:38:47.512 Cloning completed: 524.000ms
-11:38:47.821 Running "vercel build"
-11:38:48.222 Vercel CLI 48.2.0
-11:38:48.612 Installing dependencies...
-11:38:52.842 npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
-11:39:03.376 
-11:39:03.376 added 510 packages in 14s
-11:39:03.377 
-11:39:03.377 177 packages are looking for funding
-11:39:03.377   run `npm fund` for details
-11:39:03.459 Detected Next.js version: 15.5.4
-11:39:03.464 Running "npm run build"
-11:39:03.576 
-11:39:03.577 > fannews@0.1.0 build
-11:39:03.577 > next build --turbopack
-11:39:03.577 
-11:39:04.356 Attention: Next.js now collects completely anonymous telemetry regarding usage.
-11:39:04.357 This information is used to shape Next.js' roadmap and prioritize features.
-11:39:04.357 You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
-11:39:04.357 https://nextjs.org/telemetry
-11:39:04.358 
-11:39:04.410    ▲ Next.js 15.5.4 (Turbopack)
-11:39:04.411 
-11:39:04.513    Creating an optimized production build ...
-11:39:14.145  ✓ Finished writing to disk in 13ms
-11:39:14.216  ✓ Compiled successfully in 9.0s
-11:39:14.222    Linting and checking validity of types ...
-11:39:21.242 Failed to compile.
-11:39:21.242 
-11:39:21.242 ./app/news/[id]/page.tsx:30:50
-11:39:21.242 Type error: Parameter 'link' implicitly has an 'any' type.
-11:39:21.242 
-11:39:21.242 [0m [90m 28 |[39m           [33m<[39m[33mh3[39m className[33m=[39m[32m'font-semibold mt-6 mb-3'[39m[33m>[39m[33mFuentes[39m [33mOriginales[39m[33m<[39m[33m/[39m[33mh3[39m[33m>[39m
-11:39:21.243  [90m 29 |[39m           [33m<[39m[33mdiv[39m className[33m=[39m[32m'space-y-3'[39m[33m>[39m
-11:39:21.243 [31m[1m>[22m[39m[90m 30 |[39m             {article[33m.[39moriginal_article_links[33m.[39mmap((link) [33m=>[39m (
-11:39:21.243  [90m    |[39m                                                  [31m[1m^[22m[39m
-11:39:21.243  [90m 31 |[39m               [33m<[39m[33mdiv[39m key[33m=[39m{link[33m.[39mid} className[33m=[39m[32m'border rounded-lg p-3 hover:bg-gray-50 transition-colors'[39m[33m>[39m
-11:39:21.243  [90m 32 |[39m                 [33m<[39m[33mdiv[39m className[33m=[39m[32m'font-medium'[39m[33m>[39m{link[33m.[39mtitle}[33m<[39m[33m/[39m[33mdiv[39m[33m>[39m
-11:39:21.244  [90m 33 |[39m                 [33m<[39m[33mdiv[39m className[33m=[39m[32m'text-xs text-gray-500 mb-1'[39m[33m>[39m{link[33m.[39msource_name}[33m<[39m[33m/[39m[33mdiv[39m[33m>[39m[0m
-11:39:21.266 Next.js build worker exited with code: 1 and signal: null
-11:39:21.289 Error: Command "npm run build" exited with 1
+11:42:12.596 Running build in Washington, D.C., USA (East) – iad1
+11:42:12.596 Build machine configuration: 2 cores, 8 GB
+11:42:12.608 Cloning github.com/damieiber/fannews (Branch: main, Commit: e188efe)
+11:42:12.741 Previous build caches not available
+11:42:13.117 Cloning completed: 509.000ms
+11:42:13.383 Running "vercel build"
+11:42:13.756 Vercel CLI 48.2.0
+11:42:14.060 Installing dependencies...
+11:42:17.842 npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+11:42:28.264 
+11:42:28.264 added 510 packages in 14s
+11:42:28.265 
+11:42:28.265 177 packages are looking for funding
+11:42:28.265   run `npm fund` for details
+11:42:28.329 Detected Next.js version: 15.5.4
+11:42:28.341 Running "npm run build"
+11:42:28.457 
+11:42:28.457 > fannews@0.1.0 build
+11:42:28.457 > next build --turbopack
+11:42:28.458 
+11:42:29.177 Attention: Next.js now collects completely anonymous telemetry regarding usage.
+11:42:29.178 This information is used to shape Next.js' roadmap and prioritize features.
+11:42:29.178 You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+11:42:29.178 https://nextjs.org/telemetry
+11:42:29.178 
+11:42:29.230    ▲ Next.js 15.5.4 (Turbopack)
+11:42:29.230 
+11:42:29.298    Creating an optimized production build ...
+11:42:36.867  ✓ Finished writing to disk in 12ms
+11:42:36.888  ✓ Compiled successfully in 7.0s
+11:42:36.892    Linting and checking validity of types ...
+11:42:43.242 Failed to compile.
+11:42:43.242 
+11:42:43.243 ./app/page.tsx:36:9
+11:42:43.243 Type error: Type '{ key: string; id: string; title: string; aiSummary: string; shortSummary: string | undefined; sourceName: string; publishedAt: string; isGrouped: true; groupCount: number; }' is not assignable to type 'IntrinsicAttributes & NewsCardProps'.
+11:42:43.243   Property 'groupCount' does not exist on type 'IntrinsicAttributes & NewsCardProps'.
+11:42:43.243 
+11:42:43.243 [0m [90m 34 |[39m         publishedAt[33m=[39m{[36mnew[39m [33mDate[39m(group[33m.[39mpublishedAt)[33m.[39mtoLocaleString()}
+11:42:43.243  [90m 35 |[39m         isGrouped[33m=[39m{[36mtrue[39m}
+11:42:43.243 [31m[1m>[22m[39m[90m 36 |[39m         groupCount[33m=[39m{group[33m.[39marticles[33m.[39mlength}
+11:42:43.244  [90m    |[39m         [31m[1m^[22m[39m
+11:42:43.244  [90m 37 |[39m       [33m/[39m[33m>[39m
+11:42:43.244  [90m 38 |[39m     )[33m;[39m
+11:42:43.244  [90m 39 |[39m   }[33m;[39m[0m
+11:42:43.266 Next.js build worker exited with code: 1 and signal: null
+11:42:43.289 Error: Command "npm run build" exited with 1
