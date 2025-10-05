@@ -83,7 +83,7 @@ async function main() {
         for (const source of teamSources) {
           try { // <-- Start of source-level try/catch
             console.log(`\n--- Processing source: ${source.name} ---`);
-            const potentialLinks = await getLinksFromSource(source, MAX_LINKS_PER_SOURCE, teamData.teamKey, source.keywords); // Pass teamData.teamKey and source.keywords
+            const potentialLinks = await getLinksFromSource(source, MAX_LINKS_PER_SOURCE);
             console.log(`  Found ${potentialLinks.length} potential links.`);
             
             let validArticlesCount = 0;
