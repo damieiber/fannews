@@ -1,830 +1,95 @@
-Please retry in 30.178453542s. [{"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerMinutePerProjectPerModel-FreeTier","quotaDimensions":{"location":"global","model":"gemini-2.5-flash"},"quotaValue":"10"}]},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Learn more about Gemini API quotas","url":"https://ai.google.dev/gemini-api/docs/rate-limits"}]},{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"30s"}]
-    at handleResponseNotOk (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:432:11)
-    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
-    at async makeRequest (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:401:9)
-    at async generateContent (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:865:22)       
-    at async generateContentWithGemini (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:40:28)
-    at async isArticleRelevant (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:129:26)
-    at async main (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/scripts/cluster-and-ingest.js:78:50) {
-  status: 429,
-  statusText: 'Too Many Requests',
-  errorDetails: [
-    {
-      '@type': 'type.googleapis.com/google.rpc.QuotaFailure',
-      violations: [Array]
-    },
-    { '@type': 'type.googleapis.com/google.rpc.Help', links: [Array] },
-    {
-      '@type': 'type.googleapis.com/google.rpc.RetryInfo',
-      retryDelay: '30s'
-    }
-  ]
-}
-    ❌ Article not relevant: https://lapaginamillonaria.com/river-plate/el-mensaje-de-kevin-castano-al-hincha-de-river-post-clasificacion-en-copa-argentina
-Scraping content from article: https://lapaginamillonaria.com/apuestas/guias/bonos-para-apostar-en-liga-profesional
-Error checking article relevance: GoogleGenerativeAIFetchError: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits.
-* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 10
-Please retry in 29.385830475s. [{"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerMinutePerProjectPerModel-FreeTier","quotaDimensions":{"location":"global","model":"gemini-2.5-flash"},"quotaValue":"10"}]},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Learn more about Gemini API quotas","url":"https://ai.google.dev/gemini-api/docs/rate-limits"}]},{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"29s"}]
-    at handleResponseNotOk (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:432:11)
-    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
-    at async makeRequest (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:401:9)
-    at async generateContent (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:865:22)       
-    at async generateContentWithGemini (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:40:28)
-    at async isArticleRelevant (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:129:26)
-    at async main (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/scripts/cluster-and-ingest.js:78:50) {
-  status: 429,
-  statusText: 'Too Many Requests',
-  errorDetails: [
-    {
-      '@type': 'type.googleapis.com/google.rpc.QuotaFailure',
-      violations: [Array]
-    },
-    { '@type': 'type.googleapis.com/google.rpc.Help', links: [Array] },
-    {
-      '@type': 'type.googleapis.com/google.rpc.RetryInfo',
-      retryDelay: '29s'
-    }
-  ]
-}
-    ❌ Article not relevant: https://lapaginamillonaria.com/apuestas/guias/bonos-para-apostar-en-liga-profesional
-Scraping content from article: https://lapaginamillonaria.com/seleccion-argentina/confirmado-lautaro-rivero-fue-convocado-a-la-seleccion-argentina-por-lionel-scaloni
-Error checking article relevance: GoogleGenerativeAIFetchError: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits.
-* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 10
-Please retry in 28.972293866s. [{"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerMinutePerProjectPerModel-FreeTier","quotaDimensions":{"location":"global","model":"gemini-2.5-flash"},"quotaValue":"10"}]},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Learn more about Gemini API quotas","url":"https://ai.google.dev/gemini-api/docs/rate-limits"}]},{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"28s"}]
-    at handleResponseNotOk (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:432:11)
-    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
-    at async makeRequest (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:401:9)
-    at async generateContent (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:865:22)       
-    at async generateContentWithGemini (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:40:28)
-    at async isArticleRelevant (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:129:26)
-    at async main (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/scripts/cluster-and-ingest.js:78:50) {
-  status: 429,
-  statusText: 'Too Many Requests',
-  errorDetails: [
-    {
-      '@type': 'type.googleapis.com/google.rpc.QuotaFailure',
-      violations: [Array]
-    },
-    { '@type': 'type.googleapis.com/google.rpc.Help', links: [Array] },
-    {
-      '@type': 'type.googleapis.com/google.rpc.RetryInfo',
-      retryDelay: '28s'
-    }
-  ]
-}
-    ❌ Article not relevant: https://lapaginamillonaria.com/seleccion-argentina/confirmado-lautaro-rivero-fue-convocado-a-la-seleccion-argentina-por-lionel-scaloni
-Scraping content from article: https://lapaginamillonaria.com/apuestas/guias/como-apostar-en-la-liga-profesional
-Error checking article relevance: GoogleGenerativeAIFetchError: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits.
-* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 10
-Please retry in 28.234648379s. [{"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerMinutePerProjectPerModel-FreeTier","quotaDimensions":{"location":"global","model":"gemini-2.5-flash"},"quotaValue":"10"}]},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Learn more about Gemini API quotas","url":"https://ai.google.dev/gemini-api/docs/rate-limits"}]},{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"28s"}]
-    at handleResponseNotOk (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:432:11)
-    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
-    at async makeRequest (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:401:9)
-    at async generateContent (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:865:22)       
-    at async generateContentWithGemini (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:40:28)
-    at async isArticleRelevant (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:129:26)
-    at async main (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/scripts/cluster-and-ingest.js:78:50) {
-  status: 429,
-  statusText: 'Too Many Requests',
-  errorDetails: [
-    {
-      '@type': 'type.googleapis.com/google.rpc.QuotaFailure',
-      violations: [Array]
-    },
-    { '@type': 'type.googleapis.com/google.rpc.Help', links: [Array] },
-    {
-      '@type': 'type.googleapis.com/google.rpc.RetryInfo',
-      retryDelay: '28s'
-    }
-  ]
-}
-    ❌ Article not relevant: https://lapaginamillonaria.com/apuestas/guias/como-apostar-en-la-liga-profesional
-Scraping content from article: https://lapaginamillonaria.com/apuestas/guias/apuestas-liga-profesional-bet365
-Error checking article relevance: GoogleGenerativeAIFetchError: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits.
-* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 10
-Please retry in 26.977656323s. [{"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerMinutePerProjectPerModel-FreeTier","quotaDimensions":{"model":"gemini-2.5-flash","location":"global"},"quotaValue":"10"}]},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Learn more about Gemini API quotas","url":"https://ai.google.dev/gemini-api/docs/rate-limits"}]},{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"26s"}]
-    at handleResponseNotOk (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:432:11)
-    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
-    at async makeRequest (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:401:9)
-    at async generateContent (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:865:22)       
-    at async generateContentWithGemini (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:40:28)
-    at async isArticleRelevant (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:129:26)
-    at async main (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/scripts/cluster-and-ingest.js:78:50) {
-  status: 429,
-  statusText: 'Too Many Requests',
-  errorDetails: [
-    {
-      '@type': 'type.googleapis.com/google.rpc.QuotaFailure',
-      violations: [Array]
-    },
-    { '@type': 'type.googleapis.com/google.rpc.Help', links: [Array] },
-    {
-      '@type': 'type.googleapis.com/google.rpc.RetryInfo',
-      retryDelay: '26s'
-    }
-  ]
-}
-    ❌ Article not relevant: https://lapaginamillonaria.com/apuestas/guias/apuestas-liga-profesional-bet365
-Scraping content from article: https://lapaginamillonaria.com/apuestas/guias/codere-vs-bet365
-    ❌ Article not relevant: https://lapaginamillonaria.com/apuestas/guias/codere-vs-bet365
-Scraping content from article: https://lapaginamillonaria.com/apuestas/guias/bet365-copa-america-2024
-    ❌ Article not relevant: https://lapaginamillonaria.com/apuestas/guias/bet365-copa-america-2024
-Scraping content from article: https://lapaginamillonaria.com/apuestas/guias/betsson-vs-bet365
-Error checking article relevance: GoogleGenerativeAIFetchError: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits.
-* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 10
-Please retry in 19.709008608s. [{"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerMinutePerProjectPerModel-FreeTier","quotaDimensions":{"location":"global","model":"gemini-2.5-flash"},"quotaValue":"10"}]},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Learn more about Gemini API quotas","url":"https://ai.google.dev/gemini-api/docs/rate-limits"}]},{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"19s"}]
-    at handleResponseNotOk (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:432:11)
-    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
-    at async makeRequest (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:401:9)
-    at async generateContent (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:865:22)       
-    at async generateContentWithGemini (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:40:28)
-    at async isArticleRelevant (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:129:26)
-    at async main (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/scripts/cluster-and-ingest.js:78:50) {
-  status: 429,
-  statusText: 'Too Many Requests',
-  errorDetails: [
-    {
-      '@type': 'type.googleapis.com/google.rpc.QuotaFailure',
-      violations: [Array]
-    },
-    { '@type': 'type.googleapis.com/google.rpc.Help', links: [Array] },
-    {
-      '@type': 'type.googleapis.com/google.rpc.RetryInfo',
-      retryDelay: '19s'
-    }
-  ]
-}
-    ❌ Article not relevant: https://lapaginamillonaria.com/apuestas/guias/betsson-vs-bet365
-Scraping content from article: https://lapaginamillonaria.com/apuestas/guias/deposito-bet365
-Error checking article relevance: GoogleGenerativeAIFetchError: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits.
-* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 10
-Please retry in 18.477667327s. [{"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerMinutePerProjectPerModel-FreeTier","quotaDimensions":{"model":"gemini-2.5-flash","location":"global"},"quotaValue":"10"}]},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Learn more about Gemini API quotas","url":"https://ai.google.dev/gemini-api/docs/rate-limits"}]},{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"18s"}]
-    at handleResponseNotOk (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:432:11)
-    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
-    at async makeRequest (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:401:9)
-    at async generateContent (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:865:22)       
-    at async generateContentWithGemini (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:40:28)
-    at async isArticleRelevant (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:129:26)
-    at async main (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/scripts/cluster-and-ingest.js:78:50) {
-  status: 429,
-  statusText: 'Too Many Requests',
-  errorDetails: [
-    {
-      '@type': 'type.googleapis.com/google.rpc.QuotaFailure',
-      violations: [Array]
-    },
-    { '@type': 'type.googleapis.com/google.rpc.Help', links: [Array] },
-    {
-      '@type': 'type.googleapis.com/google.rpc.RetryInfo',
-      retryDelay: '18s'
-    }
-  ]
-}
-    ❌ Article not relevant: https://lapaginamillonaria.com/apuestas/guias/deposito-bet365
-Scraping content from article: https://lapaginamillonaria.com/apuestas/guias/bet365-retiro
-Error checking article relevance: GoogleGenerativeAIFetchError: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits.
-* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 10
-Please retry in 17.67296087s. [{"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerMinutePerProjectPerModel-FreeTier","quotaDimensions":{"model":"gemini-2.5-flash","location":"global"},"quotaValue":"10"}]},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Learn more about Gemini API quotas","url":"https://ai.google.dev/gemini-api/docs/rate-limits"}]},{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"17s"}]
-    at handleResponseNotOk (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:432:11)
-    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
-    at async makeRequest (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:401:9)
-    at async generateContent (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:865:22)       
-    at async generateContentWithGemini (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:40:28)
-    at async isArticleRelevant (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:129:26)
-    at async main (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/scripts/cluster-and-ingest.js:78:50) {
-  status: 429,
-  statusText: 'Too Many Requests',
-  errorDetails: [
-    {
-      '@type': 'type.googleapis.com/google.rpc.QuotaFailure',
-      violations: [Array]
-    },
-    { '@type': 'type.googleapis.com/google.rpc.Help', links: [Array] },
-    {
-      '@type': 'type.googleapis.com/google.rpc.RetryInfo',
-      retryDelay: '17s'
-    }
-  ]
-}
-    ❌ Article not relevant: https://lapaginamillonaria.com/apuestas/guias/bet365-retiro
-Scraping content from article: https://lapaginamillonaria.com/apuestas/guias/bet365-apuestas-en-vivo
-Error checking article relevance: GoogleGenerativeAIFetchError: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits.
-* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 10
-Please retry in 16.882534735s. [{"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerMinutePerProjectPerModel-FreeTier","quotaDimensions":{"location":"global","model":"gemini-2.5-flash"},"quotaValue":"10"}]},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Learn more about Gemini API quotas","url":"https://ai.google.dev/gemini-api/docs/rate-limits"}]},{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"16s"}]
-    at handleResponseNotOk (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:432:11)
-    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
-    at async makeRequest (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:401:9)
-    at async generateContent (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:865:22)       
-    at async generateContentWithGemini (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:40:28)
-    at async isArticleRelevant (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:129:26)
-    at async main (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/scripts/cluster-and-ingest.js:78:50) {
-  status: 429,
-  statusText: 'Too Many Requests',
-  errorDetails: [
-    {
-      '@type': 'type.googleapis.com/google.rpc.QuotaFailure',
-      violations: [Array]
-    },
-    { '@type': 'type.googleapis.com/google.rpc.Help', links: [Array] },
-    {
-      '@type': 'type.googleapis.com/google.rpc.RetryInfo',
-      retryDelay: '16s'
-    }
-  ]
-}
-    ❌ Article not relevant: https://lapaginamillonaria.com/apuestas/guias/bet365-apuestas-en-vivo
-Scraping content from article: https://lapaginamillonaria.com/apuestas/guias/apostar-en-bet365
-Error checking article relevance: GoogleGenerativeAIFetchError: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits.
-* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 10
-Please retry in 16.03498597s. [{"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerMinutePerProjectPerModel-FreeTier","quotaDimensions":{"location":"global","model":"gemini-2.5-flash"},"quotaValue":"10"}]},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Learn more about Gemini API quotas","url":"https://ai.google.dev/gemini-api/docs/rate-limits"}]},{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"16s"}]
-    at handleResponseNotOk (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:432:11)
-    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
-    at async makeRequest (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:401:9)
-    at async generateContent (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:865:22)       
-    at async generateContentWithGemini (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:40:28)
-    at async isArticleRelevant (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:129:26)
-    at async main (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/scripts/cluster-and-ingest.js:78:50) {
-  status: 429,
-  statusText: 'Too Many Requests',
-  errorDetails: [
-    {
-      '@type': 'type.googleapis.com/google.rpc.QuotaFailure',
-      violations: [Array]
-    },
-    { '@type': 'type.googleapis.com/google.rpc.Help', links: [Array] },
-    {
-      '@type': 'type.googleapis.com/google.rpc.RetryInfo',
-      retryDelay: '16s'
-    }
-  ]
-}
-    ❌ Article not relevant: https://lapaginamillonaria.com/apuestas/guias/apostar-en-bet365
-Scraping content from article: https://lapaginamillonaria.com/apuestas/bet365-opiniones
-Error checking article relevance: GoogleGenerativeAIFetchError: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits.
-* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 10
-Please retry in 15.107478176s. [{"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerMinutePerProjectPerModel-FreeTier","quotaDimensions":{"location":"global","model":"gemini-2.5-flash"},"quotaValue":"10"}]},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Learn more about Gemini API quotas","url":"https://ai.google.dev/gemini-api/docs/rate-limits"}]},{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"15s"}]
-    at handleResponseNotOk (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:432:11)
-    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
-    at async makeRequest (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:401:9)
-    at async generateContent (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:865:22)       
-    at async generateContentWithGemini (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:40:28)
-    at async isArticleRelevant (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:129:26)
-    at async main (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/scripts/cluster-and-ingest.js:78:50) {
-  status: 429,
-  statusText: 'Too Many Requests',
-  errorDetails: [
-    {
-      '@type': 'type.googleapis.com/google.rpc.QuotaFailure',
-      violations: [Array]
-    },
-    { '@type': 'type.googleapis.com/google.rpc.Help', links: [Array] },
-    {
-      '@type': 'type.googleapis.com/google.rpc.RetryInfo',
-      retryDelay: '15s'
-    }
-  ]
-}
-    ❌ Article not relevant: https://lapaginamillonaria.com/apuestas/bet365-opiniones
-Scraping content from article: https://lapaginamillonaria.com/river-plate/no-se-vio-el-cruce-de-juanfer-quintero-con-los-hijos-de-gustavo-costas-y-que-se-djieron
-Error checking article relevance: GoogleGenerativeAIFetchError: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits.
-* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 10
-Please retry in 14.301217606s. [{"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerMinutePerProjectPerModel-FreeTier","quotaDimensions":{"location":"global","model":"gemini-2.5-flash"},"quotaValue":"10"}]},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Learn more about Gemini API quotas","url":"https://ai.google.dev/gemini-api/docs/rate-limits"}]},{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"14s"}]
-    at handleResponseNotOk (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:432:11)
-    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
-    at async makeRequest (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:401:9)
-    at async generateContent (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:865:22)       
-    at async generateContentWithGemini (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:40:28)
-    at async isArticleRelevant (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:129:26)
-    at async main (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/scripts/cluster-and-ingest.js:78:50) {
-  status: 429,
-  statusText: 'Too Many Requests',
-  errorDetails: [
-    {
-      '@type': 'type.googleapis.com/google.rpc.QuotaFailure',
-      violations: [Array]
-    },
-    { '@type': 'type.googleapis.com/google.rpc.Help', links: [Array] },
-    {
-      '@type': 'type.googleapis.com/google.rpc.RetryInfo',
-      retryDelay: '14s'
-    }
-  ]
-}
-    ❌ Article not relevant: https://lapaginamillonaria.com/river-plate/no-se-vio-el-cruce-de-juanfer-quintero-con-los-hijos-de-gustavo-costas-y-que-se-djieron
-Scraping content from article: https://lapaginamillonaria.com/river-plate/se-redimieron-venian-de-ser-resistidos-por-el-hincha-de-river-y-la-rompieron-ante-racing
-Error checking article relevance: GoogleGenerativeAIFetchError: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits.
-* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 10
-Please retry in 13.959319085s. [{"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerMinutePerProjectPerModel-FreeTier","quotaDimensions":{"location":"global","model":"gemini-2.5-flash"},"quotaValue":"10"}]},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Learn more about Gemini API quotas","url":"https://ai.google.dev/gemini-api/docs/rate-limits"}]},{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"13s"}]
-    at handleResponseNotOk (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:432:11)
-    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
-    at async makeRequest (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:401:9)
-    at async generateContent (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:865:22)       
-    at async generateContentWithGemini (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:40:28)
-    at async isArticleRelevant (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:129:26)
-    at async main (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/scripts/cluster-and-ingest.js:78:50) {
-  status: 429,
-  statusText: 'Too Many Requests',
-  errorDetails: [
-    {
-      '@type': 'type.googleapis.com/google.rpc.QuotaFailure',
-      violations: [Array]
-    },
-    { '@type': 'type.googleapis.com/google.rpc.Help', links: [Array] },
-    {
-      '@type': 'type.googleapis.com/google.rpc.RetryInfo',
-      retryDelay: '13s'
-    }
-  ]
-}
-    ❌ Article not relevant: https://lapaginamillonaria.com/river-plate/se-redimieron-venian-de-ser-resistidos-por-el-hincha-de-river-y-la-rompieron-ante-racing
-Scraping content from article: https://lapaginamillonaria.com/river-plate/river-tambien-gano-en-las-tribunas-la-fiesta-de-los-hinchas-ante-racing-en-rosario
-Error checking article relevance: GoogleGenerativeAIFetchError: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits.
-* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 10
-Please retry in 13.167696183s. [{"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerMinutePerProjectPerModel-FreeTier","quotaDimensions":{"location":"global","model":"gemini-2.5-flash"},"quotaValue":"10"}]},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Learn more about Gemini API quotas","url":"https://ai.google.dev/gemini-api/docs/rate-limits"}]},{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"13s"}]
-    at handleResponseNotOk (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:432:11)
-    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
-    at async makeRequest (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:401:9)
-    at async generateContent (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:865:22)       
-    at async generateContentWithGemini (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:40:28)
-    at async isArticleRelevant (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:129:26)
-    at async main (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/scripts/cluster-and-ingest.js:78:50) {
-  status: 429,
-  statusText: 'Too Many Requests',
-  errorDetails: [
-    {
-      '@type': 'type.googleapis.com/google.rpc.QuotaFailure',
-      violations: [Array]
-    },
-    { '@type': 'type.googleapis.com/google.rpc.Help', links: [Array] },
-    {
-      '@type': 'type.googleapis.com/google.rpc.RetryInfo',
-      retryDelay: '13s'
-    }
-  ]
-}
-    ❌ Article not relevant: https://lapaginamillonaria.com/river-plate/river-tambien-gano-en-las-tribunas-la-fiesta-de-los-hinchas-ante-racing-en-rosario
-Scraping content from article: https://lapaginamillonaria.com/torneo-clausura/juanfer-quintero-y-kevin-castano-fueron-convocados-por-colombia-para-la-fecha-fifa-y-river-los-pierde
-Error checking article relevance: GoogleGenerativeAIFetchError: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits.
-* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 10
-Please retry in 12.770660029s. [{"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerMinutePerProjectPerModel-FreeTier","quotaDimensions":{"location":"global","model":"gemini-2.5-flash"},"quotaValue":"10"}]},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Learn more about Gemini API quotas","url":"https://ai.google.dev/gemini-api/docs/rate-limits"}]},{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"12s"}]
-    at handleResponseNotOk (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:432:11)
-    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
-    at async makeRequest (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:401:9)
-    at async generateContent (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:865:22)       
-    at async generateContentWithGemini (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:40:28)
-    at async isArticleRelevant (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:129:26)
-    at async main (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/scripts/cluster-and-ingest.js:78:50) {
-  status: 429,
-  statusText: 'Too Many Requests',
-  errorDetails: [
-    {
-      '@type': 'type.googleapis.com/google.rpc.QuotaFailure',
-      violations: [Array]
-    },
-    { '@type': 'type.googleapis.com/google.rpc.Help', links: [Array] },
-    {
-      '@type': 'type.googleapis.com/google.rpc.RetryInfo',
-      retryDelay: '12s'
-    }
-  ]
-}
-    ❌ Article not relevant: https://lapaginamillonaria.com/torneo-clausura/juanfer-quintero-y-kevin-castano-fueron-convocados-por-colombia-para-la-fecha-fifa-y-river-los-pierde
-Scraping content from article: https://lapaginamillonaria.com/torneo-clausura/sufre-river-severa-sancion-del-tribunal-de-disciplina-a-maxi-salas-por-la-roja-ante-riestra
-Error checking article relevance: GoogleGenerativeAIFetchError: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits.
-* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 10
-Please retry in 11.97180145s. [{"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerMinutePerProjectPerModel-FreeTier","quotaDimensions":{"model":"gemini-2.5-flash","location":"global"},"quotaValue":"10"}]},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Learn more about Gemini API quotas","url":"https://ai.google.dev/gemini-api/docs/rate-limits"}]},{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"11s"}]
-    at handleResponseNotOk (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:432:11)
-    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
-    at async makeRequest (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:401:9)
-    at async generateContent (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:865:22)       
-    at async generateContentWithGemini (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:40:28)
-    at async isArticleRelevant (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:129:26)
-    at async main (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/scripts/cluster-and-ingest.js:78:50) {
-  status: 429,
-  statusText: 'Too Many Requests',
-  errorDetails: [
-    {
-      '@type': 'type.googleapis.com/google.rpc.QuotaFailure',
-      violations: [Array]
-    },
-    { '@type': 'type.googleapis.com/google.rpc.Help', links: [Array] },
-    {
-      '@type': 'type.googleapis.com/google.rpc.RetryInfo',
-      retryDelay: '11s'
-    }
-  ]
-}
-    ❌ Article not relevant: https://lapaginamillonaria.com/torneo-clausura/sufre-river-severa-sancion-del-tribunal-de-disciplina-a-maxi-salas-por-la-roja-ante-riestra
-Scraping content from article: https://lapaginamillonaria.com/apuestas/bono-de-bienvenida-bet365
-Error checking article relevance: GoogleGenerativeAIFetchError: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits.
-* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 10
-Please retry in 10.802436593s. [{"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerMinutePerProjectPerModel-FreeTier","quotaDimensions":{"location":"global","model":"gemini-2.5-flash"},"quotaValue":"10"}]},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Learn more about Gemini API quotas","url":"https://ai.google.dev/gemini-api/docs/rate-limits"}]},{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"10s"}]
-    at handleResponseNotOk (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:432:11)
-    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
-    at async makeRequest (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:401:9)
-    at async generateContent (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:865:22)       
-    at async generateContentWithGemini (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:40:28)
-    at async isArticleRelevant (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:129:26)
-    at async main (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/scripts/cluster-and-ingest.js:78:50) {
-  status: 429,
-  statusText: 'Too Many Requests',
-  errorDetails: [
-    {
-      '@type': 'type.googleapis.com/google.rpc.QuotaFailure',
-      violations: [Array]
-    },
-    { '@type': 'type.googleapis.com/google.rpc.Help', links: [Array] },
-    {
-      '@type': 'type.googleapis.com/google.rpc.RetryInfo',
-      retryDelay: '10s'
-    }
-  ]
-}
-    ❌ Article not relevant: https://lapaginamillonaria.com/apuestas/bono-de-bienvenida-bet365
-Scraping content from article: https://lapaginamillonaria.com/apuestas/guias/bet365-registro
-Error checking article relevance: GoogleGenerativeAIFetchError: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits.
-* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 10
-Please retry in 10.002278713s. [{"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerMinutePerProjectPerModel-FreeTier","quotaDimensions":{"location":"global","model":"gemini-2.5-flash"},"quotaValue":"10"}]},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Learn more about Gemini API quotas","url":"https://ai.google.dev/gemini-api/docs/rate-limits"}]},{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"10s"}]
-    at handleResponseNotOk (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:432:11)
-    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
-    at async makeRequest (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:401:9)
-    at async generateContent (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:865:22)       
-    at async generateContentWithGemini (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:40:28)
-    at async isArticleRelevant (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:129:26)
-    at async main (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/scripts/cluster-and-ingest.js:78:50) {
-  status: 429,
-  statusText: 'Too Many Requests',
-  errorDetails: [
-    {
-      '@type': 'type.googleapis.com/google.rpc.QuotaFailure',
-      violations: [Array]
-    },
-    { '@type': 'type.googleapis.com/google.rpc.Help', links: [Array] },
-    {
-      '@type': 'type.googleapis.com/google.rpc.RetryInfo',
-      retryDelay: '10s'
-    }
-  ]
-}
-    ❌ Article not relevant: https://lapaginamillonaria.com/apuestas/guias/bet365-registro
-Scraping content from article: https://lapaginamillonaria.com/apuestas/guias/bet365-app
-Error checking article relevance: GoogleGenerativeAIFetchError: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits.
-* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 10
-Please retry in 8.566324956s. [{"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerMinutePerProjectPerModel-FreeTier","quotaDimensions":{"location":"global","model":"gemini-2.5-flash"},"quotaValue":"10"}]},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Learn more about Gemini API quotas","url":"https://ai.google.dev/gemini-api/docs/rate-limits"}]},{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"8s"}]
-    at handleResponseNotOk (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:432:11)
-    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
-    at async makeRequest (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:401:9)
-    at async generateContent (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:865:22)       
-    at async generateContentWithGemini (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:40:28)
-    at async isArticleRelevant (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:129:26)
-    at async main (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/scripts/cluster-and-ingest.js:78:50) {
-  status: 429,
-  statusText: 'Too Many Requests',
-  errorDetails: [
-    {
-      '@type': 'type.googleapis.com/google.rpc.QuotaFailure',
-      violations: [Array]
-    },
-    { '@type': 'type.googleapis.com/google.rpc.Help', links: [Array] },
-    {
-      '@type': 'type.googleapis.com/google.rpc.RetryInfo',
-      retryDelay: '8s'
-    }
-  ]
-}
-    ❌ Article not relevant: https://lapaginamillonaria.com/apuestas/guias/bet365-app
-Scraping content from article: https://lapaginamillonaria.com/apuestas/codigo-bonus-bet365
-Error checking article relevance: GoogleGenerativeAIFetchError: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits.
-* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 10
-Please retry in 7.763265975s. [{"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerMinutePerProjectPerModel-FreeTier","quotaDimensions":{"location":"global","model":"gemini-2.5-flash"},"quotaValue":"10"}]},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Learn more about Gemini API quotas","url":"https://ai.google.dev/gemini-api/docs/rate-limits"}]},{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"7s"}]
-    at handleResponseNotOk (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:432:11)
-    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
-    at async makeRequest (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:401:9)
-    at async generateContent (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:865:22)       
-    at async generateContentWithGemini (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:40:28)
-    at async isArticleRelevant (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:129:26)
-    at async main (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/scripts/cluster-and-ingest.js:78:50) {
-  status: 429,
-  statusText: 'Too Many Requests',
-  errorDetails: [
-    {
-      '@type': 'type.googleapis.com/google.rpc.QuotaFailure',
-      violations: [Array]
-    },
-    { '@type': 'type.googleapis.com/google.rpc.Help', links: [Array] },
-    {
-      '@type': 'type.googleapis.com/google.rpc.RetryInfo',
-      retryDelay: '7s'
-    }
-  ]
-}
-    ❌ Article not relevant: https://lapaginamillonaria.com/apuestas/codigo-bonus-bet365
-Scraping content from article: https://lapaginamillonaria.com/river-plate/gallardo-ajusto-y-a-river-le-rindio-el-cambio-clave-que-implemento-el-dt-vs-racing
-Error checking article relevance: GoogleGenerativeAIFetchError: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits.
-* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 10
-Please retry in 7.307329863s. [{"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerMinutePerProjectPerModel-FreeTier","quotaDimensions":{"location":"global","model":"gemini-2.5-flash"},"quotaValue":"10"}]},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Learn more about Gemini API quotas","url":"https://ai.google.dev/gemini-api/docs/rate-limits"}]},{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"7s"}]
-    at handleResponseNotOk (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:432:11)
-    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
-    at async makeRequest (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:401:9)
-    at async generateContent (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:865:22)       
-    at async generateContentWithGemini (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:40:28)
-    at async isArticleRelevant (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:129:26)
-    at async main (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/scripts/cluster-and-ingest.js:78:50) {
-  status: 429,
-  statusText: 'Too Many Requests',
-  errorDetails: [
-    {
-      '@type': 'type.googleapis.com/google.rpc.QuotaFailure',
-      violations: [Array]
-    },
-    { '@type': 'type.googleapis.com/google.rpc.Help', links: [Array] },
-    {
-      '@type': 'type.googleapis.com/google.rpc.RetryInfo',
-      retryDelay: '7s'
-    }
-  ]
-}
-    ❌ Article not relevant: https://lapaginamillonaria.com/river-plate/gallardo-ajusto-y-a-river-le-rindio-el-cambio-clave-que-implemento-el-dt-vs-racing
-Scraping content from article: https://lapaginamillonaria.com/apuestas/codigos/codigo-promocional-betano
-Error checking article relevance: GoogleGenerativeAIFetchError: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits.
-* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 10
-Please retry in 6.662459989s. [{"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerMinutePerProjectPerModel-FreeTier","quotaDimensions":{"location":"global","model":"gemini-2.5-flash"},"quotaValue":"10"}]},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Learn more about Gemini API quotas","url":"https://ai.google.dev/gemini-api/docs/rate-limits"}]},{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"6s"}]
-    at handleResponseNotOk (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:432:11)
-    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
-    at async makeRequest (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:401:9)
-    at async generateContent (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:865:22)       
-    at async generateContentWithGemini (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:40:28)
-    at async isArticleRelevant (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:129:26)
-    at async main (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/scripts/cluster-and-ingest.js:78:50) {
-  status: 429,
-  statusText: 'Too Many Requests',
-  errorDetails: [
-    {
-      '@type': 'type.googleapis.com/google.rpc.QuotaFailure',
-      violations: [Array]
-    },
-    { '@type': 'type.googleapis.com/google.rpc.Help', links: [Array] },
-    {
-      '@type': 'type.googleapis.com/google.rpc.RetryInfo',
-      retryDelay: '6s'
-    }
-  ]
-}
-    ❌ Article not relevant: https://lapaginamillonaria.com/apuestas/codigos/codigo-promocional-betano
-Scraping content from article: https://lapaginamillonaria.com/apuestas/codigos/codigo-de-bono-betwarrior
-Error checking article relevance: GoogleGenerativeAIFetchError: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits.
-* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 10
-Please retry in 6.114071013s. [{"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerMinutePerProjectPerModel-FreeTier","quotaDimensions":{"location":"global","model":"gemini-2.5-flash"},"quotaValue":"10"}]},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Learn more about Gemini API quotas","url":"https://ai.google.dev/gemini-api/docs/rate-limits"}]},{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"6s"}]
-    at handleResponseNotOk (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:432:11)
-    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
-    at async makeRequest (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:401:9)
-    at async generateContent (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:865:22)       
-    at async generateContentWithGemini (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:40:28)
-    at async isArticleRelevant (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:129:26)
-    at async main (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/scripts/cluster-and-ingest.js:78:50) {
-  status: 429,
-  statusText: 'Too Many Requests',
-  errorDetails: [
-    {
-      '@type': 'type.googleapis.com/google.rpc.QuotaFailure',
-      violations: [Array]
-    },
-    { '@type': 'type.googleapis.com/google.rpc.Help', links: [Array] },
-    {
-      '@type': 'type.googleapis.com/google.rpc.RetryInfo',
-      retryDelay: '6s'
-    }
-  ]
-}
-    ❌ Article not relevant: https://lapaginamillonaria.com/apuestas/codigos/codigo-de-bono-betwarrior
-Scraping content from article: https://lapaginamillonaria.com/apuestas/codigos/codigo-promocional-betsson
-Error checking article relevance: GoogleGenerativeAIFetchError: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits.
-* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 10
-Please retry in 4.757773812s. [{"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerMinutePerProjectPerModel-FreeTier","quotaDimensions":{"location":"global","model":"gemini-2.5-flash"},"quotaValue":"10"}]},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Learn more about Gemini API quotas","url":"https://ai.google.dev/gemini-api/docs/rate-limits"}]},{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"4s"}]
-    at handleResponseNotOk (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:432:11)
-    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
-    at async makeRequest (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:401:9)
-    at async generateContent (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:865:22)       
-    at async generateContentWithGemini (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:40:28)
-    at async isArticleRelevant (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:129:26)
-    at async main (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/scripts/cluster-and-ingest.js:78:50) {
-  status: 429,
-  statusText: 'Too Many Requests',
-  errorDetails: [
-    {
-      '@type': 'type.googleapis.com/google.rpc.QuotaFailure',
-      violations: [Array]
-    },
-    { '@type': 'type.googleapis.com/google.rpc.Help', links: [Array] },
-    {
-      '@type': 'type.googleapis.com/google.rpc.RetryInfo',
-      retryDelay: '4s'
-    }
-  ]
-}
-    ❌ Article not relevant: https://lapaginamillonaria.com/apuestas/codigos/codigo-promocional-betsson
-Scraping content from article: https://lapaginamillonaria.com/river-plate/marcelo-gallardo-saco-pecho-tras-el-triunfo-de-river-vs-racing-por-copa-argentina-tuvimos-huevos
-Error checking article relevance: GoogleGenerativeAIFetchError: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits.
-* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 10
-Please retry in 3.968020523s. [{"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerMinutePerProjectPerModel-FreeTier","quotaDimensions":{"location":"global","model":"gemini-2.5-flash"},"quotaValue":"10"}]},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Learn more about Gemini API quotas","url":"https://ai.google.dev/gemini-api/docs/rate-limits"}]},{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"3s"}]
-    at handleResponseNotOk (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:432:11)
-    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
-    at async makeRequest (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:401:9)
-    at async generateContent (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:865:22)       
-    at async generateContentWithGemini (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:40:28)
-    at async isArticleRelevant (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:129:26)
-    at async main (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/scripts/cluster-and-ingest.js:78:50) {
-  status: 429,
-  statusText: 'Too Many Requests',
-  errorDetails: [
-    {
-      '@type': 'type.googleapis.com/google.rpc.QuotaFailure',
-      violations: [Array]
-    },
-    { '@type': 'type.googleapis.com/google.rpc.Help', links: [Array] },
-    {
-      '@type': 'type.googleapis.com/google.rpc.RetryInfo',
-      retryDelay: '3s'
-    }
-  ]
-}
-    ❌ Article not relevant: https://lapaginamillonaria.com/river-plate/marcelo-gallardo-saco-pecho-tras-el-triunfo-de-river-vs-racing-por-copa-argentina-tuvimos-huevos
-Scraping content from article: https://lapaginamillonaria.com/river-plate/benja-gallardo-hijo-del-dt-de-river-poso-con-su-jugador-favorito-y-que-resurgio-vs-racing-facundo-colidio
-Error checking article relevance: GoogleGenerativeAIFetchError: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits.
-* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 10
-Please retry in 3.559731571s. [{"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerMinutePerProjectPerModel-FreeTier","quotaDimensions":{"location":"global","model":"gemini-2.5-flash"},"quotaValue":"10"}]},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Learn more about Gemini API quotas","url":"https://ai.google.dev/gemini-api/docs/rate-limits"}]},{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"3s"}]
-    at handleResponseNotOk (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:432:11)
-    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
-    at async makeRequest (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:401:9)
-    at async generateContent (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:865:22)       
-    at async generateContentWithGemini (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:40:28)
-    at async isArticleRelevant (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:129:26)
-    at async main (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/scripts/cluster-and-ingest.js:78:50) {
-  status: 429,
-  statusText: 'Too Many Requests',
-  errorDetails: [
-    {
-      '@type': 'type.googleapis.com/google.rpc.QuotaFailure',
-      violations: [Array]
-    },
-    { '@type': 'type.googleapis.com/google.rpc.Help', links: [Array] },
-    {
-      '@type': 'type.googleapis.com/google.rpc.RetryInfo',
-      retryDelay: '3s'
-    }
-  ]
-}
-    ❌ Article not relevant: https://lapaginamillonaria.com/river-plate/benja-gallardo-hijo-del-dt-de-river-poso-con-su-jugador-favorito-y-que-resurgio-vs-racing-facundo-colidio
-Scraping content from article: https://lapaginamillonaria.com/river-plate/los-hinchas-de-racing-le-tiraron-una-zapatilla-a-salas-y-el-delantero-respondio-con-mucha-altura
-Error checking article relevance: GoogleGenerativeAIFetchError: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits.
-* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 10
-Please retry in 2.76389978s. [{"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerMinutePerProjectPerModel-FreeTier","quotaDimensions":{"location":"global","model":"gemini-2.5-flash"},"quotaValue":"10"}]},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Learn more about Gemini API quotas","url":"https://ai.google.dev/gemini-api/docs/rate-limits"}]},{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"2s"}]
-    at handleResponseNotOk (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:432:11)
-    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
-    at async makeRequest (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:401:9)
-    at async generateContent (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:865:22)       
-    at async generateContentWithGemini (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:40:28)
-    at async isArticleRelevant (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:129:26)
-    at async main (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/scripts/cluster-and-ingest.js:78:50) {
-  status: 429,
-  statusText: 'Too Many Requests',
-  errorDetails: [
-    {
-      '@type': 'type.googleapis.com/google.rpc.QuotaFailure',
-      violations: [Array]
-    },
-    { '@type': 'type.googleapis.com/google.rpc.Help', links: [Array] },
-    {
-      '@type': 'type.googleapis.com/google.rpc.RetryInfo',
-      retryDelay: '2s'
-    }
-  ]
-}
-    ❌ Article not relevant: https://lapaginamillonaria.com/river-plate/los-hinchas-de-racing-le-tiraron-una-zapatilla-a-salas-y-el-delantero-respondio-con-mucha-altura
-Scraping content from article: https://lapaginamillonaria.com/river-plate/el-cruce-de-gallardo-con-el-hijo-de-gustavo-costas-en-el-escandaloso-final-de-racing-river-por-que-queres
-Error checking article relevance: GoogleGenerativeAIFetchError: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits.
-* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 10
-Please retry in 2.424681272s. [{"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerMinutePerProjectPerModel-FreeTier","quotaDimensions":{"location":"global","model":"gemini-2.5-flash"},"quotaValue":"10"}]},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Learn more about Gemini API quotas","url":"https://ai.google.dev/gemini-api/docs/rate-limits"}]},{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"2s"}]
-    at handleResponseNotOk (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:432:11)
-    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
-    at async makeRequest (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:401:9)
-    at async generateContent (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:865:22)       
-    at async generateContentWithGemini (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:40:28)
-    at async isArticleRelevant (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:129:26)
-    at async main (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/scripts/cluster-and-ingest.js:78:50) {
-  status: 429,
-  statusText: 'Too Many Requests',
-  errorDetails: [
-    {
-      '@type': 'type.googleapis.com/google.rpc.QuotaFailure',
-      violations: [Array]
-    },
-    { '@type': 'type.googleapis.com/google.rpc.Help', links: [Array] },
-    {
-      '@type': 'type.googleapis.com/google.rpc.RetryInfo',
-      retryDelay: '2s'
-    }
-  ]
-}
-    ❌ Article not relevant: https://lapaginamillonaria.com/river-plate/el-cruce-de-gallardo-con-el-hijo-de-gustavo-costas-en-el-escandaloso-final-de-racing-river-por-que-queres
-Scraping content from article: https://lapaginamillonaria.com/apuestas/codigos/codigo-promocional-bplay
-Error checking article relevance: GoogleGenerativeAIFetchError: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits.
-* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 10
-Please retry in 1.619421695s. [{"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerMinutePerProjectPerModel-FreeTier","quotaDimensions":{"location":"global","model":"gemini-2.5-flash"},"quotaValue":"10"}]},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Learn more about Gemini API quotas","url":"https://ai.google.dev/gemini-api/docs/rate-limits"}]},{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"1s"}]
-    at handleResponseNotOk (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:432:11)
-    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
-    at async makeRequest (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:401:9)
-    at async generateContent (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:865:22)       
-    at async generateContentWithGemini (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:40:28)
-    at async isArticleRelevant (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:129:26)
-    at async main (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/scripts/cluster-and-ingest.js:78:50) {
-  status: 429,
-  statusText: 'Too Many Requests',
-  errorDetails: [
-    {
-      '@type': 'type.googleapis.com/google.rpc.QuotaFailure',
-      violations: [Array]
-    },
-    { '@type': 'type.googleapis.com/google.rpc.Help', links: [Array] },
-    {
-      '@type': 'type.googleapis.com/google.rpc.RetryInfo',
-      retryDelay: '1s'
-    }
-  ]
-}
-    ❌ Article not relevant: https://lapaginamillonaria.com/apuestas/codigos/codigo-promocional-bplay
-Scraping content from article: https://lapaginamillonaria.com/river-plate/rival-confirmado-river-enfrentara-a-independiente-rivadavia-en-semifinales-de-la-copa-argentina-tras-eliminar-a-racing
-Error checking article relevance: GoogleGenerativeAIFetchError: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits.
-* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 10
-Please retry in 1.299245827s. [{"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerMinutePerProjectPerModel-FreeTier","quotaDimensions":{"location":"global","model":"gemini-2.5-flash"},"quotaValue":"10"}]},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Learn more about Gemini API quotas","url":"https://ai.google.dev/gemini-api/docs/rate-limits"}]},{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"1s"}]
-    at handleResponseNotOk (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:432:11)
-    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
-    at async makeRequest (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:401:9)
-    at async generateContent (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:865:22)       
-    at async generateContentWithGemini (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:40:28)
-    at async isArticleRelevant (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:129:26)
-    at async main (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/scripts/cluster-and-ingest.js:78:50) {
-  status: 429,
-  statusText: 'Too Many Requests',
-  errorDetails: [
-    {
-      '@type': 'type.googleapis.com/google.rpc.QuotaFailure',
-      violations: [Array]
-    },
-    { '@type': 'type.googleapis.com/google.rpc.Help', links: [Array] },
-    {
-      '@type': 'type.googleapis.com/google.rpc.RetryInfo',
-      retryDelay: '1s'
-    }
-  ]
-}
-    ❌ Article not relevant: https://lapaginamillonaria.com/river-plate/rival-confirmado-river-enfrentara-a-independiente-rivadavia-en-semifinales-de-la-copa-argentina-tras-eliminar-a-racing
-Scraping content from article: https://lapaginamillonaria.com/river-plate/maxi-salas-tras-el-triunfo-de-river-vs-racing-era-una-final-para-nosotros   
-    ✅ Valid and RELEVANT article found: https://lapaginamillonaria.com/river-plate/maxi-salas-tras-el-triunfo-de-river-vs-racing-era-una-final-para-nosotros
-Scraping content from article: https://lapaginamillonaria.com/river-plate/un-minuto-de-silencio-la-cargada-de-river-a-racing-despues-de-eliminarlo-de-la-copa-argentina
-Error checking article relevance: GoogleGenerativeAIFetchError: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits.
-* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 10
-Please retry in 57.823677198s. [{"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerMinutePerProjectPerModel-FreeTier","quotaDimensions":{"location":"global","model":"gemini-2.5-flash"},"quotaValue":"10"}]},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Learn more about Gemini API quotas","url":"https://ai.google.dev/gemini-api/docs/rate-limits"}]},{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"57s"}]
-    at handleResponseNotOk (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:432:11)
-    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
-    at async makeRequest (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:401:9)
-    at async generateContent (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:865:22)       
-    at async generateContentWithGemini (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:40:28)
-    at async isArticleRelevant (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:129:26)
-    at async main (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/scripts/cluster-and-ingest.js:78:50) {
-  status: 429,
-  statusText: 'Too Many Requests',
-  errorDetails: [
-    {
-      '@type': 'type.googleapis.com/google.rpc.QuotaFailure',
-      violations: [Array]
-    },
-    { '@type': 'type.googleapis.com/google.rpc.Help', links: [Array] },
-    {
-      '@type': 'type.googleapis.com/google.rpc.RetryInfo',
-      retryDelay: '57s'
-    }
-  ]
-}
-    ❌ Article not relevant: https://lapaginamillonaria.com/river-plate/un-minuto-de-silencio-la-cargada-de-river-a-racing-despues-de-eliminarlo-de-la-copa-argentina
-Scraping content from article: https://lapaginamillonaria.com/river-plate/racing-river-por-que-el-arbitro-hernan-mastrangelo-dio-16-minutos-de-adicion
-    ✅ Valid and RELEVANT article found: https://lapaginamillonaria.com/river-plate/racing-river-por-que-el-arbitro-hernan-mastrangelo-dio-16-minutos-de-adicion
-Scraping content from article: https://lapaginamillonaria.com/river-plate/maxi-salas-respondio-el-gesto-del-delantero-de-river-cuando-la-gente-de-racing-le-canto
-    ✅ Valid and RELEVANT article found: https://lapaginamillonaria.com/river-plate/maxi-salas-respondio-el-gesto-del-delantero-de-river-cuando-la-gente-de-racing-le-canto
-Scraping content from article: https://lapaginamillonaria.com/river-plate/la-polemica-de-river-vs-racing-el-codazo-de-maravilla-a-portillo-que-mastrangelo-perdono
-Scraping content from article: https://lapaginamillonaria.com/river-plate/video-el-gol-de-maxi-salas-para-river-vs-racing-por-copa-argentina
-    ✅ Valid and RELEVANT article found: https://lapaginamillonaria.com/river-plate/video-el-gol-de-maxi-salas-para-river-vs-racing-por-copa-argentina
-Scraping content from article: https://lapaginamillonaria.com/river-plate/no-se-vio-en-la-transmision-asi-festejo-marcelo-gallardo-el-gol-de-maxi-salas-a-racing-por-la-copa-argentina
-    ✅ Valid and RELEVANT article found: https://lapaginamillonaria.com/river-plate/no-se-vio-en-la-transmision-asi-festejo-marcelo-gallardo-el-gol-de-maxi-salas-a-racing-por-la-copa-argentina
-
-  Collected a total of 74 valid articles for team f47ac10b-58cc-4372-a567-0e02b2c3d479.
-
-  3️⃣ Clustering articles for team f47ac10b-58cc-4372-a567-0e02b2c3d479...
-Error clustering articles by theme: TypeError: fetch failed
-    at node:internal/deps/undici/undici:13502:13
-    at async makeRequest (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:395:20)
-    at async generateContent (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/node_modules/@google/generative-ai/dist/index.mjs:865:22)       
-    at async generateContentWithGemini (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:40:28)
-    at async clusterArticlesByTheme (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/aiService.js:91:25)
-    at async main (file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/scripts/cluster-and-ingest.js:108:34)
-AI could not identify any themes for this team. Skipping to next team.
+11:16:47.494 Running build in Washington, D.C., USA (East) – iad1
+11:16:47.494 Build machine configuration: 2 cores, 8 GB
+11:16:47.532 Cloning github.com/damieiber/fannews (Branch: main, Commit: 4c1cb08)
+11:16:47.867 Previous build caches not available
+11:16:48.268 Cloning completed: 736.000ms
+11:16:48.755 Running "vercel build"
+11:16:49.163 Vercel CLI 48.2.0
+11:16:49.490 Installing dependencies...
+11:16:53.684 npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+11:17:05.172 
+11:17:05.173 added 510 packages in 15s
+11:17:05.174 
+11:17:05.174 177 packages are looking for funding
+11:17:05.174   run `npm fund` for details
+11:17:05.240 Detected Next.js version: 15.5.4
+11:17:05.244 Running "npm run build"
+11:17:05.354 
+11:17:05.355 > fannews@0.1.0 build
+11:17:05.355 > next build --turbopack
+11:17:05.355 
+11:17:06.178 Attention: Next.js now collects completely anonymous telemetry regarding usage.
+11:17:06.179 This information is used to shape Next.js' roadmap and prioritize features.
+11:17:06.179 You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+11:17:06.179 https://nextjs.org/telemetry
+11:17:06.180 
+11:17:06.234    ▲ Next.js 15.5.4 (Turbopack)
+11:17:06.235 
+11:17:06.312    Creating an optimized production build ...
+11:17:16.217  ✓ Finished writing to disk in 14ms
+11:17:16.241 
+11:17:16.241 > Build error occurred
+11:17:16.245 Error: Turbopack build failed with 4 errors:
+11:17:16.245 ./lib/aiService.ts:2:1
+11:17:16.246 Module not found: Can't resolve './sanitize.js'
+11:17:16.246 [0m [90m 1 |[39m [36mimport[39m { [33mGoogleGenerativeAI[39m[33m,[39m [33mHarmCategory[39m[33m,[39m [33mHarmBlockThreshold[39m } [36mfrom[39m [32m'@google/generative-ai'[39m[33m;[39m
+11:17:16.246 [31m[1m>[22m[39m[90m 2 |[39m [36mimport[39m { sanitizeHtml } [36mfrom[39m [32m'./sanitize.js'[39m[33m;[39m
+11:17:16.247  [90m   |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+11:17:16.247  [90m 3 |[39m
+11:17:16.247  [90m 4 |[39m [90m// Define the structure for the articles we'll be processing[39m
+11:17:16.247  [90m 5 |[39m [36mexport[39m [36minterface[39m [33mArticleData[39m {[0m
+11:17:16.247 
+11:17:16.248 
+11:17:16.248 
+11:17:16.248 https://nextjs.org/docs/messages/module-not-found
+11:17:16.248 
+11:17:16.248 
+11:17:16.248 ./lib/aiService.ts:2:1
+11:17:16.248 Module not found: Can't resolve './sanitize.js'
+11:17:16.248 [0m [90m 1 |[39m [36mimport[39m { [33mGoogleGenerativeAI[39m[33m,[39m [33mHarmCategory[39m[33m,[39m [33mHarmBlockThreshold[39m } [36mfrom[39m [32m'@google/generative-ai'[39m[33m;[39m
+11:17:16.248 [31m[1m>[22m[39m[90m 2 |[39m [36mimport[39m { sanitizeHtml } [36mfrom[39m [32m'./sanitize.js'[39m[33m;[39m
+11:17:16.249  [90m   |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+11:17:16.249  [90m 3 |[39m
+11:17:16.249  [90m 4 |[39m [90m// Define the structure for the articles we'll be processing[39m
+11:17:16.250  [90m 5 |[39m [36mexport[39m [36minterface[39m [33mArticleData[39m {[0m
+11:17:16.250 
+11:17:16.250 
+11:17:16.250 
+11:17:16.250 https://nextjs.org/docs/messages/module-not-found
+11:17:16.250 
+11:17:16.250 
+11:17:16.250 ./app/api/test-gemini/route.ts:2:1
+11:17:16.250 Export generateAISummary doesn't exist in target module
+11:17:16.252 [0m [90m 1 |[39m [36mimport[39m { [33mNextResponse[39m } [36mfrom[39m [32m'next/server'[39m[33m;[39m
+11:17:16.253 [31m[1m>[22m[39m[90m 2 |[39m [36mimport[39m { generateAISummary[33m,[39m generateEphemerisDetail } [36mfrom[39m [32m'@/lib/aiService'[39m[33m;[39m
+11:17:16.253  [90m   |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+11:17:16.253  [90m 3 |[39m
+11:17:16.253  [90m 4 |[39m [36mexport[39m [36masync[39m [36mfunction[39m [33mGET[39m() {
+11:17:16.253  [90m 5 |[39m   [36mtry[39m {[0m
+11:17:16.253 
+11:17:16.253 The export generateAISummary was not found in module [project]/lib/aiService.ts [app-route] (ecmascript).
+11:17:16.253 Did you mean to import summarizeThemedArticles?
+11:17:16.253 All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+11:17:16.255 
+11:17:16.255 
+11:17:16.255 ./app/api/test-gemini/route.ts:2:1
+11:17:16.255 Export generateEphemerisDetail doesn't exist in target module
+11:17:16.255 [0m [90m 1 |[39m [36mimport[39m { [33mNextResponse[39m } [36mfrom[39m [32m'next/server'[39m[33m;[39m
+11:17:16.256 [31m[1m>[22m[39m[90m 2 |[39m [36mimport[39m { generateAISummary[33m,[39m generateEphemerisDetail } [36mfrom[39m [32m'@/lib/aiService'[39m[33m;[39m
+11:17:16.256  [90m   |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+11:17:16.256  [90m 3 |[39m
+11:17:16.256  [90m 4 |[39m [36mexport[39m [36masync[39m [36mfunction[39m [33mGET[39m() {
+11:17:16.256  [90m 5 |[39m   [36mtry[39m {[0m
+11:17:16.256 
+11:17:16.256 The export generateEphemerisDetail was not found in module [project]/lib/aiService.ts [app-route] (ecmascript).
+11:17:16.256 Did you mean to import summarizeThemedArticles?
+11:17:16.256 All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+11:17:16.256 
+11:17:16.256 
+11:17:16.256     at <unknown> (./lib/aiService.ts:2:1)
+11:17:16.256     at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+11:17:16.256     at <unknown> (./lib/aiService.ts:2:1)
+11:17:16.257     at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+11:17:16.257     at <unknown> (./app/api/test-gemini/route.ts:2:1)
+11:17:16.257     at <unknown> (./app/api/test-gemini/route.ts:2:1)
+11:17:16.294 Error: Command "npm run build" exited with 1

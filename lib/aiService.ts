@@ -1,5 +1,5 @@
 import { GoogleGenerativeAI, HarmCategory, HarmBlockThreshold } from '@google/generative-ai';
-import { sanitizeHtml } from './sanitize.js';
+import { sanitizeHtml } from './sanitize.ts';
 
 // Define the structure for the articles we'll be processing
 export interface ArticleData {
