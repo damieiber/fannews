@@ -60,7 +60,7 @@ export async function GET(request: Request) {
 
     const { data: themedArticles, error } = await supabase
       .from('themed_articles')
-      .select('id, title, summary, short_summary, published_at, team_id, original_article_links(id, url, source_name, title)')
+      .select('id, title, summary, short_summary, published_at, created_at, team_id, original_article_links(id, url, source_name, title)')
       .order('published_at', { ascending: false })
       .limit(50);
 
@@ -80,6 +80,7 @@ export async function GET(request: Request) {
       shortSummary: article.short_summary, // This is the new short summary
       publishedAt: article.published_at,
       teamId: article.team_id,
+      createdAt: article.created_at, // Add the missing createdAt property
       articles: article.original_article_links.map(link => ({
         id: link.id,
         title: link.title,
