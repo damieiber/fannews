@@ -4,6 +4,13 @@ import Link from 'next/link';
 import { ChevronLeft } from 'lucide-react';
 import { getThemedArticleWithOriginals } from '@/lib/supabaseService';
 
+interface OriginalArticleLink {
+  id: string;
+  title: string;
+  source_name: string;
+  url: string;
+}
+
 export default async function NewsDetail({ params }: { params: { id: string } }) {
   // In Next.js 15+, `params` is a promise and must be awaited.
   const { id } = await params;
@@ -27,7 +34,7 @@ export default async function NewsDetail({ params }: { params: { id: string } })
           <p className='text-base mb-4 whitespace-pre-line'>{article.summary}</p>
           <h3 className='font-semibold mt-6 mb-3'>Fuentes Originales</h3>
           <div className='space-y-3'>
-            {article.original_article_links.map((link) => (
+            {article.original_article_links.map((link: OriginalArticleLink) => (
               <div key={link.id} className='border rounded-lg p-3 hover:bg-gray-50 transition-colors'>
                 <div className='font-medium'>{link.title}</div>
                 <div className='text-xs text-gray-500 mb-1'>{link.source_name}</div>
