@@ -1,5 +1,5 @@
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { Link, Clock, Users, Zap } from 'lucide-react';
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Link, Clock, Users } from 'lucide-react';
 import LinkNext from 'next/link';
 
 // Definición de Tipos (Usaremos la estructura de la base de datos más adelante)
@@ -11,10 +11,10 @@ interface NewsCardProps {
   sourceName: string;
   publishedAt: string; // Fecha de publicación
   isGrouped: boolean;
-  groupCount?: number; // Número de fuentes si está agrupada
+
 }
 
-export function NewsCard({ id, title, aiSummary, shortSummary, sourceName, publishedAt, isGrouped, groupCount = 1 }: NewsCardProps) {
+export function NewsCard({ id, title, aiSummary, shortSummary, sourceName, publishedAt, isGrouped }: NewsCardProps) {
   const metadata = isGrouped ? `${sourceName}` : `Fuente: ${sourceName}`;
 
   const href = `/news/${id ?? 'unknown'}`;

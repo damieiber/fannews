@@ -57,16 +57,16 @@ async function generateContentWithGemini(prompt: string, json: boolean = false):
     safetySettings,
   });
 
-  let lastError: any = null;
+  let lastError: unknown = null;
 
   for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
     try {
       const result = await model.generateContent(prompt);
       return result.response.text();
-    } catch (error: any) {
+        } catch (error: unknown) {
       lastError = error;
       // Check if the error is a 503 Service Unavailable or a fetch failure
-      if (error.status === 503 || (error instanceof TypeError && error.message.includes('fetch failed'))) {
+      if (error && typeof error === 'object' && 'status' in error && error.status === 503 || (error instanceof TypeError && error.message.includes('fetch failed'))) {
         console.warn(`Attempt ${attempt} failed with error: ${error.message}. Retrying in ${RETRY_DELAY / 1000}s...`);
         await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY));
       } else {

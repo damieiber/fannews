@@ -1,95 +1,59 @@
-11:16:47.494 Running build in Washington, D.C., USA (East) – iad1
-11:16:47.494 Build machine configuration: 2 cores, 8 GB
-11:16:47.532 Cloning github.com/damieiber/fannews (Branch: main, Commit: 4c1cb08)
-11:16:47.867 Previous build caches not available
-11:16:48.268 Cloning completed: 736.000ms
-11:16:48.755 Running "vercel build"
-11:16:49.163 Vercel CLI 48.2.0
-11:16:49.490 Installing dependencies...
-11:16:53.684 npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
-11:17:05.172 
-11:17:05.173 added 510 packages in 15s
-11:17:05.174 
-11:17:05.174 177 packages are looking for funding
-11:17:05.174   run `npm fund` for details
-11:17:05.240 Detected Next.js version: 15.5.4
-11:17:05.244 Running "npm run build"
-11:17:05.354 
-11:17:05.355 > fannews@0.1.0 build
-11:17:05.355 > next build --turbopack
-11:17:05.355 
-11:17:06.178 Attention: Next.js now collects completely anonymous telemetry regarding usage.
-11:17:06.179 This information is used to shape Next.js' roadmap and prioritize features.
-11:17:06.179 You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
-11:17:06.179 https://nextjs.org/telemetry
-11:17:06.180 
-11:17:06.234    ▲ Next.js 15.5.4 (Turbopack)
-11:17:06.235 
-11:17:06.312    Creating an optimized production build ...
-11:17:16.217  ✓ Finished writing to disk in 14ms
-11:17:16.241 
-11:17:16.241 > Build error occurred
-11:17:16.245 Error: Turbopack build failed with 4 errors:
-11:17:16.245 ./lib/aiService.ts:2:1
-11:17:16.246 Module not found: Can't resolve './sanitize.js'
-11:17:16.246 [0m [90m 1 |[39m [36mimport[39m { [33mGoogleGenerativeAI[39m[33m,[39m [33mHarmCategory[39m[33m,[39m [33mHarmBlockThreshold[39m } [36mfrom[39m [32m'@google/generative-ai'[39m[33m;[39m
-11:17:16.246 [31m[1m>[22m[39m[90m 2 |[39m [36mimport[39m { sanitizeHtml } [36mfrom[39m [32m'./sanitize.js'[39m[33m;[39m
-11:17:16.247  [90m   |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
-11:17:16.247  [90m 3 |[39m
-11:17:16.247  [90m 4 |[39m [90m// Define the structure for the articles we'll be processing[39m
-11:17:16.247  [90m 5 |[39m [36mexport[39m [36minterface[39m [33mArticleData[39m {[0m
-11:17:16.247 
-11:17:16.248 
-11:17:16.248 
-11:17:16.248 https://nextjs.org/docs/messages/module-not-found
-11:17:16.248 
-11:17:16.248 
-11:17:16.248 ./lib/aiService.ts:2:1
-11:17:16.248 Module not found: Can't resolve './sanitize.js'
-11:17:16.248 [0m [90m 1 |[39m [36mimport[39m { [33mGoogleGenerativeAI[39m[33m,[39m [33mHarmCategory[39m[33m,[39m [33mHarmBlockThreshold[39m } [36mfrom[39m [32m'@google/generative-ai'[39m[33m;[39m
-11:17:16.248 [31m[1m>[22m[39m[90m 2 |[39m [36mimport[39m { sanitizeHtml } [36mfrom[39m [32m'./sanitize.js'[39m[33m;[39m
-11:17:16.249  [90m   |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
-11:17:16.249  [90m 3 |[39m
-11:17:16.249  [90m 4 |[39m [90m// Define the structure for the articles we'll be processing[39m
-11:17:16.250  [90m 5 |[39m [36mexport[39m [36minterface[39m [33mArticleData[39m {[0m
-11:17:16.250 
-11:17:16.250 
-11:17:16.250 
-11:17:16.250 https://nextjs.org/docs/messages/module-not-found
-11:17:16.250 
-11:17:16.250 
-11:17:16.250 ./app/api/test-gemini/route.ts:2:1
-11:17:16.250 Export generateAISummary doesn't exist in target module
-11:17:16.252 [0m [90m 1 |[39m [36mimport[39m { [33mNextResponse[39m } [36mfrom[39m [32m'next/server'[39m[33m;[39m
-11:17:16.253 [31m[1m>[22m[39m[90m 2 |[39m [36mimport[39m { generateAISummary[33m,[39m generateEphemerisDetail } [36mfrom[39m [32m'@/lib/aiService'[39m[33m;[39m
-11:17:16.253  [90m   |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
-11:17:16.253  [90m 3 |[39m
-11:17:16.253  [90m 4 |[39m [36mexport[39m [36masync[39m [36mfunction[39m [33mGET[39m() {
-11:17:16.253  [90m 5 |[39m   [36mtry[39m {[0m
-11:17:16.253 
-11:17:16.253 The export generateAISummary was not found in module [project]/lib/aiService.ts [app-route] (ecmascript).
-11:17:16.253 Did you mean to import summarizeThemedArticles?
-11:17:16.253 All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
-11:17:16.255 
-11:17:16.255 
-11:17:16.255 ./app/api/test-gemini/route.ts:2:1
-11:17:16.255 Export generateEphemerisDetail doesn't exist in target module
-11:17:16.255 [0m [90m 1 |[39m [36mimport[39m { [33mNextResponse[39m } [36mfrom[39m [32m'next/server'[39m[33m;[39m
-11:17:16.256 [31m[1m>[22m[39m[90m 2 |[39m [36mimport[39m { generateAISummary[33m,[39m generateEphemerisDetail } [36mfrom[39m [32m'@/lib/aiService'[39m[33m;[39m
-11:17:16.256  [90m   |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
-11:17:16.256  [90m 3 |[39m
-11:17:16.256  [90m 4 |[39m [36mexport[39m [36masync[39m [36mfunction[39m [33mGET[39m() {
-11:17:16.256  [90m 5 |[39m   [36mtry[39m {[0m
-11:17:16.256 
-11:17:16.256 The export generateEphemerisDetail was not found in module [project]/lib/aiService.ts [app-route] (ecmascript).
-11:17:16.256 Did you mean to import summarizeThemedArticles?
-11:17:16.256 All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
-11:17:16.256 
-11:17:16.256 
-11:17:16.256     at <unknown> (./lib/aiService.ts:2:1)
-11:17:16.256     at <unknown> (https://nextjs.org/docs/messages/module-not-found)
-11:17:16.256     at <unknown> (./lib/aiService.ts:2:1)
-11:17:16.257     at <unknown> (https://nextjs.org/docs/messages/module-not-found)
-11:17:16.257     at <unknown> (./app/api/test-gemini/route.ts:2:1)
-11:17:16.257     at <unknown> (./app/api/test-gemini/route.ts:2:1)
-11:17:16.294 Error: Command "npm run build" exited with 1
+11:24:39.775 Running build in Washington, D.C., USA (East) – iad1
+11:24:39.775 Build machine configuration: 2 cores, 8 GB
+11:24:39.805 Cloning github.com/damieiber/fannews (Branch: main, Commit: 8c01809)
+11:24:39.936 Previous build caches not available
+11:24:40.320 Cloning completed: 514.000ms
+11:24:40.659 Running "vercel build"
+11:24:41.147 Vercel CLI 48.2.0
+11:24:41.480 Installing dependencies...
+11:24:45.573 npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+11:24:56.684 
+11:24:56.684 added 510 packages in 15s
+11:24:56.684 
+11:24:56.684 177 packages are looking for funding
+11:24:56.685   run `npm fund` for details
+11:24:56.970 Detected Next.js version: 15.5.4
+11:24:56.974 Running "npm run build"
+11:24:57.459 
+11:24:57.460 > fannews@0.1.0 build
+11:24:57.461 > next build --turbopack
+11:24:57.461 
+11:24:58.663 Attention: Next.js now collects completely anonymous telemetry regarding usage.
+11:24:58.664 This information is used to shape Next.js' roadmap and prioritize features.
+11:24:58.664 You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+11:24:58.664 https://nextjs.org/telemetry
+11:24:58.664 
+11:24:58.786    ▲ Next.js 15.5.4 (Turbopack)
+11:24:58.786 
+11:24:58.948    Creating an optimized production build ...
+11:24:59.991  ⚠ Slow filesystem detected. The benchmark took 197ms. If /vercel/path0/.next is a network drive, consider moving it to a local folder. If you have an antivirus enabled, consider excluding your project directory.
+11:25:07.651  ✓ Finished writing to disk in 10ms
+11:25:07.668  ✓ Compiled successfully in 7.9s
+11:25:07.672    Linting and checking validity of types ...
+11:25:12.501 
+11:25:12.501 Failed to compile.
+11:25:12.501 
+11:25:12.502 ./components/cards/NewsCard.tsx
+11:25:12.502 1:29  Warning: 'CardDescription' is defined but never used.  @typescript-eslint/no-unused-vars
+11:25:12.502 2:30  Warning: 'Zap' is defined but never used.  @typescript-eslint/no-unused-vars
+11:25:12.502 17:100  Warning: 'groupCount' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+11:25:12.502 
+11:25:12.502 ./components/layout/Header.tsx
+11:25:12.502 2:10  Warning: 'Card' is defined but never used.  @typescript-eslint/no-unused-vars
+11:25:12.502 2:16  Warning: 'CardContent' is defined but never used.  @typescript-eslint/no-unused-vars
+11:25:12.502 2:29  Warning: 'CardDescription' is defined but never used.  @typescript-eslint/no-unused-vars
+11:25:12.502 2:46  Warning: 'CardHeader' is defined but never used.  @typescript-eslint/no-unused-vars
+11:25:12.502 2:58  Warning: 'CardTitle' is defined but never used.  @typescript-eslint/no-unused-vars
+11:25:12.502 
+11:25:12.502 ./lib/aiService.ts
+11:25:12.503 60:18  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+11:25:12.503 66:21  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+11:25:12.503 
+11:25:12.503 ./lib/scrapingService.ts
+11:25:12.503 34:3  Warning: 'teamKey' is defined but never used.  @typescript-eslint/no-unused-vars
+11:25:12.503 35:3  Warning: 'keywords' is defined but never used.  @typescript-eslint/no-unused-vars
+11:25:12.503 58:18  Warning: 'e' is defined but never used.  @typescript-eslint/no-unused-vars
+11:25:12.503 74:18  Warning: 'e' is defined but never used.  @typescript-eslint/no-unused-vars
+11:25:12.503 
+11:25:12.503 info  - Need to disable some ESLint rules? Learn more here: https://nextjs.org/docs/app/api-reference/config/eslint#disabling-rules
+11:25:12.544 Error: Command "npm run build" exited with 1

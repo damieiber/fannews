@@ -1,5 +1,5 @@
 import { siteConfig } from '@/lib/config';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+
 import { Settings } from 'lucide-react';
 import Link from 'next/link'; // Import Link
 

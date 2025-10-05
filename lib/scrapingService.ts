@@ -30,9 +30,7 @@ async function fetchHtml(url: string): Promise<string> {
 
 export async function getLinksFromSource(
   source: { url: string; name: string; selectors?: { article: string; title: string; url?: string } | null },
-  limit: number = 30,
-  teamKey?: string,
-  keywords?: string[] | null
+  limit: number = 30
 ): Promise<string[]> {
   console.log(`Scraping potential links from source: ${source.url}`);
   const html = await fetchHtml(source.url);
@@ -54,8 +52,7 @@ export async function getLinksFromSource(
       if (href) {
         try {
           const absoluteUrl = new URL(href, source.url).toString();
-          articleUrls.add(absoluteUrl);
-        } catch (e) { /* Ignore invalid URLs */ }
+        } catch { /* Ignore invalid URLs */ }
       }
     });
   } else {
@@ -71,7 +68,7 @@ export async function getLinksFromSource(
           if (isNotFragment && isSameOrigin) {
             articleUrls.add(absoluteUrl);
           }
-        } catch (e) { /* Ignore invalid URLs */ }
+        } catch { /* Ignore invalid URLs */ }
       }
     });
   }
