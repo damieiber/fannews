@@ -68,7 +68,7 @@ async function generateContentWithGemini(prompt: string, json: boolean = false):
       // Check if the error is a 503 Service Unavailable or a fetch failure
       if (error.status === 503 || (error instanceof TypeError && error.message.includes('fetch failed'))) {
         console.warn(`Attempt ${attempt} failed with error: ${error.message}. Retrying in ${RETRY_DELAY / 1000}s...`);
-        await new Promise(resolve => setTimeout(resolve, RETRY_DELAY));
+        await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY));
       } else {
         // For other errors, don't retry
         throw error;
@@ -92,7 +92,7 @@ export async function clusterArticlesByTheme(articles: ArticleData[]): Promise<T
     return [];
   }
 
-  const articlesInput = articles.map(a => ({ url: a.url, title: a.title, content: a.content.substring(0, 2000) }));
+  const articlesInput = articles.map((a) => ({ url: a.url, title: a.title, content: a.content.substring(0, 2000) }));
 
   const prompt = `
     Task: Group the provided news articles by a highly specific, shared theme. 
@@ -119,9 +119,9 @@ export async function clusterArticlesByTheme(articles: ArticleData[]): Promise<T
     const clusters: { theme: string; urls: string[] }[] = JSON.parse(rawJson);
 
     // Map the clustered URLs back to the full article data
-    const themedGroups: ThemedArticleGroup[] = clusters.map(cluster => ({
+    const themedGroups: ThemedArticleGroup[] = clusters.map((cluster) => ({
       theme: cluster.theme,
-      articles: cluster.urls.map(url => articles.find(a => a.url === url)).filter((a): a is ArticleData => !!a),
+      articles: cluster.urls.map((url) => articles.find((a) => a.url === url)).filter((a): a is ArticleData => !!a),
     }));
 
     return themedGroups;
@@ -148,7 +148,7 @@ export async function filterRelevantArticles(articles: ArticleData[], teamName: 
     return [];
   }
 
-  const articlesInput = articles.map(a => ({ url: a.url, title: a.title }));
+  const articlesInput = articles.map((a) => ({ url: a.url, title: a.title }));
 
   const prompt = `
     Task: Identify which of the following articles are relevant to the team "${teamName}".
@@ -173,8 +173,8 @@ export async function filterRelevantArticles(articles: ArticleData[], teamName: 
     const { relevantUrls }: { relevantUrls: string[] } = JSON.parse(rawJson);
 
     // Filter the original articles array based on the relevant URLs
-    const relevantArticles = articles.filter(a => relevantUrls.includes(a.url));
-    
+    const relevantArticles = articles.filter((a) => relevantUrls.includes(a.url));
+
     return relevantArticles;
   } catch (error) {
     console.error('Error filtering articles for relevance:', error);
@@ -197,7 +197,7 @@ export async function summarizeThemedArticles(theme: string, articles: ArticleDa
     };
   }
 
-  const articlesInput = articles.map(a => ({ source: a.sourceName, title: a.title, content: a.content }));
+  const articlesInput = articles.map((a) => ({ source: a.sourceName, title: a.title, content: a.content }));
 
   const prompt = `
     Actúa como un periodista deportivo experto. A continuación, se te proporcionan varios artículos de diferentes fuentes, todos sobre el mismo tema: "${theme}".
@@ -221,7 +221,7 @@ export async function summarizeThemedArticles(theme: string, articles: ArticleDa
     const startIndex = rawJson.indexOf('{');
     const endIndex = rawJson.lastIndexOf('}');
     const jsonString = rawJson.substring(startIndex, endIndex + 1);
-    
+
     const summaries = JSON.parse(jsonString);
 
     // Sanitize the output
