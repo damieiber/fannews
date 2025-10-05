@@ -1,3 +1,13 @@
+export interface Source {
+  url: string;
+  name: string;
+  selectors?: {
+    article: string;
+    title: string;
+    url?: string;
+  } | null;
+}
+
 // Domain types for the MVP (no DB yet)
 
 export type TeamKey = 'river-plate';

@@ -42,9 +42,9 @@ async function generateContentWithGemini(prompt, json = false) {
         }
         catch (error) {
             lastError = error;
-            // Check if the error is a 503 Service Unavailable
-            if (error.status === 503) {
-                console.warn(`Attempt ${attempt} failed with 503 Service Unavailable. Retrying in ${RETRY_DELAY / 1000}s...`);
+            // Check if the error is a 503 Service Unavailable or a fetch failure
+            if (error.status === 503 || (error instanceof TypeError && error.message.includes('fetch failed'))) {
+                console.warn(`Attempt ${attempt} failed with error: ${error.message}. Retrying in ${RETRY_DELAY / 1000}s...`);
                 await new Promise(resolve => setTimeout(resolve, RETRY_DELAY));
             }
             else {
@@ -99,6 +99,51 @@ export async function clusterArticlesByTheme(articles) {
     }
     catch (error) {
         console.error('Error clustering articles by theme:', error);
+        return []; // Return empty on error
+    }
+}
+/**
+ * Filters a list of articles to keep only those relevant to a specific team.
+ * @param articles An array of article data objects.
+ * @param teamName The name of the team.
+ * @param teamKeywords Additional keywords for the team.
+ * @returns A promise that resolves to a filtered array of relevant article data objects.
+ */
+export async function filterRelevantArticles(articles, teamName, teamKeywords) {
+    if (!genAI) {
+        console.warn('AI disabled. Assuming all articles are relevant.');
+        return articles; // Return all articles if AI is not available
+    }
+    if (articles.length === 0) {
+        return [];
+    }
+    const articlesInput = articles.map(a => ({ url: a.url, title: a.title }));
+    const prompt = `
+    Task: Identify which of the following articles are relevant to the team "${teamName}".
+
+    Team Keywords: ${teamKeywords.join(', ')}
+
+    Rules:
+    1. An article is relevant if it is primarily about the team "${teamName}", its players, matches, or official news.
+    2. General sports news, betting odds, or articles where the team is only mentioned in passing are NOT relevant.
+
+    Articles to evaluate:
+    ${JSON.stringify(articlesInput)}
+
+    Output Format:
+    Return a valid JSON object with a single key "relevantUrls", which is an array of URL strings for the articles that are relevant.
+
+    JSON Output:
+  `;
+    try {
+        const rawJson = await generateContentWithGemini(prompt, true);
+        const { relevantUrls } = JSON.parse(rawJson);
+        // Filter the original articles array based on the relevant URLs
+        const relevantArticles = articles.filter(a => relevantUrls.includes(a.url));
+        return relevantArticles;
+    }
+    catch (error) {
+        console.error('Error filtering articles for relevance:', error);
         return []; // Return empty on error
     }
 }

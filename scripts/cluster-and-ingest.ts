@@ -1,17 +1,18 @@
 import { supabase, saveThemedArticle } from '../lib/supabaseService.js';
 import { getLinksFromSource, getContentFromUrl } from '../lib/scrapingService.js';
-import { clusterArticlesByTheme, summarizeThemedArticles, ArticleData } from '../lib/aiService.js';
+import { clusterArticlesByTheme, summarizeThemedArticles, ArticleData, filterRelevantArticles } from '../lib/aiService.js';
 
 interface SourceWithTeamKey {
   url: string;
   name: string;
   team_id: string;
-  teams: { key: string }[]; // Explicitly define teams as an array of objects
-  keywords: string[] | null; // Added keywords column
+  teams: { key: string }[];
+  keywords: string[] | null;
+  selectors: { article: string; title: string; url?: string; } | null | undefined;
 }
 
 const MAX_LINKS_PER_SOURCE = 100;
-const VALID_ARTICLES_PER_SOURCE = 10;
+const VALID_ARTICLES_PER_SOURCE = 30;
 const MIN_CONTENT_LENGTH = 500;
 
 // Global unhandled promise rejection handler
@@ -31,7 +32,7 @@ async function main() {
 
   // 1. Fetch all sources from the database
   console.log('1️⃣ Fetching news sources...');
-  const { data: fetchedSources, error: sourcesError } = await supabase.from('sources').select('url, name, team_id, teams(key), keywords');
+  const { data: fetchedSources, error: sourcesError } = await supabase.from('sources').select('url, name, team_id, teams(key), keywords, selectors');
   if (sourcesError) {
     console.error('Error fetching sources:', sourcesError);
     return;
@@ -75,14 +76,14 @@ async function main() {
         const teamData = sourcesByTeam[teamId]; // Get teamData here
         console.log(`\n\n🔥🔥🔥 Processing TEAM: ${teamData.teamKey} (ID: ${teamId}) 🔥🔥🔥`);
         const teamSources = teamData.sources;
-        const allValidArticlesForTeam: ArticleData[] = [];
+        let allPotentialArticlesForTeam: ArticleData[] = [];
   
         // 3a. Scrape and validate articles for this team
         console.log(`\n2️⃣ Scraping and validating articles for this team...`);
         for (const source of teamSources) {
           try { // <-- Start of source-level try/catch
             console.log(`\n--- Processing source: ${source.name} ---`);
-            const potentialLinks = await getLinksFromSource(source.url, MAX_LINKS_PER_SOURCE, teamData.teamKey, source.keywords); // Pass teamData.teamKey and source.keywords
+            const potentialLinks = await getLinksFromSource(source, MAX_LINKS_PER_SOURCE, teamData.teamKey, source.keywords); // Pass teamData.teamKey and source.keywords
             console.log(`  Found ${potentialLinks.length} potential links.`);
             
             let validArticlesCount = 0;
@@ -95,8 +96,8 @@ async function main() {
               try {
                 const { title, content } = await getContentFromUrl(link);
                 if (content && content.length > MIN_CONTENT_LENGTH) {
-                  console.log(`    ✅ Valid article found: ${link}`);
-                  allValidArticlesForTeam.push({ url: link, title, content, sourceName: source.name, teamId });
+                  console.log(`    ✅ Valid content found for: ${link}`);
+                  allPotentialArticlesForTeam.push({ url: link, title, content, sourceName: source.name, teamId });
                   validArticlesCount++;
                 }
               } catch (articleError) {
@@ -108,28 +109,36 @@ async function main() {
   🚨 Error processing source ${source.name} (${source.url}). Skipping.`, sourceError);
           }
         }
-  
-        console.log(`
-  Collected a total of ${allValidArticlesForTeam.length} valid articles for team ${teamId}.`);
+
+        console.log(`\n  Collected a total of ${allPotentialArticlesForTeam.length} potential articles for team ${teamId}.`);
+
+        // 3b. Filter relevant articles in a single batch
+        console.log(`\n  3️⃣ Filtering relevant articles using AI...`);
+        const allValidArticlesForTeam = await filterRelevantArticles(allPotentialArticlesForTeam, teamData.teamKey, teamSources.flatMap(s => s.keywords || []));
+        console.log(`  Found ${allValidArticlesForTeam.length} relevant articles after AI filtering.`);
   
         if (allValidArticlesForTeam.length === 0) {
           console.log('No valid articles found for this team. Skipping to next team.');
           continue;
         }
+
+        // Limit articles to prevent overly large clustering requests
+        const articlesForClustering = allValidArticlesForTeam.slice(0, 60);
+        if (allValidArticlesForTeam.length > 60) {
+          console.warn(`  ⚠️ Too many articles (${allValidArticlesForTeam.length}). Clustering only the first 60.`);
+        }
   
-        // 3b. Cluster articles for this team
-        console.log(`
-  3️⃣ Clustering articles for team ${teamId}...`);
-        const themedGroups = await clusterArticlesByTheme(allValidArticlesForTeam);
+        // 3c. Cluster articles for this team
+        console.log(`\n  4️⃣ Clustering articles for team ${teamId}...`);
+        const themedGroups = await clusterArticlesByTheme(articlesForClustering);
         if (themedGroups.length === 0) {
           console.log('AI could not identify any themes for this team. Skipping to next team.');
           continue;
         }
         console.log(`AI identified ${themedGroups.length} unique themes for this team.`);
   
-        // 3c. Summarize and save themes for this team
-        console.log(`
-  4️⃣ Generating summaries and saving themes for team ${teamId}...`);
+        // 3d. Summarize and save themes for this team
+        console.log(`\n  5️⃣ Generating summaries and saving themes for team ${teamId}...`);
         for (const group of themedGroups) {
           try { // <-- Start of group-level try/catch
               console.log(`
