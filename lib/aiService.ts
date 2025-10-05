@@ -43,6 +43,15 @@ const safetySettings = [
 const MAX_RETRIES = 3;
 const RETRY_DELAY = 5000; // 5 seconds
 
+function hasStatus(error: unknown): error is { status: number } {
+    return (
+        typeof error === 'object' &&
+        error !== null &&
+        'status' in error &&
+        typeof (error as { status: unknown }).status === 'number'
+    );
+}
+
 async function generateContentWithGemini(prompt: string, json: boolean = false): Promise<string> {
   if (!genAI) {
     throw new Error('Gemini AI not available. Check API_KEY.');
@@ -71,7 +80,7 @@ async function generateContentWithGemini(prompt: string, json: boolean = false):
       }
 
       // Check if the error is a 503 Service Unavailable or a fetch failure
-      if ((error instanceof Object && 'status' in error && (error as any).status === 503) || (error instanceof TypeError && errorMessage.includes('fetch failed'))) {
+      if ((hasStatus(error) && error.status === 503) || (error instanceof TypeError && errorMessage.includes('fetch failed'))) {
         console.warn(`Attempt ${attempt} failed with error: ${errorMessage}. Retrying in ${RETRY_DELAY / 1000}s...`);
         await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY));
       } else {

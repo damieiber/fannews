@@ -1,46 +1,39 @@
-11:47:24.650 Running build in Washington, D.C., USA (East) – iad1
-11:47:24.658 Build machine configuration: 2 cores, 8 GB
-11:47:24.705 Cloning github.com/damieiber/fannews (Branch: main, Commit: 27152da)
-11:47:24.998 Previous build caches not available
-11:47:25.425 Cloning completed: 719.000ms
-11:47:25.899 Running "vercel build"
-11:47:26.610 Vercel CLI 48.2.0
-11:47:26.970 Installing dependencies...
-11:47:31.480 npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
-11:47:42.631 
-11:47:42.632 added 510 packages in 15s
-11:47:42.632 
-11:47:42.632 177 packages are looking for funding
-11:47:42.633   run `npm fund` for details
-11:47:42.688 Detected Next.js version: 15.5.4
-11:47:42.692 Running "npm run build"
-11:47:42.803 
-11:47:42.804 > fannews@0.1.0 build
-11:47:42.804 > next build --turbopack
-11:47:42.804 
-11:47:43.645 Attention: Next.js now collects completely anonymous telemetry regarding usage.
-11:47:43.647 This information is used to shape Next.js' roadmap and prioritize features.
-11:47:43.647 You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
-11:47:43.647 https://nextjs.org/telemetry
-11:47:43.647 
-11:47:43.699    ▲ Next.js 15.5.4 (Turbopack)
-11:47:43.700 
-11:47:43.772    Creating an optimized production build ...
-11:47:53.306  ✓ Finished writing to disk in 10ms
-11:47:53.328  ✓ Compiled successfully in 8.9s
-11:47:53.334    Linting and checking validity of types ...
-11:48:00.117 Failed to compile.
-11:48:00.117 
-11:48:00.118 ./lib/aiService.ts:70:69
-11:48:00.118 Type error: Property 'message' does not exist on type '(object & Record<"status", unknown>) | TypeError'.
-11:48:00.118   Property 'message' does not exist on type 'object & Record<"status", unknown>'.
-11:48:00.119 
-11:48:00.119 [0m [90m 68 |[39m       [90m// Check if the error is a 503 Service Unavailable or a fetch failure[39m
-11:48:00.119  [90m 69 |[39m       [36mif[39m (error [33m&&[39m [36mtypeof[39m error [33m===[39m [32m'object'[39m [33m&&[39m [32m'status'[39m [36min[39m error [33m&&[39m error[33m.[39mstatus [33m===[39m [35m503[39m [33m||[39m (error [36minstanceof[39m [33mTypeError[39m [33m&&[39m error[33m.[39mmessage[33m.[39mincludes([32m'fetch failed'[39m))) {
-11:48:00.119 [31m[1m>[22m[39m[90m 70 |[39m         console[33m.[39mwarn([32m`Attempt ${attempt} failed with error: ${error.message}. Retrying in ${RETRY_DELAY / 1000}s...`[39m)[33m;[39m
-11:48:00.119  [90m    |[39m                                                                     [31m[1m^[22m[39m
-11:48:00.120  [90m 71 |[39m         [36mawait[39m [36mnew[39m [33mPromise[39m((resolve) [33m=>[39m setTimeout(resolve[33m,[39m [33mRETRY_DELAY[39m))[33m;[39m
-11:48:00.120  [90m 72 |[39m       } [36melse[39m {
-11:48:00.120  [90m 73 |[39m         [90m// For other errors, don't retry[39m[0m
-11:48:00.141 Next.js build worker exited with code: 1 and signal: null
-11:48:00.164 Error: Command "npm run build" exited with 1
+11:49:36.365 Running build in Washington, D.C., USA (East) – iad1
+11:49:36.366 Build machine configuration: 2 cores, 8 GB
+11:49:36.439 Cloning github.com/damieiber/fannews (Branch: main, Commit: 7c79fa7)
+11:49:36.795 Previous build caches not available
+11:49:37.550 Cloning completed: 1.111s
+11:49:38.238 Running "vercel build"
+11:49:38.645 Vercel CLI 48.2.0
+11:49:39.097 Installing dependencies...
+11:49:43.445 npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+11:49:54.672 
+11:49:54.673 added 510 packages in 15s
+11:49:54.674 
+11:49:54.674 177 packages are looking for funding
+11:49:54.674   run `npm fund` for details
+11:49:54.753 Detected Next.js version: 15.5.4
+11:49:54.758 Running "npm run build"
+11:49:54.872 
+11:49:54.873 > fannews@0.1.0 build
+11:49:54.873 > next build --turbopack
+11:49:54.874 
+11:49:55.715 Attention: Next.js now collects completely anonymous telemetry regarding usage.
+11:49:55.715 This information is used to shape Next.js' roadmap and prioritize features.
+11:49:55.716 You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+11:49:55.716 https://nextjs.org/telemetry
+11:49:55.716 
+11:49:55.769    ▲ Next.js 15.5.4 (Turbopack)
+11:49:55.770 
+11:49:55.847    Creating an optimized production build ...
+11:50:05.541  ✓ Finished writing to disk in 16ms
+11:50:05.557  ✓ Compiled successfully in 9.0s
+11:50:05.563    Linting and checking validity of types ...
+11:50:09.959 
+11:50:09.961 Failed to compile.
+11:50:09.961 
+11:50:09.962 ./lib/aiService.ts
+11:50:09.962 74:70  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+11:50:09.964 
+11:50:09.970 info  - Need to disable some ESLint rules? Learn more here: https://nextjs.org/docs/app/api-reference/config/eslint#disabling-rules
+11:50:09.998 Error: Command "npm run build" exited with 1
