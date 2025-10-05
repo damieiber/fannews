@@ -52,6 +52,7 @@ export async function getLinksFromSource(
       if (href) {
         try {
           const absoluteUrl = new URL(href, source.url).toString();
+          articleUrls.add(absoluteUrl);
         } catch { /* Ignore invalid URLs */ }
       }
     });

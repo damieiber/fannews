@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabaseService';
-import type { FeedItem } from '@/lib/types';
+import type { FeedItem, GroupedNewsItem } from '@/lib/types';
 
 export async function GET(request: Request) {
   try {
