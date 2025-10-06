@@ -45,7 +45,7 @@ This directory houses reusable UI components.
 
 ### `lib/`
 This directory contains utility functions, services, and configurations.
-*   `aiService.ts`: Service for interacting with AI models. **Updated**: `clusterArticlesByTheme` prompt is now stricter. `summarizeThemedArticles` now generates a JSON object with both a `shortSummary` and a `fullSummary`. The `generateContentWithGemini` function includes a retry mechanism for API stability.
+*   `aiService.ts`: Service for interacting with AI models. **Updated**: `clusterArticlesByTheme` prompt is now stricter. `summarizeThemedArticles` now generates a JSON object with both a `shortSummary` and a `fullSummary`. The `generateContentWithGemini` function includes a retry mechanism for API stability. The `filterRelevantArticles` prompt now includes article content for more accurate filtering.
 *   `config.ts`: Application configuration settings.
 *   `sanitize.ts`: Utility for sanitizing content.
 *   `scrapingService.ts`: Service for fetching and parsing HTML content.
@@ -94,7 +94,7 @@ The ingestion process is orchestrated by `scripts/cluster-and-ingest.ts`.
 
 1.  **Fetch Sources**: Retrieves all configured news sources.
 2.  **Team-Centric Processing**: Iterates through each team.
-3.  **Scrape & Validate**: Scrapes and validates articles for relevance and content length.
+3.  **Scrape & Validate**: Scrapes all potential article links from each source. After fetching the content of each link, it uses an improved AI prompt (which now includes the article's content) to filter for articles that are truly relevant to the team.
 4.  **AI Clustering**: Groups validated articles using a strict thematic prompt.
 5.  **AI Summarization**: **Updated** - For each theme, the AI now generates a JSON object containing both a `shortSummary` (for previews) and a `fullSummary` (for detail pages).
 6.  **Save to Database**: **Updated** - The script saves the themed article, including both the short and full summaries, to the `themed_articles` table.
