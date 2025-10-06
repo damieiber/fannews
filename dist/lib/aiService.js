@@ -22,6 +22,12 @@ const safetySettings = [
 ];
 const MAX_RETRIES = 3;
 const RETRY_DELAY = 5000; // 5 seconds
+function hasStatus(error) {
+    return (typeof error === 'object' &&
+        error !== null &&
+        'status' in error &&
+        typeof error.status === 'number');
+}
 async function generateContentWithGemini(prompt, json = false) {
     if (!genAI) {
         throw new Error('Gemini AI not available. Check API_KEY.');
@@ -42,10 +48,14 @@ async function generateContentWithGemini(prompt, json = false) {
         }
         catch (error) {
             lastError = error;
+            let errorMessage = 'Unknown error';
+            if (error instanceof Error) {
+                errorMessage = error.message;
+            }
             // Check if the error is a 503 Service Unavailable or a fetch failure
-            if (error.status === 503 || (error instanceof TypeError && error.message.includes('fetch failed'))) {
-                console.warn(`Attempt ${attempt} failed with error: ${error.message}. Retrying in ${RETRY_DELAY / 1000}s...`);
-                await new Promise(resolve => setTimeout(resolve, RETRY_DELAY));
+            if ((hasStatus(error) && error.status === 503) || (error instanceof TypeError && errorMessage.includes('fetch failed'))) {
+                console.warn(`Attempt ${attempt} failed with error: ${errorMessage}. Retrying in ${RETRY_DELAY / 1000}s...`);
+                await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY));
             }
             else {
                 // For other errors, don't retry
@@ -67,7 +77,7 @@ export async function clusterArticlesByTheme(articles) {
         console.warn('AI disabled. Returning empty array for clustering.');
         return [];
     }
-    const articlesInput = articles.map(a => ({ url: a.url, title: a.title, content: a.content.substring(0, 2000) }));
+    const articlesInput = articles.map((a) => ({ url: a.url, title: a.title, content: a.content.substring(0, 2000) }));
     const prompt = `
     Task: Group the provided news articles by a highly specific, shared theme. 
 
@@ -91,9 +101,9 @@ export async function clusterArticlesByTheme(articles) {
         const rawJson = await generateContentWithGemini(prompt, true);
         const clusters = JSON.parse(rawJson);
         // Map the clustered URLs back to the full article data
-        const themedGroups = clusters.map(cluster => ({
+        const themedGroups = clusters.map((cluster) => ({
             theme: cluster.theme,
-            articles: cluster.urls.map(url => articles.find(a => a.url === url)).filter((a) => !!a),
+            articles: cluster.urls.map((url) => articles.find((a) => a.url === url)).filter((a) => !!a),
         }));
         return themedGroups;
     }
@@ -117,15 +127,16 @@ export async function filterRelevantArticles(articles, teamName, teamKeywords) {
     if (articles.length === 0) {
         return [];
     }
-    const articlesInput = articles.map(a => ({ url: a.url, title: a.title }));
+    const articlesInput = articles.map((a) => ({ url: a.url, title: a.title, content: a.content.substring(0, 1000) }));
     const prompt = `
     Task: Identify which of the following articles are relevant to the team "${teamName}".
 
-    Team Keywords: ${teamKeywords.join(', ')}
+    An article is relevant if its content is primarily about the team "${teamName}", its players, matches, or official news.
+    General sports news, betting odds, or articles where the team is only mentioned in passing are NOT relevant.
 
-    Rules:
-    1. An article is relevant if it is primarily about the team "${teamName}", its players, matches, or official news.
-    2. General sports news, betting odds, or articles where the team is only mentioned in passing are NOT relevant.
+    Evaluate the relevance based on the provided 'content' for each article.
+
+    Team Keywords: ${teamKeywords.join(', ')}
 
     Articles to evaluate:
     ${JSON.stringify(articlesInput)}
@@ -139,7 +150,7 @@ export async function filterRelevantArticles(articles, teamName, teamKeywords) {
         const rawJson = await generateContentWithGemini(prompt, true);
         const { relevantUrls } = JSON.parse(rawJson);
         // Filter the original articles array based on the relevant URLs
-        const relevantArticles = articles.filter(a => relevantUrls.includes(a.url));
+        const relevantArticles = articles.filter((a) => relevantUrls.includes(a.url));
         return relevantArticles;
     }
     catch (error) {
@@ -161,7 +172,7 @@ export async function summarizeThemedArticles(theme, articles) {
             fullSummary: `Este es un resumen de marcador de posición para el tema "${theme}".`,
         };
     }
-    const articlesInput = articles.map(a => ({ source: a.sourceName, title: a.title, content: a.content }));
+    const articlesInput = articles.map((a) => ({ source: a.sourceName, title: a.title, content: a.content }));
     const prompt = `
     Actúa como un periodista deportivo experto. A continuación, se te proporcionan varios artículos de diferentes fuentes, todos sobre el mismo tema: "${theme}".
 

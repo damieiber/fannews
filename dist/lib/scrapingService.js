@@ -23,7 +23,7 @@ async function fetchHtml(url) {
  * @returns A promise that resolves to an array of unique, absolute article URLs.
  */
 //... (rest of the file is the same until the function definition)
-export async function getLinksFromSource(source, limit = 30, teamKey, keywords) {
+export async function getLinksFromSource(source, limit = 30) {
     console.log(`Scraping potential links from source: ${source.url}`);
     const html = await fetchHtml(source.url);
     const $ = cheerio.load(html);
@@ -42,7 +42,7 @@ export async function getLinksFromSource(source, limit = 30, teamKey, keywords) 
                     const absoluteUrl = new URL(href, source.url).toString();
                     articleUrls.add(absoluteUrl);
                 }
-                catch (e) { /* Ignore invalid URLs */ }
+                catch { /* Ignore invalid URLs */ }
             }
         });
     }
@@ -59,7 +59,7 @@ export async function getLinksFromSource(source, limit = 30, teamKey, keywords) 
                         articleUrls.add(absoluteUrl);
                     }
                 }
-                catch (e) { /* Ignore invalid URLs */ }
+                catch { /* Ignore invalid URLs */ }
             }
         });
     }

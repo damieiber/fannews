@@ -1,5 +1,5 @@
 import { GoogleGenerativeAI, HarmCategory, HarmBlockThreshold } from '@google/generative-ai';
-import { sanitizeHtml } from './sanitize';
+import { sanitizeHtml } from './sanitize.js';
 
 // Define the structure for the articles we'll be processing
 export interface ArticleData {
@@ -162,16 +162,17 @@ export async function filterRelevantArticles(articles: ArticleData[], teamName: 
     return [];
   }
 
-  const articlesInput = articles.map((a) => ({ url: a.url, title: a.title }));
+  const articlesInput = articles.map((a) => ({ url: a.url, title: a.title, content: a.content.substring(0, 1000) }));
 
   const prompt = `
     Task: Identify which of the following articles are relevant to the team "${teamName}".
 
-    Team Keywords: ${teamKeywords.join(', ')}
+    An article is relevant if its content is primarily about the team "${teamName}", its players, matches, or official news.
+    General sports news, betting odds, or articles where the team is only mentioned in passing are NOT relevant.
 
-    Rules:
-    1. An article is relevant if it is primarily about the team "${teamName}", its players, matches, or official news.
-    2. General sports news, betting odds, or articles where the team is only mentioned in passing are NOT relevant.
+    Evaluate the relevance based on the provided 'content' for each article.
+
+    Team Keywords: ${teamKeywords.join(', ')}
 
     Articles to evaluate:
     ${JSON.stringify(articlesInput)}

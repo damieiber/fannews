@@ -1,45 +1,36 @@
-11:52:37.531 Running build in Washington, D.C., USA (East) – iad1
-11:52:37.531 Build machine configuration: 2 cores, 8 GB
-11:52:37.545 Cloning github.com/damieiber/fannews (Branch: main, Commit: 75074e8)
-11:52:37.681 Previous build caches not available
-11:52:37.973 Cloning completed: 428.000ms
-11:52:38.352 Running "vercel build"
-11:52:38.745 Vercel CLI 48.2.0
-11:52:39.137 Installing dependencies...
-11:52:43.408 npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
-11:52:54.404 
-11:52:54.405 added 510 packages in 15s
-11:52:54.406 
-11:52:54.406 177 packages are looking for funding
-11:52:54.406   run `npm fund` for details
-11:52:54.488 Detected Next.js version: 15.5.4
-11:52:54.489 Running "npm run build"
-11:52:54.601 
-11:52:54.601 > fannews@0.1.0 build
-11:52:54.602 > next build --turbopack
-11:52:54.602 
-11:52:55.387 Attention: Next.js now collects completely anonymous telemetry regarding usage.
-11:52:55.387 This information is used to shape Next.js' roadmap and prioritize features.
-11:52:55.388 You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
-11:52:55.388 https://nextjs.org/telemetry
-11:52:55.388 
-11:52:55.440    ▲ Next.js 15.5.4 (Turbopack)
-11:52:55.440 
-11:52:55.506    Creating an optimized production build ...
-11:53:04.899  ✓ Finished writing to disk in 14ms
-11:53:04.944  ✓ Compiled successfully in 8.8s
-11:53:04.953    Linting and checking validity of types ...
-11:53:11.727 Failed to compile.
-11:53:11.728 
-11:53:11.734 ./scripts/cluster-and-ingest.ts:86:91
-11:53:11.734 Type error: Expected 1-2 arguments, but got 4.
-11:53:11.734 
-11:53:11.735 [0m [90m 84 |[39m           [36mtry[39m { [90m// <-- Start of source-level try/catch[39m
-11:53:11.735  [90m 85 |[39m             console[33m.[39mlog([32m`\n--- Processing source: ${source.name} ---`[39m)[33m;[39m
-11:53:11.735 [31m[1m>[22m[39m[90m 86 |[39m             [36mconst[39m potentialLinks [33m=[39m [36mawait[39m getLinksFromSource(source[33m,[39m [33mMAX_LINKS_PER_SOURCE[39m[33m,[39m teamData[33m.[39mteamKey[33m,[39m source[33m.[39mkeywords)[33m;[39m [90m// Pass teamData.teamKey and source.keywords[39m
-11:53:11.735  [90m    |[39m                                                                                           [31m[1m^[22m[39m
-11:53:11.735  [90m 87 |[39m             console[33m.[39mlog([32m`  Found ${potentialLinks.length} potential links.`[39m)[33m;[39m
-11:53:11.735  [90m 88 |[39m             
-11:53:11.735  [90m 89 |[39m             [36mlet[39m validArticlesCount [33m=[39m [35m0[39m[33m;[39m[0m
-11:53:11.755 Next.js build worker exited with code: 1 and signal: null
-11:53:11.780 Error: Command "npm run build" exited with 1
+PS C:\Users\damie\DamiEiber\Laburo\FanNews\fanNews>
+PS C:\Users\damie\DamiEiber\Laburo\FanNews\fanNews>
+ *  History restored 
+
+PS C:\Users\damie\DamiEiber\Laburo\FanNews\fanNews> npm run ingest:sources
+
+> fannews@0.1.0 ingest:sources
+> npm run build:ingest && node --env-file .env.local dist/scripts/cluster-and-ingest.js
+
+
+> fannews@0.1.0 build:ingest
+> tsc --project tsconfig.scripts.json
+
+(node:30148) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/scripts/cluster-and-ingest.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\damie\DamiEiber\Laburo\FanNews\fannews\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+node:internal/modules/esm/resolve:275
+    throw new ERR_MODULE_NOT_FOUND(
+          ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\Users\damie\DamiEiber\Laburo\FanNews\fannews\dist\lib\sanitize' imported from C:\Users\damie\DamiEiber\Laburo\FanNews\fannews\dist\lib\aiService.js
+    at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    at moduleResolve (node:internal/modules/esm/resolve:860:10)
+    at defaultResolve (node:internal/modules/esm/resolve:984:11)
+    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:685:12)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:634:25)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:617:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:273:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:135:49) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///C:/Users/damie/DamiEiber/Laburo/FanNews/fannews/dist/lib/sanitize'
+}
+
+Node.js v22.14.0
+PS C:\Users\damie\DamiEiber\Laburo\FanNews\fanNews> 
