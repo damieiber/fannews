@@ -227,8 +227,7 @@ export const getActiveSources = async (): Promise<Source[]> => {
 
   // The return type from Supabase might not match our Source type exactly,
   // especially with the nested team object. We need to handle this.
-  // For now, we cast it, but a proper transformation might be needed.
-  return data as any as Source[];
+  return data as Source[];
 };
 
 /**
@@ -254,7 +253,7 @@ export const handleSourceSuccess = async (sourceId: string): Promise<void> => {
 export const handleSourceFailure = async (source: Source): Promise<void> => {
   const newFailureCount = (source.consecutive_failures || 0) + 1;
 
-  let updateData: { consecutive_failures: number; status?: 'quarantined' } = {
+  const updateData: { consecutive_failures: number; status?: 'quarantined' } = {
     consecutive_failures: newFailureCount,
   };
 
@@ -290,7 +289,7 @@ export const getQuarantinedSources = async (): Promise<Source[]> => {
     throw error;
   }
 
-  return data as any as Source[];
+  return data as Source[];
 };
 
 /**

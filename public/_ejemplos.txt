@@ -1,4 +1,39 @@
- ✓ Compiled /api/check-quarantined in 231ms
-🩺 Starting quarantine check process...
- POST /api/check-quarantined 200 in 722ms
-  No quarantined sources found. Exiting.
+18:21:01.387 Running build in Washington, D.C., USA (East) – iad1
+18:21:01.399 Build machine configuration: 2 cores, 8 GB
+18:21:01.448 Cloning github.com/damieiber/fannews (Branch: main, Commit: 24cb52b)
+18:21:02.178 Cloning completed: 730.000ms
+18:21:03.638 Restored build cache from previous deployment (4gycc4T13dtircpAE6h8UkuNCHgV)
+18:21:04.160 Running "vercel build"
+18:21:04.585 Vercel CLI 48.2.9
+18:21:04.900 Installing dependencies...
+18:21:06.185 
+18:21:06.186 up to date in 1s
+18:21:06.187 
+18:21:06.187 177 packages are looking for funding
+18:21:06.187   run `npm fund` for details
+18:21:06.217 Detected Next.js version: 15.5.4
+18:21:06.221 Running "npm run build"
+18:21:06.326 
+18:21:06.327 > fannews@0.1.0 build
+18:21:06.327 > next build --turbopack
+18:21:06.327 
+18:21:07.420    ▲ Next.js 15.5.4 (Turbopack)
+18:21:07.420 
+18:21:07.496    Creating an optimized production build ...
+18:21:20.396  ✓ Finished writing to disk in 22ms
+18:21:20.420  ✓ Compiled successfully in 12.2s
+18:21:20.431    Linting and checking validity of types ...
+18:21:25.444 
+18:21:25.445 Failed to compile.
+18:21:25.445 
+18:21:25.445 ./app/api/ingest/route.ts
+18:21:25.445 61:11  Error: 'allPotentialArticlesForTeam' is never reassigned. Use 'const' instead.  prefer-const
+18:21:25.445 80:22  Warning: 'articleError' is defined but never used.  @typescript-eslint/no-unused-vars
+18:21:25.445 
+18:21:25.445 ./lib/supabaseService.ts
+18:21:25.445 231:18  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+18:21:25.445 257:7  Error: 'updateData' is never reassigned. Use 'const' instead.  prefer-const
+18:21:25.446 293:18  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+18:21:25.446 
+18:21:25.446 info  - Need to disable some ESLint rules? Learn more here: https://nextjs.org/docs/app/api-reference/config/eslint#disabling-rules
+18:21:25.486 Error: Command "npm run build" exited with 1
