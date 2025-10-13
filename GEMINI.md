@@ -15,6 +15,7 @@ This document provides an overview of the FanNews project structure and key comp
 3.  [Database Schema](#database-schema)
 4.  [Key Files](#key-files)
 5.  [AI-Driven Ingestion Workflow](#ai-driven-ingestion-workflow)
+6.  [Vercel Cron Jobs](#vercel-cron-jobs)
 
 ## Project Overview
 
@@ -100,5 +101,19 @@ The ingestion process is orchestrated by `scripts/cluster-and-ingest.ts`.
 5.  **AI Summarization**: **Updated** - For each theme, the AI now generates a JSON object containing both a `shortSummary` (for previews) and a `fullSummary` (for detail pages).
 6.  **Save to Database**: **Updated** - The script saves the themed article, including both the short and full summaries, to the `themed_articles` table.
 7.  **Robust Error Handling**: The process includes `try/catch` blocks and an automatic retry mechanism for the AI service calls.
+
+## Vercel Cron Jobs
+
+This project uses Vercel Cron Jobs for automated tasks. The configuration is stored in `vercel.json`.
+
+*   **News Ingestion (`/api/ingest`)**:
+    *   **Schedule**: Runs multiple times a day to keep the news feed fresh.
+        *   Every 3 hours from 5 AM to 11 AM.
+        *   Every 2 hours from 1 PM to 1 AM.
+    *   **Purpose**: Triggers the complete AI-driven workflow to scrape, validate, cluster, summarize, and save new articles.
+
+*   **Quarantine Check (`/api/check-quarantined`)**:
+    *   **Schedule**: Runs once daily at 2 AM.
+    *   **Purpose**: Checks if any news sources previously marked as "quarantined" (offline) are back online. If a source is healthy, it gets reactivated automatically.
 
 This updated documentation reflects the current state and functionality of the FanNews project.
