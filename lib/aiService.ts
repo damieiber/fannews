@@ -1,5 +1,5 @@
 import { GoogleGenerativeAI, HarmCategory, HarmBlockThreshold } from '@google/generative-ai';
-import { sanitizeHtml } from './sanitize.js';
+import { sanitizeHtml } from './sanitize';
 
 // Define the structure for the articles we'll be processing
 export interface ArticleData {
@@ -44,12 +44,7 @@ const MAX_RETRIES = 3;
 const RETRY_DELAY = 5000; // 5 seconds
 
 function hasStatus(error: unknown): error is { status: number } {
-    return (
-        typeof error === 'object' &&
-        error !== null &&
-        'status' in error &&
-        typeof (error as { status: unknown }).status === 'number'
-    );
+  return typeof error === 'object' && error !== null && 'status' in error && typeof (error as { status: unknown }).status === 'number';
 }
 
 async function generateContentWithGemini(prompt: string, json: boolean = false): Promise<string> {
@@ -72,7 +67,7 @@ async function generateContentWithGemini(prompt: string, json: boolean = false):
     try {
       const result = await model.generateContent(prompt);
       return result.response.text();
-        } catch (error: unknown) {
+    } catch (error: unknown) {
       lastError = error;
       let errorMessage = 'Unknown error';
       if (error instanceof Error) {
@@ -251,4 +246,42 @@ export async function summarizeThemedArticles(theme: string, articles: ArticleDa
       fullSummary: `No se pudo generar el resumen para el tema "${theme}" debido a un error.`,
     };
   }
+}
+
+/**
+ * Generates a vector embedding for a given text.
+ * @param text The text to generate an embedding for.
+ * @returns A promise that resolves to an array of numbers representing the embedding.
+ */
+export async function generateEmbedding(text: string): Promise<number[]> {
+  if (!genAI) {
+    throw new Error('Gemini AI not available. Check API_KEY.');
+  }
+
+  const model = genAI.getGenerativeModel({ model: 'text-embedding-004' });
+
+  let lastError: unknown = null;
+
+  for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
+    try {
+      const result = await model.embedContent(text);
+      return result.embedding.values;
+    } catch (error: unknown) {
+      lastError = error;
+      let errorMessage = 'Unknown error';
+      if (error instanceof Error) {
+        errorMessage = error.message;
+      }
+
+      if ((hasStatus(error) && error.status === 503) || (error instanceof TypeError && errorMessage.includes('fetch failed'))) {
+        console.warn(`Embedding attempt ${attempt} failed with error: ${errorMessage}. Retrying in ${RETRY_DELAY / 1000}s...`);
+        await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY));
+      } else {
+        throw error; // Don't retry on other errors
+      }
+    }
+  }
+
+  console.error('All embedding retries failed.');
+  throw lastError;
 }

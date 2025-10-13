@@ -30,9 +30,10 @@ This directory contains the main application routes and UI. It follows the Next.
 *   `page.tsx`: The main landing page of the application.
 *   `api/`: Contains API routes.
     *   `feed/route.ts`: API endpoint for fetching news feeds. **Updated** to provide both full and short summaries.
-    *   `test-gemini/route.ts`: An API endpoint likely used for testing Gemini-related functionalities.
+    *   `ingest/route.ts`: A secure API endpoint that triggers the main AI-driven ingestion and processing workflow. Intended to be called by a trusted process or CRON job.
+    *   `check-quarantined/route.ts`: A secure API endpoint for a CRON job. It checks the health of quarantined news sources and automatically reactivates them if they are back online.
 *   `news/[id]/page.tsx`: Dynamic route for displaying individual news articles. **Updated** to fetch data directly from `lib/supabaseService.ts` and correctly handles asynchronous `params` as per Next.js 15+ standards.
-*   **Removed**: `api/ingest-url/route.ts`, `api/ephemeris-generation/route.ts`, `ephemeris/[id]/page.tsx`.
+*   **Removed**: `api/ingest-url/route.ts`, `api/ephemeris-generation/route.ts`, `ephemeris/[id]/page.tsx`, `api/test-gemini/route.ts`.
 
 ### `components/`
 This directory houses reusable UI components.
@@ -57,12 +58,12 @@ This directory contains utility functions, services, and configurations.
 
 ### `public/`
 This directory serves static assets.
-*   `ejemplos.txt`: File for user-provided error logs and examples.
+*   `_ejemplos.txt`: A file for saving examples and logs for debugging purposes.
 
 ### `scripts/`
 Contains various scripts for development and data processing.
 *   `cluster-and-ingest.ts`: Main orchestrator script for the ingestion workflow. **Updated** to handle the new two-summary structure from the AI service.
-*   `recover-sources.ts`: A temporary script created to assist with data recovery.
+*   **Removed**: `recover-sources.ts` and other temporary test scripts.
 
 ### `supabase/`
 Contains files related to Supabase integration.

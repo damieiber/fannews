@@ -1,11 +1,17 @@
+export type SourceStatus = 'active' | 'quarantined';
+
 export interface Source {
-  url: string;
+  id: string;
   name: string;
-  selectors?: {
-    article: string;
-    title: string;
-    url?: string;
-  } | null;
+  url: string;
+  team_id: string;
+  logo_url?: string;
+  keywords?: string[];
+  content_selector?: string;
+  article_link_selector?: string;
+  status: SourceStatus;
+  consecutive_failures: number;
+  quarantine_threshold: number;
 }
 
 // Domain types for the MVP (no DB yet)

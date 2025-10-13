@@ -208,3 +208,37 @@ export async function summarizeThemedArticles(theme, articles) {
         };
     }
 }
+/**
+ * Generates a vector embedding for a given text.
+ * @param text The text to generate an embedding for.
+ * @returns A promise that resolves to an array of numbers representing the embedding.
+ */
+export async function generateEmbedding(text) {
+    if (!genAI) {
+        throw new Error('Gemini AI not available. Check API_KEY.');
+    }
+    const model = genAI.getGenerativeModel({ model: "text-embedding-004" });
+    let lastError = null;
+    for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
+        try {
+            const result = await model.embedContent(text);
+            return result.embedding.values;
+        }
+        catch (error) {
+            lastError = error;
+            let errorMessage = 'Unknown error';
+            if (error instanceof Error) {
+                errorMessage = error.message;
+            }
+            if ((hasStatus(error) && error.status === 503) || (error instanceof TypeError && errorMessage.includes('fetch failed'))) {
+                console.warn(`Embedding attempt ${attempt} failed with error: ${errorMessage}. Retrying in ${RETRY_DELAY / 1000}s...`);
+                await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY));
+            }
+            else {
+                throw error; // Don't retry on other errors
+            }
+        }
+    }
+    console.error('All embedding retries failed.');
+    throw lastError;
+}

@@ -1,0 +1,103 @@
+Historia 1.2 - Ingesta de Contenido Básico y Gestión de Salud de Fuentes
+1. Propósito de la Historia
+La Historia 1.2 es fundamental: su objetivo es asegurar un flujo constante y fiable de noticias frescas en nuestra base de datos. Para ello, implementará un servicio que periódicamente:
+Visita las URLs de fuentes de noticias pre-definidas.
+Extrae los artículos nuevos.
+Los guarda en la base de datos (articles table).
+Gestiona la "salud" de cada fuente para optimizar el consumo de recursos y mantener la calidad del feed.
+Elimina artículos antiguos para controlar el tamaño de la base de datos.
+Este es un componente de backend crítico y autónomo.
+2. Desglose de Tareas y Consideraciones de Desarrollo
+Tarea 1.2.1: Crear Modelo de Datos para Artículos
+Descripción: Diseñar y crear la tabla articles en Supabase (PostgreSQL).
+Columnas Clave:
+id: UUID (Primary Key).
+title: TEXT (Título de la noticia).
+source_url: TEXT (URL única del artículo original, se usará para evitar duplicados exactos).
+published_at: TIMESTAMP WITH TIME ZONE (Fecha de publicación).
+source_name: TEXT (Nombre de la fuente, ej., "La Página Millonaria").
+team_id: UUID (Foreign Key a teams.id, permite escalar a múltiples equipos).
+raw_content: TEXT (El texto completo del artículo. CRÍTICO para IA).
+ai_summary: TEXT (Almacenará el resumen de IA, se llena en H1.4a).
+embedding: VECTOR(1536) (Almacenará los embeddings para agrupación, se llena en H1.4b).
+group_id: UUID (Foreign Key a article_groups.id, para agrupar noticias, se llena en H1.4b).
+is_featured_in_group: BOOLEAN (Indica si es el artículo destacado de su grupo, se llena en H1.4c).
+Consideraciones:
+Asegurar que source_url tenga un índice UNIQUE para evitar duplicados a nivel de base de datos.
+raw_content podría ser un tipo de dato más grande (TEXT o JSONB si pensamos en metadatos adicionales).
+Tarea 1.2.2: Crear el Módulo de "Scraping" Básico (Lector RSS)
+Descripción: Desarrollar una función o un conjunto de funciones que, dada una URL de un feed RSS o Atom, sea capaz de:
+Descargar el contenido XML/JSON del feed.
+Parsear el feed para extraer una lista de objetos, donde cada objeto representa un artículo.
+Para cada artículo, extraer: título, URL, fecha de publicación y un resumen corto (si el feed lo provee).
+CLAVE: Para obtener el raw_content completo (texto del artículo), será necesario visitar la source_url del artículo y extraer el cuerpo principal del texto. Esto podría requerir el uso de una librería de "HTML parsing" (ej., cheerio para Node.js) y una heurística para identificar el contenido principal (ej., el div con más texto).
+Consideraciones:
+Manejo de diferentes formatos de feeds (RSS 1.0, 2.0, Atom).
+Robusto manejo de errores de red o parseo.
+La extracción del raw_content es un paso delicado y puede requerir ajustes por cada fuente.
+Tarea 1.2.3: Crear el Servicio de Ingesta Principal (IngestionService)
+Descripción: Este es el corazón de la historia. Es un servicio de backend que se ejecuta periódicamente.
+Funcionalidad:
+Obtener Fuentes: Consulta la tabla sources en la base de datos para obtener todas las fuentes con status = 'active'.
+Iterar Fuentes: Para cada fuente activa:
+Llama al módulo de "Scraping" (Tarea 1.2.2) con la URL del feed de la fuente.
+Para cada artículo nuevo encontrado:
+Verifica si article.source_url ya existe en la tabla articles.
+Si no existe, crea un nuevo registro en la tabla articles con todos los campos necesarios.
+Asigna el team_id correcto (para el MVP, siempre el de River Plate).
+Manejo de Fallos: Si el scraping de una fuente falla, se registra el fallo y se actualiza el contador consecutive_failures para esa fuente. Si tiene éxito, consecutive_failures se resetea a 0.
+Consideraciones:
+Eficiencia en la consulta y el guardado de artículos para evitar cuellos de botella.
+Manejo de transacciones de base de datos para asegurar la integridad de los datos.
+Tarea 1.2.4: Implementar Sistema de Salud de Fuentes
+Descripción: Modificar la tabla sources e implementar la lógica que activa la cuarentena.
+Columnas Clave en sources:
+id: UUID (PK).
+name: TEXT (Nombre de la fuente, ej., "Olé").
+feed_url: TEXT (URL del feed RSS/Atom).
+team_id: UUID (FK a teams.id).
+status: ENUM ('active', 'quarantined') (Estado actual de la fuente, por defecto 'active').
+consecutive_failures: INTEGER (Contador de fallos seguidos, por defecto 0).
+quarantine_threshold: INTEGER (Número de fallos para ir a cuarentena, configurable, ej., 20).
+Lógica: Dentro del IngestionService (Tarea 1.2.3), después de intentar procesar una fuente:
+Si falla: source.consecutive_failures++. Si source.consecutive_failures >= source.quarantine_threshold, source.status = 'quarantined'.
+Si tiene éxito: source.consecutive_failures = 0.
+Consideraciones: Notificaciones (ej., vía Slack/email) al equipo si una fuente entra en cuarentena para revisión.
+Tarea 1.2.5: Implementar los "Cron Jobs" (Tareas Programadas)
+Descripción: Configurar la ejecución de los servicios de ingesta en Vercel.
+Configuración en Vercel:
+Se usarán las "Serverless Functions" y la funcionalidad de "Cron Jobs" de Vercel.
+High-Frequency Service: Un endpoint API (ej., /api/cron/ingest-active) que ejecuta el IngestionService para fuentes active. Programado para ejecutarse cada 30 minutos.
+Low-Frequency Service: Otro endpoint API (ej., /api/cron/check-quarantined) que ejecuta una versión modificada del IngestionService solo para fuentes quarantined. Programado para ejecutarse una vez al día.
+Consideraciones: Asegurarse de que los cron jobs tengan permisos y variables de entorno correctamente configurados en Vercel.
+Tarea 1.2.6: Implementar el Script de Purga de Datos
+Descripción: Crear un script o función que elimine artículos antiguos.
+Lógica:
+Se ejecutará diariamente (puede ser otro cron job en Vercel).
+Elimina todas las filas de la tabla articles donde published_at < (NOW() - INTERVAL '30 days').
+Consideraciones: El tiempo de ejecución del script debe ser fuera de las horas pico de uso de la aplicación para minimizar el impacto en el rendimiento.
+3. Rol del AI Agent para la Ingesta de Contenido (Historia 1.2)
+¡Clarificación Fundamental! Para la Historia 1.2, el "AI Agent" NO busca ni encuentra noticias en las URLs asignadas. Esa es la tarea del "Módulo de Scraping Básico" (Tarea 1.2.2) y del "Servicio de Ingesta Principal" (Tarea 1.2.3).
+El rol del "AI Agent" (o, más precisamente, de las APIs de IA) comienza después de que la Historia 1.2 ha cumplido su objetivo de obtener el raw_content del artículo y guardarlo en la base de datos.
+¿Cuándo se hace el llamado al AI Agent (en el contexto del flujo general)?
+Los llamados a los "AI Agents" se realizarán principalmente dentro del proceso de ingesta de la Historia 1.2, pero serán implementados como parte de las Historias 1.4a, 1.4b y 1.4c.
+El flujo será:
+Historia 1.2: IngestionService (backend) -> Obtiene el texto completo (raw_content) de un artículo de la web -> Lo guarda en articles (base de datos).
+Historia 1.4a (Resúmenes): Inmediatamente después de guardar el raw_content en la base de datos, el IngestionService (o un proceso adyacente) -> Llama al Agente de Generación de Texto de IA -> Para resumir el raw_content -> Guarda el ai_summary en la base de datos.
+Historia 1.4b (Agrupación): Inmediatamente después de guardar el raw_content, el IngestionService (o un proceso adyacente) -> Llama al Agente de Embeddings de IA -> Para generar un vector (embedding) del raw_content -> Guarda el embedding en la base de datos y compara para agrupar.
+Historia 1.4c (Jerarquización): Después de que varios artículos han sido agrupados por H1.4b, y antes de que se muestre en el feed -> Llama al Agente de Generación de Texto de IA -> Para determinar el artículo más completo dentro del grupo.
+4. Configuración del AI Agent
+La configuración de las API Keys de los "AI Agents" se gestionará de la siguiente manera:
+API Keys: Se necesitarán dos claves de API de Gemini, almacenadas como variables de entorno:
+GEMINI_API_KEY_TEXT_GENERATION: Para generar resúmenes (H1.4a) y determinar el artículo más completo (H1.4c).
+GEMINI_API_KEY_EMBEDDINGS: Para generar los embeddings (H1.4b).
+Ubicación: Estas variables de entorno se configurarán en .env.local para el desarrollo local y como "Environment Variables" en Vercel para los Cron Jobs en producción.
+Módulo de Servicio de IA (aiService.ts): Será el único lugar del código donde se accederán estas claves. Este módulo se encargará de:
+Inicializar los clientes de la API de Gemini (o el proveedor elegido).
+Manejar los prompts específicos para cada tarea de IA (resúmenes, puntos de información, etc.).
+Implementar la sanitización de la respuesta (H1.4a).
+Manejar los errores y reintentos en las llamadas a la API de IA.
+5. Notas Adicionales para el Desarrollador
+Resiliencia: El IngestionService debe ser extremadamente resiliente. Los fallos individuales (una fuente que no carga, una llamada a la IA que falla) no deben detener todo el proceso.
+Concurrencia: Considerar la posibilidad de procesar múltiples fuentes o múltiples llamadas a la IA de forma concurrente (ej., usando Promise.all) para acelerar el proceso, respetando los límites de rate limit de las APIs.
+Observabilidad: Es crucial implementar buen logging en el IngestionService para poder depurar problemas de fuentes o de llamadas a la IA. Cada fallo debe registrarse con suficiente detalle.
