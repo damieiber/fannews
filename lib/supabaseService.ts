@@ -227,6 +227,7 @@ export const getActiveSources = async (): Promise<Source[]> => {
 
   // The return type from Supabase might not match our Source type exactly,
   // especially with the nested team object. We need to handle this.
+  // For now, we cast it, but a proper transformation might be needed.
   return data as Source[];
 };
 
@@ -306,4 +307,30 @@ export const reactivateSource = async (sourceId: string): Promise<void> => {
     console.error(`Error reactivating source ${sourceId}:`, error);
     throw error;
   }
+};
+
+/**
+ * Deletes themed articles and their associated links older than a specified number of days.
+ * @param daysOld The age in days to be considered old.
+ * @returns The result of the delete operation.
+ */
+export const purgeOldArticles = async (daysOld: number) => {
+  console.log(`🗑️ Starting purge of articles older than ${daysOld} days...`);
+
+  const cutoffDate = new Date();
+  cutoffDate.setDate(cutoffDate.getDate() - daysOld);
+
+  const { data, error } = await supabase
+    .from('themed_articles')
+    .delete({ count: 'exact' }) // Request the count of deleted rows
+    .lt('published_at', cutoffDate.toISOString());
+
+  if (error) {
+    console.error('Error purging old articles:', error);
+    // We throw the error to be handled by the calling API route
+    throw error;
+  }
+
+  console.log(`✅ Purge complete. Result:`, data);
+  return data;
 };

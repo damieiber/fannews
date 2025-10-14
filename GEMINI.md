@@ -16,6 +16,7 @@ This document provides an overview of the FanNews project structure and key comp
 4.  [Key Files](#key-files)
 5.  [AI-Driven Ingestion Workflow](#ai-driven-ingestion-workflow)
 6.  [Vercel Cron Jobs](#vercel-cron-jobs)
+7.  [Data Maintenance](#data-maintenance)
 
 ## Project Overview
 
@@ -33,6 +34,7 @@ This directory contains the main application routes and UI. It follows the Next.
     *   `feed/route.ts`: API endpoint for fetching news feeds. **Updated** to provide both full and short summaries.
     *   `ingest/route.ts`: A secure API endpoint that triggers the main AI-driven ingestion and processing workflow. Intended to be called by a trusted process or CRON job.
     *   `check-quarantined/route.ts`: A secure API endpoint for a CRON job. It checks the health of quarantined news sources and automatically reactivates them if they are back online.
+    *   `cleanup/route.ts`: A secure API endpoint to purge old data from the database.
 *   `news/[id]/page.tsx`: Dynamic route for displaying individual news articles. **Updated** to fetch data directly from `lib/supabaseService.ts` and correctly handles asynchronous `params` as per Next.js 15+ standards.
 *   **Removed**: `api/ingest-url/route.ts`, `api/ephemeris-generation/route.ts`, `ephemeris/[id]/page.tsx`, `api/test-gemini/route.ts`.
 
@@ -113,5 +115,16 @@ This project uses Vercel Cron Jobs for automated tasks. The configuration is sto
 *   **Quarantine Check (`/api/check-quarantined`)**:
     *   **Schedule**: Runs once daily at 2 AM (02:00).
     *   **Purpose**: Checks if any news sources previously marked as "quarantined" (offline) are back online. If a source is healthy, it gets reactivated automatically.
+
+## Data Maintenance
+
+### Article Purging
+
+To keep the database size manageable and optimize costs, a data purge mechanism has been implemented.
+
+*   **Endpoint**: `POST /api/cleanup`
+*   **Authentication**: Requires the `CRON_SECRET` as a Bearer token for authorization.
+*   **Action**: Deletes all themed articles (and their associated original links) that are older than 30 days from their publication date.
+*   **Usage**: This endpoint can be called manually or configured as a periodic cron job to ensure regular database cleanup.
 
 This updated documentation reflects the current state and functionality of the FanNews project.
