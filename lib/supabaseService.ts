@@ -320,7 +320,7 @@ export const purgeOldArticles = async (daysOld: number) => {
   const cutoffDate = new Date();
   cutoffDate.setDate(cutoffDate.getDate() - daysOld);
 
-  const { data, error } = await supabase
+  const { error, count } = await supabase
     .from('themed_articles')
     .delete({ count: 'exact' }) // Request the count of deleted rows
     .lt('published_at', cutoffDate.toISOString());
@@ -331,6 +331,6 @@ export const purgeOldArticles = async (daysOld: number) => {
     throw error;
   }
 
-  console.log(`✅ Purge complete. Result:`, data);
-  return data;
+  console.log(`✅ Purge complete. Count of deleted rows: ${count}`);
+  return { count };
 };
