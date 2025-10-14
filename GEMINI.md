@@ -104,16 +104,14 @@ The ingestion process is orchestrated by `scripts/cluster-and-ingest.ts`.
 
 ## Vercel Cron Jobs
 
-This project uses Vercel Cron Jobs for automated tasks. The configuration is stored in `vercel.json`.
+This project uses Vercel Cron Jobs for automated tasks. The configuration is stored in `vercel.json`. Due to the limitations of the Vercel Hobby plan, each job can only run once per day.
 
 *   **News Ingestion (`/api/ingest`)**:
-    *   **Schedule**: Runs multiple times a day to keep the news feed fresh.
-        *   Every 3 hours from 5 AM to 11 AM.
-        *   Every 2 hours from 1 PM to 1 AM.
+    *   **Schedule**: Runs once daily at 1 PM (13:00).
     *   **Purpose**: Triggers the complete AI-driven workflow to scrape, validate, cluster, summarize, and save new articles.
 
 *   **Quarantine Check (`/api/check-quarantined`)**:
-    *   **Schedule**: Runs once daily at 2 AM.
+    *   **Schedule**: Runs once daily at 2 AM (02:00).
     *   **Purpose**: Checks if any news sources previously marked as "quarantined" (offline) are back online. If a source is healthy, it gets reactivated automatically.
 
 This updated documentation reflects the current state and functionality of the FanNews project.
