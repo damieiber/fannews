@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
 import { Header } from '@/components/layout/Header'; // Importamos el Header
+import { Footer } from '@/components/layout/Footer'; // Importamos el Footer
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -19,13 +20,12 @@ export default function RootLayout({
   return (
     <html lang='es'>
       <body className={inter.className}>
-        <div className='min-h-screen flex flex-col items-center bg-gradient-to-b from-red-50 via-white to-gray-50 dark:from-gray-950 dark:via-gray-900 dark:to-gray-950'>
+        <div className='min-h-screen flex flex-col bg-gradient-to-b from-red-50 via-white to-gray-50 dark:from-gray-950 dark:via-gray-900 dark:to-gray-950'>
           <Header />
-          <div className='w-full max-w-4xl flex-grow p-4'>
-            <main>
-              {children} {/* Aquí se renderizarán las páginas (como page.tsx) */}
-            </main>
-          </div>
+          <main className='w-full max-w-4xl mx-auto flex-grow p-4 pt-32 md:pt-40'>
+            {children} {/* Aquí se renderizarán las páginas (como page.tsx) */}
+          </main>
+          <Footer />
         </div>
       </body>
     </html>

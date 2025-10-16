@@ -33,7 +33,7 @@ export default function Home() {
         sourceName={group.articles.length > 1 ? 'Varias fuentes' : group.articles[0]?.source.name ?? 'Fuente desconocida'}
         publishedAt={new Date(group.publishedAt).toLocaleString()}
         isGrouped={true}
-        
+        imageUrl={group.imageUrl}
       />
     );
   };

@@ -1,6 +1,7 @@
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Link, Clock, Users } from 'lucide-react';
 import LinkNext from 'next/link';
+import Image from 'next/image';
 
 // Definición de Tipos (Usaremos la estructura de la base de datos más adelante)
 interface NewsCardProps {
@@ -11,10 +12,10 @@ interface NewsCardProps {
   sourceName: string;
   publishedAt: string; // Fecha de publicación
   isGrouped: boolean;
-
+  imageUrl?: string;
 }
 
-export function NewsCard({ id, title, aiSummary, shortSummary, sourceName, publishedAt, isGrouped }: NewsCardProps) {
+export function NewsCard({ id, title, aiSummary, shortSummary, sourceName, publishedAt, isGrouped, imageUrl }: NewsCardProps) {
   const metadata = isGrouped ? `${sourceName}` : `Fuente: ${sourceName}`;
 
   const href = `/news/${id ?? 'unknown'}`;
@@ -22,8 +23,19 @@ export function NewsCard({ id, title, aiSummary, shortSummary, sourceName, publi
   return (
     <LinkNext href={href} className='block'>
       <Card
-        className={`mb-6 cursor-pointer backdrop-blur bg-white/70 dark:bg-gray-900/50 border border-gray-200/70 dark:border-gray-800/60 hover:-translate-y-0.5 hover:shadow-xl transition-all`}
+        className={`mb-6 cursor-pointer backdrop-blur bg-white/70 dark:bg-gray-900/50 border border-gray-200/70 dark:border-gray-800/60 hover:-translate-y-0.5 hover:shadow-xl transition-all overflow-hidden`}
       >
+        {imageUrl && (
+          <div className="relative w-full h-48">
+            <Image
+              src={imageUrl}
+              alt={`Imagen para la noticia: ${title}`}
+              fill
+              style={{ objectFit: 'cover' }}
+              className="rounded-t-lg"
+            />
+          </div>
+        )}
         <CardHeader>
           <CardTitle className='text-lg font-bold flex items-center gap-2'>
             {title}

@@ -59,6 +59,7 @@ export interface GroupedNewsItem extends BaseFeedItem {
   shortSummary?: string; // The new, shorter summary for previews
   publishedAt: string; // ISO date
   articles: ArticleLink[];
+  imageUrl?: string;
 }
 
 export interface EphemerisItem extends BaseFeedItem {

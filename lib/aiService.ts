@@ -8,12 +8,14 @@ export interface ArticleData {
   content: string;
   sourceName: string;
   teamId: string; // Added teamId
+  imageUrl?: string | null; 
 }
 
 // Define the structure for the output of the clustering function
 export interface ThemedArticleGroup {
   theme: string;
   articles: ArticleData[];
+  imageUrl?: string | null;
 }
 
 const API_KEY = process.env.GOOGLE_AI_API_KEY;
@@ -132,6 +134,14 @@ export async function clusterArticlesByTheme(articles: ArticleData[]): Promise<T
       theme: cluster.theme,
       articles: cluster.urls.map((url) => articles.find((a) => a.url === url)).filter((a): a is ArticleData => !!a),
     }));
+
+    // Assign the first available image URL to the themed group
+    themedGroups.forEach(group => {
+      const firstArticleWithImage = group.articles.find(article => article.imageUrl);
+      if (firstArticleWithImage) {
+        group.imageUrl = firstArticleWithImage.imageUrl;
+      }
+    });
 
     return themedGroups;
   } catch (error) {
