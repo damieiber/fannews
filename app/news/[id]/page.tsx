@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import Link from 'next/link';
 import { ChevronLeft } from 'lucide-react';
 import { getThemedArticleWithOriginals } from '@/lib/supabaseService';
+import Image from 'next/image';
 
 interface OriginalArticleLink {
   id: string;
@@ -25,6 +26,18 @@ export default async function NewsDetail({ params }: { params: { id: string } })
       <Link href='/' className='inline-flex items-center text-red-600 hover:text-red-700 transition-colors mb-4'>
         <ChevronLeft className='h-5 w-5 mr-1' /> Volver al Feed
       </Link>
+
+      {article.image_url && (
+        <div className="relative w-full h-64 md:h-96 rounded-lg overflow-hidden shadow-lg mb-6">
+          <Image
+            src={article.image_url}
+            alt={`Imagen para la noticia: ${article.title}`}
+            fill
+            style={{ objectFit: 'cover' }}
+            priority // Prioritize loading this image as it's the LCP
+          />
+        </div>
+      )}
 
       <Card>
         <CardHeader>

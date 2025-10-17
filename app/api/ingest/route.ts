@@ -72,9 +72,9 @@ async function runIngestionProcess() {
           for (const link of potentialLinks) {
             if (validArticlesCount >= 30) break;
             try {
-              const { title, content } = await getContentFromUrl(link);
+              const { title, content, imageUrl } = await getContentFromUrl(link);
               if (content && content.length > 500) {
-                allPotentialArticlesForTeam.push({ url: link, title, content, sourceName: source.name, teamId });
+                allPotentialArticlesForTeam.push({ url: link, title, content, sourceName: source.name, teamId, imageUrl });
                 validArticlesCount++;
               }
                           } catch {
@@ -124,7 +124,8 @@ async function runIngestionProcess() {
               shortSummary,
               teamId,
               newArticles,
-              embedding // Pass the embedding to be saved
+              embedding, // Pass the embedding to be saved
+              group.imageUrl
             );
           }
         } catch (groupError) {

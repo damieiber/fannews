@@ -79,14 +79,17 @@ export async function getLinksFromSource(
 }
 
 /**
- * Scrapes an article URL to extract its title and main content.
+ * Scrapes an article URL to extract its title, main content, and image URL.
  * @param articleUrl The URL of the article to process.
- * @returns A promise that resolves to an object containing the title and content.
+ * @returns A promise that resolves to an object containing the title, content, and imageUrl.
  */
-export async function getContentFromUrl(articleUrl: string): Promise<{ title: string; content: string }> {
+export async function getContentFromUrl(articleUrl: string): Promise<{ title: string; content: string; imageUrl: string | null }> {
   console.log(`Scraping content from article: ${articleUrl}`);
   const html = await fetchHtml(articleUrl);
   const $ = cheerio.load(html);
+
+  // Extract the image URL from the 'og:image' meta tag
+  const imageUrl = $('meta[property="og:image"]').attr('content') || null;
 
   // Remove non-content elements to clean up the text
   $('script, style, nav, header, footer, aside').remove();
@@ -114,8 +117,8 @@ export async function getContentFromUrl(articleUrl: string): Promise<{ title: st
   if (!content) {
      console.warn(`Could not extract significant content from ${articleUrl}. Falling back to body text.`);
      const bodyText = $('body').text().replace(/\s\s+/g, ' ').trim();
-     return { title, content: bodyText };
+     return { title, content: bodyText, imageUrl };
   }
 
-  return { title, content };
+  return { title, content, imageUrl };
 }

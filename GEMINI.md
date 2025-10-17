@@ -28,10 +28,10 @@ FanNews is a Next.js application designed to aggregate and display news for spor
 This directory contains the main application routes and UI. It follows the Next.js App Router convention.
 *   `favicon.ico`: The favicon for the application.
 *   `globals.css`: Global CSS styles.
-*   `layout.tsx`: The root layout for the application.
-*   `page.tsx`: The main landing page of the application.
+*   `layout.tsx`: The root layout for the application. **Updated** to use a wider `max-w-7xl` container and includes the `ThemeProvider` for light/dark mode.
+*   `page.tsx`: The main landing page of the application. **Updated** to feature a new layout with a main featured article and a grid for other news.
 *   `api/`: Contains API routes.
-    *   `feed/route.ts`: API endpoint for fetching news feeds. **Updated** to provide both full and short summaries.
+    *   `feed/route.ts`: API endpoint for fetching news feeds. **Updated** with new logic to select the featured article: from the most recent day, it selects the article with the most sources.
     *   `ingest/route.ts`: A secure API endpoint that triggers the main AI-driven ingestion and processing workflow. Intended to be called by a trusted process or CRON job.
     *   `check-quarantined/route.ts`: A secure API endpoint for a CRON job. It checks the health of quarantined news sources and automatically reactivates them if they are back online.
     *   `cleanup/route.ts`: A secure API endpoint to purge old data from the database.
@@ -41,15 +41,17 @@ This directory contains the main application routes and UI. It follows the Next.
 ### `components/`
 This directory houses reusable UI components.
 *   `cards/`: Contains various card components.
-    *   `NewsCard.tsx`: Card component for news articles. **Updated** to display a short summary on the main feed, falling back to the full summary if needed.
+    *   `NewsCard.tsx`: Card component for news articles. **Updated** with a cleaner, more modern design, removing shadows and improving content organization.
 *   `layout/`: Contains layout-specific components.
-    *   `Header.tsx`: The application's header component.
+    *   `Header.tsx`: The application's header component. **Updated** to include the `ThemeSwitcher` button.
+    *   `ThemeProvider.tsx`: A client component that wraps the `next-themes` provider to enable light/dark mode.
 *   `ui/`: Contains UI primitives and components.
+*   `ThemeSwitcher.tsx`: A client component that renders a button to toggle between light and dark themes.
 *   **Removed**: `cards/EphemerisCard.tsx`.
 
 ### `lib/`
 This directory contains utility functions, services, and configurations.
-*   `aiService.ts`: Service for interacting with AI models. **Updated**: `clusterArticlesByTheme` prompt is now stricter. `summarizeThemedArticles` now generates a JSON object with both a `shortSummary` and a `fullSummary`. The `generateContentWithGemini` function includes a retry mechanism for API stability. The `filterRelevantArticles` prompt now includes article content for more accurate filtering.
+*   `aiService.ts`: Service for interacting with AI models. **Updated**: `clusterArticlesByTheme` prompt is now stricter to avoid generic articles and includes logic to filter out logo images. `summarizeThemedArticles` now generates a JSON object with both a `shortSummary` and a `fullSummary`. The `generateContentWithGemini` function includes a retry mechanism for API stability. The `filterRelevantArticles` prompt now includes article content for more accurate filtering.
 *   `config.ts`: Application configuration settings.
 *   `sanitize.ts`: Utility for sanitizing content.
 *   `scrapingService.ts`: Service for fetching and parsing HTML content.

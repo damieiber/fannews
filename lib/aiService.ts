@@ -8,12 +8,14 @@ export interface ArticleData {
   content: string;
   sourceName: string;
   teamId: string; // Added teamId
+  imageUrl?: string | null; 
 }
 
 // Define the structure for the output of the clustering function
 export interface ThemedArticleGroup {
   theme: string;
   articles: ArticleData[];
+  imageUrl?: string | null;
 }
 
 const API_KEY = process.env.GOOGLE_AI_API_KEY;
@@ -53,7 +55,7 @@ async function generateContentWithGemini(prompt: string, json: boolean = false):
   }
 
   const model = genAI.getGenerativeModel({
-    model: 'gemini-2.5-flash',
+    model: 'gemini-flash-latest',
     generationConfig: {
       ...generationConfig,
       responseMimeType: json ? 'application/json' : 'text/plain',
@@ -69,6 +71,7 @@ async function generateContentWithGemini(prompt: string, json: boolean = false):
       return result.response.text();
     } catch (error: unknown) {
       lastError = error;
+      console.error('Detailed error:', error); // Log the full error object
       let errorMessage = 'Unknown error';
       if (error instanceof Error) {
         errorMessage = error.message;
@@ -109,8 +112,9 @@ export async function clusterArticlesByTheme(articles: ArticleData[]): Promise<T
     Rules:
     1.  **Strict Grouping:** Only group articles that cover the exact same event, protagonist, or central news story. (e.g., multiple reports on a specific player's injury).
     2.  **No Broad Themes:** Do not group articles on loosely related topics (e.g., a transfer rumor and a player injury are different themes).
-    3.  **Fallback Category:** If an article does not share a specific theme with at least one other, assign it the theme "Noticias Varias".
-    4.  **Theme Title:** Create a short, descriptive theme title in Spanish for each group.
+    3.  **Ignore Generic Pages:** Do not group articles with generic titles like "Últimas noticias", "Home", or similar non-descriptive titles. These are likely section fronts, not actual articles.
+    4.  **Fallback Category:** If an article does not share a specific theme with at least one other, assign it the theme "Noticias Varias".
+    5.  **Theme Title:** Create a short, descriptive theme title in Spanish for each group.
 
     Output Format: 
     Return a valid JSON array of objects. Each object must have two keys:
@@ -132,6 +136,24 @@ export async function clusterArticlesByTheme(articles: ArticleData[]): Promise<T
       theme: cluster.theme,
       articles: cluster.urls.map((url) => articles.find((a) => a.url === url)).filter((a): a is ArticleData => !!a),
     }));
+
+    // Assign the first available and valid image URL to the themed group
+    themedGroups.forEach(group => {
+      const firstArticleWithValidImage = group.articles.find(article => {
+        if (!article.imageUrl) return false;
+        const lowercasedUrl = article.imageUrl.toLowerCase();
+        // Filter out common logo, icon, or placeholder names
+        return !lowercasedUrl.includes('logo') && 
+               !lowercasedUrl.includes('favicon') && 
+               !lowercasedUrl.includes('icon') && 
+               !lowercasedUrl.includes('placeholder') &&
+               !lowercasedUrl.includes('default');
+      });
+
+      if (firstArticleWithValidImage) {
+        group.imageUrl = firstArticleWithValidImage.imageUrl;
+      }
+    });
 
     return themedGroups;
   } catch (error) {

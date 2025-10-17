@@ -54,7 +54,8 @@ export async function saveThemedArticle(
   shortSummary: string,
   teamId: string,
   originalArticles: OriginalArticleLink[],
-  embedding: number[]
+  embedding: number[],
+  imageUrl: string | null | undefined
 ): Promise<void> {
   console.log(`Saving themed article to database: "${title}"`);
 
@@ -68,6 +69,7 @@ export async function saveThemedArticle(
       team_id: teamId,
       published_at: new Date().toISOString(),
       embedding: embedding, // Save the embedding vector
+      image_url: imageUrl,
     })
     .select('id')
     .single();
