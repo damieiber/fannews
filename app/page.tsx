@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { NewsCard } from '@/components/cards/NewsCard';
 import type { FeedItem, GroupedNewsItem } from '@/lib/types';
+import Image from 'next/image';
 
 export default function Home() {
   const [items, setItems] = useState<FeedItem[] | null>(null);
@@ -90,7 +91,7 @@ export default function Home() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
               {featuredArticle.imageUrl && (
                 <div className="relative h-64 md:h-80">
-                  <img src={featuredArticle.imageUrl} alt={featuredArticle.title} className="w-full h-full object-cover" />
+                  <Image src={featuredArticle.imageUrl} alt={featuredArticle.title} fill style={{ objectFit: 'cover' }} />
                 </div>
               )}
               <div className="p-8 flex flex-col justify-center">
