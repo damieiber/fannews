@@ -28,7 +28,7 @@ FanNews is a Next.js application designed to aggregate and display news for spor
 This directory contains the main application routes and UI. It follows the Next.js App Router convention.
 *   `favicon.ico`: The favicon for the application.
 *   `globals.css`: Global CSS styles.
-*   `layout.tsx`: The root layout for the application. **Updated** to use a wider `max-w-7xl` container for a broader content area.
+*   `layout.tsx`: The root layout for the application. **Updated** to use a wider `max-w-7xl` container and includes the `ThemeProvider` for light/dark mode.
 *   `page.tsx`: The main landing page of the application. **Updated** to feature a new layout with a main featured article and a grid for other news.
 *   `api/`: Contains API routes.
     *   `feed/route.ts`: API endpoint for fetching news feeds. **Updated** with new logic to select the featured article: from the most recent day, it selects the article with the most sources.
@@ -43,8 +43,10 @@ This directory houses reusable UI components.
 *   `cards/`: Contains various card components.
     *   `NewsCard.tsx`: Card component for news articles. **Updated** with a cleaner, more modern design, removing shadows and improving content organization.
 *   `layout/`: Contains layout-specific components.
-    *   `Header.tsx`: The application's header component.
+    *   `Header.tsx`: The application's header component. **Updated** to include the `ThemeSwitcher` button.
+    *   `ThemeProvider.tsx`: A client component that wraps the `next-themes` provider to enable light/dark mode.
 *   `ui/`: Contains UI primitives and components.
+*   `ThemeSwitcher.tsx`: A client component that renders a button to toggle between light and dark themes.
 *   **Removed**: `cards/EphemerisCard.tsx`.
 
 ### `lib/`

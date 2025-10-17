@@ -1,7 +1,7 @@
 'use client';
 
 import { siteConfig } from '@/lib/config';
-import { Settings } from 'lucide-react';
+import { ThemeSwitcher } from '@/components/ThemeSwitcher';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
 
@@ -48,11 +48,7 @@ export function Header() {
               </p>
             )}
           </div>
-          <Settings
-            className={`h-6 w-6 opacity-80 hover:opacity-100 transition-opacity duration-300 ease-in-out ${
-              isScrolled ? 'mt-0' : 'mt-1'
-            }`}
-          />
+          <ThemeSwitcher />
         </div>
       </div>
     </header>

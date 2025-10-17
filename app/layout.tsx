@@ -4,6 +4,8 @@ import './globals.css';
 import { Header } from '@/components/layout/Header'; // Importamos el Header
 import { Footer } from '@/components/layout/Footer'; // Importamos el Footer
 
+import { ThemeProvider } from '@/components/layout/ThemeProvider';
+
 const inter = Inter({ subsets: ['latin'] });
 
 // Metadatos adaptados al MVP (River Plate) [cite: 6, 31]
@@ -20,13 +22,20 @@ export default function RootLayout({
   return (
     <html lang='es'>
       <body className={inter.className}>
-        <div className='min-h-screen flex flex-col bg-gradient-to-b from-red-50 via-white to-gray-50 dark:from-gray-950 dark:via-gray-900 dark:to-gray-950'>
-          <Header />
-          <main className='w-full max-w-7xl mx-auto flex-grow p-4 pt-24'>
-            {children} {/* Aquí se renderizarán las páginas (como page.tsx) */}
-          </main>
-          <Footer />
-        </div>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <div className='min-h-screen flex flex-col bg-gradient-to-b from-red-50 via-white to-gray-50 dark:from-gray-950 dark:via-gray-900 dark:to-gray-950'>
+            <Header />
+            <main className='w-full max-w-7xl mx-auto flex-grow p-4 pt-24'>
+              {children} {/* Aquí se renderizarán las páginas (como page.tsx) */}
+            </main>
+            <Footer />
+          </div>
+        </ThemeProvider>
       </body>
     </html>
   );
