@@ -16,52 +16,39 @@ interface NewsCardProps {
 }
 
 export function NewsCard({ id, title, aiSummary, shortSummary, sourceName, publishedAt, isGrouped, imageUrl }: NewsCardProps) {
-  const metadata = isGrouped ? `${sourceName}` : `Fuente: ${sourceName}`;
-
   const href = `/news/${id ?? 'unknown'}`;
 
   return (
-    <LinkNext href={href} className='block'>
-      <Card
-        className={`mb-6 cursor-pointer backdrop-blur bg-white/70 dark:bg-gray-900/50 border border-gray-200/70 dark:border-gray-800/60 hover:-translate-y-0.5 hover:shadow-xl transition-all overflow-hidden`}
-      >
+    <LinkNext href={href} className="block group h-full">
+      <Card className="h-full flex flex-col bg-white dark:bg-gray-900/50 rounded-lg overflow-hidden border border-gray-200 dark:border-gray-800 group-hover:border-blue-500 dark:group-hover:border-blue-500 group-hover:bg-gray-50 dark:group-hover:bg-gray-900 transition-colors duration-300">
         {imageUrl && (
-          <div className="relative w-full h-48">
+          <div className="relative w-full h-40">
             <Image
               src={imageUrl}
               alt={`Imagen para la noticia: ${title}`}
               fill
               style={{ objectFit: 'cover' }}
-              className="rounded-t-lg"
             />
           </div>
         )}
-        <CardHeader>
-          <CardTitle className='text-lg font-bold flex items-center gap-2'>
-            {title}
-          </CardTitle>
-        </CardHeader>
-
-        <CardContent>
-        <p className="text-sm text-gray-600 dark:text-gray-400 line-clamp-3">
-          {shortSummary ? shortSummary : aiSummary}
-        </p>
-
-          <div className='flex flex-wrap justify-between items-center text-xs text-gray-600 dark:text-gray-400 mt-2 gap-2'>
-            <span className='inline-flex items-center gap-1 rounded-full bg-gray-100 dark:bg-gray-800 px-2 py-1'>
-              {isGrouped ? <Users className='h-3 w-3' /> : <Link className='h-3 w-3' />}
-              {metadata}
+        <div className="flex flex-col flex-grow p-4">
+          <CardTitle className="text-lg font-bold text-gray-900 dark:text-white mb-2 group-hover:underline">{title}</CardTitle>
+          <CardContent className="flex-grow p-0">
+            <p className="text-gray-600 dark:text-gray-400 line-clamp-2 text-sm">
+              {shortSummary || aiSummary}
+            </p>
+          </CardContent>
+          <CardFooter className="p-0 pt-4 text-xs text-gray-500 dark:text-gray-400 flex justify-between items-center">
+            <span className="inline-flex items-center gap-1.5">
+              {isGrouped ? <Users className="h-4 w-4" /> : <Link className="h-4 w-4" />}
+              {sourceName}
             </span>
-            <span className='inline-flex items-center gap-1 rounded-full bg-gray-100 dark:bg-gray-800 px-2 py-1'>
-              <Clock className='h-3 w-3' />
-              {publishedAt}
+            <span className="inline-flex items-center gap-1.5">
+              <Clock className="h-4 w-4" />
+              {new Date(publishedAt).toLocaleDateString()}
             </span>
-          </div>
-        </CardContent>
-
-        <CardFooter className='pt-0'>
-          <span className='p-0 h-auto text-red-600 dark:text-red-400 font-medium'>Ver Resumen Detallado →</span>
-        </CardFooter>
+          </CardFooter>
+        </div>
       </Card>
     </LinkNext>
   );

@@ -1,39 +1,5 @@
-09:42:30.763 Running build in Washington, D.C., USA (East) – iad1
-09:42:30.763 Build machine configuration: 2 cores, 8 GB
-09:42:30.777 Cloning github.com/damieiber/fannews (Branch: main, Commit: 01f0d37)
-09:42:31.422 Cloning completed: 645.000ms
-09:42:33.579 Restored build cache from previous deployment (AuHbEc4hj3H5mSi7wMuHnohoTH4F)
-09:42:34.157 Running "vercel build"
-09:42:34.553 Vercel CLI 48.2.9
-09:42:35.471 Installing dependencies...
-09:42:37.355 
-09:42:37.355 up to date in 2s
-09:42:37.356 
-09:42:37.356 177 packages are looking for funding
-09:42:37.356   run `npm fund` for details
-09:42:37.391 Detected Next.js version: 15.5.4
-09:42:37.396 Running "npm run build"
-09:42:37.555 
-09:42:37.556 > fannews@0.1.0 build
-09:42:37.556 > next build --turbopack
-09:42:37.556 
-09:42:38.651    ▲ Next.js 15.5.4 (Turbopack)
-09:42:38.652 
-09:42:38.729    Creating an optimized production build ...
-09:42:52.617  ✓ Finished writing to disk in 21ms
-09:42:52.646  ✓ Compiled successfully in 13.2s
-09:42:52.650    Linting and checking validity of types ...
-09:43:00.326 Failed to compile.
-09:43:00.327 
-09:43:00.327 ./app/api/cleanup/route.ts:20:27
-09:43:00.327 Type error: Property 'count' does not exist on type 'never'.
-09:43:00.328 
-09:43:00.328 [0m [90m 18 |[39m     
-09:43:00.328  [90m 19 |[39m     [90m// 4. Respond with success[39m
-09:43:00.328 [31m[1m>[22m[39m[90m 20 |[39m     [36mconst[39m count [33m=[39m result[33m?[39m[33m.[39mcount [33m?[39m[33m?[39m [35m0[39m[33m;[39m
-09:43:00.328  [90m    |[39m                           [31m[1m^[22m[39m
-09:43:00.328  [90m 21 |[39m     [36mreturn[39m [33mNextResponse[39m[33m.[39mjson({ 
-09:43:00.329  [90m 22 |[39m       message[33m:[39m [32m`Purge process completed successfully.`[39m[33m,[39m
-09:43:00.329  [90m 23 |[39m       deleted_count[33m:[39m count [0m
-09:43:00.351 Next.js build worker exited with code: 1 and signal: null
-09:43:00.374 Error: Command "npm run build" exited with 1
+0e2d1e24-ae06-46b9-a856-bd2a2b2ec024
+
+e18e09c9-1215-4806-a806-1f42da6f0767
+
+5ba3c304-bcc7-4ee9-a6ca-91bdd3924f89
