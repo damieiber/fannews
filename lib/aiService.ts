@@ -8,7 +8,7 @@ export interface ArticleData {
   content: string;
   sourceName: string;
   teamId: string; // Added teamId
-  imageUrl?: string | null; 
+  imageUrl?: string | null;
 }
 
 // Define the structure for the output of the clustering function
@@ -138,16 +138,12 @@ export async function clusterArticlesByTheme(articles: ArticleData[]): Promise<T
     }));
 
     // Assign the first available and valid image URL to the themed group
-    themedGroups.forEach(group => {
-      const firstArticleWithValidImage = group.articles.find(article => {
+    themedGroups.forEach((group) => {
+      const firstArticleWithValidImage = group.articles.find((article) => {
         if (!article.imageUrl) return false;
         const lowercasedUrl = article.imageUrl.toLowerCase();
         // Filter out common logo, icon, or placeholder names
-        return !lowercasedUrl.includes('logo') && 
-               !lowercasedUrl.includes('favicon') && 
-               !lowercasedUrl.includes('icon') && 
-               !lowercasedUrl.includes('placeholder') &&
-               !lowercasedUrl.includes('default');
+        return !lowercasedUrl.includes('logo') && !lowercasedUrl.includes('favicon') && !lowercasedUrl.includes('icon') && !lowercasedUrl.includes('placeholder') && !lowercasedUrl.includes('default');
       });
 
       if (firstArticleWithValidImage) {
@@ -171,7 +167,7 @@ export async function clusterArticlesByTheme(articles: ArticleData[]): Promise<T
 export async function filterRelevantLinks(links: { url: string; title: string }[], teamName: string): Promise<string[]> {
   if (!genAI) {
     console.warn('AI disabled. Assuming all links are relevant.');
-    return links.map(link => link.url);
+    return links.map((link) => link.url);
   }
 
   if (links.length === 0) {
@@ -277,7 +273,7 @@ export async function summarizeThemedArticles(theme: string, articles: ArticleDa
 
     Tu tarea es leer y sintetizar la información de TODOS los artículos para crear dos resúmenes en castellano y devolverlos en formato JSON.
 
-    1.  **fullSummary**: Un resumen consolidado, coherente y bien redactado. Debe ser objetivo, tener de 3 a 5 párrafos y combinar la información de todas las fuentes sin inventar datos.
+    1.  **fullSummary**: Un resumen consolidado, coherente y bien redactado. Debe ser objetivo, tener de 1 a 3 párrafos y combinar la información de todas las fuentes sin inventar datos.
     2.  **shortSummary**: Un resumen de vista previa, mucho más corto. Debe consistir en una "bajada" (una frase introductoria potente) y un máximo de 2 párrafos cortos.
 
     El formato de salida debe ser un objeto JSON con las claves "fullSummary" y "shortSummary".
