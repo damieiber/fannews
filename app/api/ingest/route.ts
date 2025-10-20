@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabaseService'; // Using path alias
 import { getActiveSources, handleSourceSuccess, handleSourceFailure, saveThemedArticle, findSimilarTheme, addArticlesToTheme } from '@/lib/supabaseService';
 import { getLinksFromSource, getContentFromUrl } from '@/lib/scrapingService';
-import { clusterArticlesByTheme, summarizeThemedArticles, ArticleData, filterRelevantArticles, generateEmbedding } from '@/lib/aiService';
+import { clusterArticlesByTheme, summarizeThemedArticles, ArticleData, filterRelevantLinks, generateEmbedding } from '@/lib/aiService';
 import { Source } from '@/lib/types';
 
 // The main ingestion logic, adapted from the script
@@ -58,28 +58,35 @@ async function runIngestionProcess() {
       console.log(`
 
 🔥🔥🔥 Processing TEAM: ${teamKey} (ID: ${teamId}) 🔥🔥🔥`);
-      const allPotentialArticlesForTeam: ArticleData[] = [];
+      const allValidArticlesForTeam: ArticleData[] = [];
 
-      // 3a. Scrape and validate
+      // 4a. Scrape, AI-filter links, then get content
       for (const source of teamSources) {
         try {
           console.log(`
 --- Processing source: ${source.name} ---`);
-          const potentialLinks = await getLinksFromSource(source, 100);
+          // Step 1: Get all potential links with their titles
+          const potentialLinks = await getLinksFromSource(source, 150);
           console.log(`  Found ${potentialLinks.length} potential links.`);
+
+          // Step 2: Use AI to filter for relevant links based on title
+          const relevantLinks = await filterRelevantLinks(potentialLinks, teamKey);
+          console.log(`  AI identified ${relevantLinks.length} relevant links.`);
           
+          // Step 3: Scrape content only from the relevant links
           let validArticlesCount = 0;
-          for (const link of potentialLinks) {
-            if (validArticlesCount >= 30) break;
+          for (const link of relevantLinks) {
+            if (validArticlesCount >= 40) break; // Limit to 40 articles per source
             try {
               const { title, content, imageUrl } = await getContentFromUrl(link);
               if (content && content.length > 500) {
-                allPotentialArticlesForTeam.push({ url: link, title, content, sourceName: source.name, teamId, imageUrl });
+                allValidArticlesForTeam.push({ url: link, title, content, sourceName: source.name, teamId, imageUrl });
                 validArticlesCount++;
               }
-                          } catch {
-                            console.warn(`    ⚠️ Error fetching content for ${link}, skipping.`);
-                          }          }
+            } catch {
+              console.warn(`    ⚠️ Error fetching content for ${link}, skipping.`);
+            }
+          }
           await handleSourceSuccess(source.id);
           console.log(`  Successfully processed source ${source.name}.`);
         } catch (sourceError) {
@@ -89,12 +96,14 @@ async function runIngestionProcess() {
         }
       }
 
-      // 3b. Filter relevant articles
-      const allValidArticlesForTeam = await filterRelevantArticles(allPotentialArticlesForTeam, teamKey, teamSources.flatMap(s => s.keywords || []));
-      if (allValidArticlesForTeam.length === 0) continue;
+      if (allValidArticlesForTeam.length === 0) {
+        console.log(`No valid articles found for team ${teamKey}. Moving to next team.`);
+        continue;
+      }
 
-      // 3c. Cluster articles
-      const articlesForClustering = allValidArticlesForTeam.slice(0, 60);
+      // 4b. Cluster articles
+      const articlesForClustering = allValidArticlesForTeam.slice(0, 80); // Increased limit
+
       const themedGroups = await clusterArticlesByTheme(articlesForClustering);
       if (themedGroups.length === 0) continue;
 

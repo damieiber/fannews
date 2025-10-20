@@ -1,47 +1,282 @@
-23:58:06.035 Running build in Washington, D.C., USA (East) – iad1
-23:58:06.037 Build machine configuration: 2 cores, 8 GB
-23:58:06.055 Cloning github.com/damieiber/fannews (Branch: retoquesFront, Commit: 53f8574)
-23:58:06.543 Cloning completed: 488.000ms
-23:58:08.523 Restored build cache from previous deployment (9pFURLh3TTuQbi97ei2YU6E7HppS)
-23:58:09.094 Running "vercel build"
-23:58:11.357 Vercel CLI 48.2.9
-23:58:11.736 Installing dependencies...
-23:58:12.982 
-23:58:12.982 up to date in 1s
-23:58:12.983 
-23:58:12.983 177 packages are looking for funding
-23:58:12.983   run `npm fund` for details
-23:58:13.013 Detected Next.js version: 15.5.4
-23:58:13.017 Running "npm run build"
-23:58:13.126 
-23:58:13.127 > fannews@0.1.0 build
-23:58:13.127 > next build --turbopack
-23:58:13.127 
-23:58:14.287    ▲ Next.js 15.5.4 (Turbopack)
-23:58:14.288 
-23:58:14.363    Creating an optimized production build ...
-23:58:28.100  ✓ Finished writing to disk in 27ms
-23:58:28.122  ✓ Compiled successfully in 13.0s
-23:58:28.129    Linting and checking validity of types ...
-23:58:33.325 
-23:58:33.325 ./app/page.tsx
-23:58:33.325 93:19  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
-23:58:33.325 
-23:58:33.325 ./components/cards/NewsCard.tsx
-23:58:33.325 1:41  Warning: 'CardHeader' is defined but never used.  @typescript-eslint/no-unused-vars
-23:58:33.325 
-23:58:33.325 info  - Need to disable some ESLint rules? Learn more here: https://nextjs.org/docs/app/api-reference/config/eslint#disabling-rules
-23:58:35.949 Failed to compile.
-23:58:35.950 
-23:58:35.950 ./components/layout/ThemeProvider.tsx:4:41
-23:58:35.951 Type error: Cannot find module 'next-themes/dist/types' or its corresponding type declarations.
-23:58:35.951 
-23:58:35.951 [0m [90m 2 |[39m
-23:58:35.951  [90m 3 |[39m [36mimport[39m { [33mThemeProvider[39m [36mas[39m [33mNextThemesProvider[39m } [36mfrom[39m [32m'next-themes'[39m[33m;[39m
-23:58:35.951 [31m[1m>[22m[39m[90m 4 |[39m [36mimport[39m type { [33mThemeProviderProps[39m } [36mfrom[39m [32m'next-themes/dist/types'[39m[33m;[39m
-23:58:35.952  [90m   |[39m                                         [31m[1m^[22m[39m
-23:58:35.952  [90m 5 |[39m
-23:58:35.952  [90m 6 |[39m [36mexport[39m [36mfunction[39m [33mThemeProvider[39m({ children[33m,[39m [33m...[39mprops }[33m:[39m [33mThemeProviderProps[39m) {
-23:58:35.952  [90m 7 |[39m   [36mreturn[39m [33m<[39m[33mNextThemesProvider[39m {[33m...[39mprops}[33m>[39m{children}[33m<[39m[33m/[39m[33mNextThemesProvider[39m[33m>[39m[33m;[39m[0m
-23:58:35.972 Next.js build worker exited with code: 1 and signal: null
-23:58:35.995 Error: Command "npm run build" exited with 1
+🚀 Starting the TEAM-CENTRIC ingestion and clustering process via API...
+1️⃣ Fetching active news sources...
+ POST /api/ingest 200 in 646ms
+Found 7 active sources.
+Found sources for 1 team(s).
+
+
+🔥🔥🔥 Processing TEAM: River Plate (ID: f47ac10b-58cc-4372-a567-0e02b2c3d479) 🔥🔥🔥
+
+--- Processing source: Olé - River Plate ---
+Scraping potential links from source: https://www.ole.com.ar/river-plate
+Found 26 potential links.
+  Found 26 potential links.
+  AI identified 0 relevant links.
+  Successfully processed source Olé - River Plate.
+
+--- Processing source: La Pagina Millonaria - River Plate ---
+Scraping potential links from source: https://lapaginamillonaria.com/ultimas-noticias
+Found 100 potential links.
+  Found 100 potential links.
+  AI identified 89 relevant links.
+Scraping content from article: https://lapaginamillonaria.com/torneo-clausura/rosario-central-se-despego-de-river-asi-quedo-la-tabla-anual-de-cara-a-la-libertadores-2026
+Scraping content from article: https://lapaginamillonaria.com/internacional/video-mastantuono-discutio-con-uno-de-sus-companeros-en-real-madrid-por-un-tiro-libre
+Scraping content from article: https://lapaginamillonaria.com/river-plate/memorable-el-dia-que-river-cambio-de-sponsor-para-conmemorar-el-dia-de-la-madre
+Scraping content from article: https://lapaginamillonaria.com/torneo-clausura/los-puntajes-de-river-vs-talleres-por-el-torneo-clausura-uno-por-uno
+Scraping content from article: https://lapaginamillonaria.com/torneo-clausura/no-fue-por-lesion-el-motivo-por-el-que-lautaro-rivero-pidio-el-cambio-ante-talleres
+Scraping content from article: https://lapaginamillonaria.com/torneo-clausura/ni-asi-pudo-el-chiste-de-tevez-a-gallardo-que-no-se-vio-antes-de-que-arranque-el-partido
+Scraping content from article: https://lapaginamillonaria.com/torneo-clausura/se-desahogo-asi-vivio-gallardo-el-gol-de-maxi-meza-para-river-ante-talleres
+Scraping content from article: https://lapaginamillonaria.com/torneo-clausura/opinion-de-talleres-0-2-river-un-triunfo-necesario-y-aliviador
+Scraping content from article: https://lapaginamillonaria.com/internacional/otro-gol-de-andres-herrera-en-columbus-crew-el-inesperado-presente-del-ex-river-que-debe-volver-al-club
+Scraping content from article: https://lapaginamillonaria.com/river-plate/la-marca-de-otro-historico-que-supero-franco-armani-en-la-victoria-ante-talleres
+Scraping content from article: https://lapaginamillonaria.com/river-plate/atento-river-independiente-rivadavia-alargo-su-mala-racha-antes-de-la-semifinal-de-copa-argentina
+Scraping content from article: https://lapaginamillonaria.com/torneo-clausura/le-mando-fuerzas-por-que-maxi-meza-le-envio-un-sentido-mensaje-a-su-hermano-juan-cruz
+Scraping content from article: https://lapaginamillonaria.com/torneo-clausura/no-se-vio-juanfer-quintero-paso-de-la-calentura-al-festejo-por-el-gol-de-meza-en-river-vs-talleres
+Scraping content from article: https://lapaginamillonaria.com/river-plate/sebastian-driussi-no-encuentra-su-mejor-version-river-y-gallardo-lo-necesitan
+Scraping content from article: https://lapaginamillonaria.com/river-plate/cuando-es-el-proximo-partido-de-river-vs-independiente-rivadavia-por-copa-argentina
+Scraping content from article: https://lapaginamillonaria.com/torneo-clausura/entro-y-se-hizo-viral-las-reacciones-de-los-hinchas-de-river-al-partido-de-galarza-fonda
+Scraping content from article: https://lapaginamillonaria.com/torneo-clausura/maxi-meza-al-borde-de-la-emocion-despues-de-volver-al-gol-contra-talleres-no-podia
+Scraping content from article: https://lapaginamillonaria.com/torneo-clausura/river-le-gano-a-talleres-como-quedo-la-tabla-de-posiciones-rumbo-a-la-copa-libertadores-2026
+Scraping content from article: https://lapaginamillonaria.com/torneo-clausura/los-niveles-vs-talleres-en-cordoba-de-los-que-gallardo-quiere-aferrarse-para-lo-que-se-le-viene-a-river
+Scraping content from article: https://lapaginamillonaria.com/torneo-clausura/la-sorpresiva-decision-de-gallardo-tras-la-victoria-de-river-vs-talleres-en-cordoba
+Scraping content from article: https://lapaginamillonaria.com/torneo-clausura/la-racha-de-derrotas-que-corto-river-con-su-victoria-ante-talleres-por-el-torneo-clausura
+Scraping content from article: https://lapaginamillonaria.com/torneo-clausura/gonzalo-montiel-saco-pecho-por-el-triunfo-ante-talleres-pero-fue-muy-autocritico-que-dijo
+Scraping content from article: https://lapaginamillonaria.com/torneo-clausura/river-vs-talleres-horario-tv-y-minuto-a-minuto-por-el-torneo-clausura-2025
+Scraping content from article: https://lapaginamillonaria.com/torneo-clausura/esta-vez-dio-en-la-tecla-los-cambios-de-gallardo-que-mejoraron-a-river-ante-talleres-en-cordoba
+Scraping content from article: https://lapaginamillonaria.com/torneo-clausura/alarma-en-river-lautaro-rivero-salio-lesionado-ante-talleres-por-el-torneo-clausura
+Scraping content from article: https://lapaginamillonaria.com/torneo-clausura/video-el-gol-de-montiel-para-river-vs-talleres-por-el-torneo-clausura-2025
+Scraping content from article: https://lapaginamillonaria.com/torneo-clausura/la-bronca-de-juanfer-quintero-al-ser-reemplazado-ante-talleres-siempre-la-misma-m
+Scraping content from article: https://lapaginamillonaria.com/torneo-clausura/los-dos-jugadores-a-los-que-gallardo-dejo-afuera-del-banco-de-suplentes-en-river-vs-talleres-en-cordoba
+Scraping content from article: https://lapaginamillonaria.com/torneo-clausura/linea-de-tres-la-formacion-sorpresa-de-river-vs-talleres-de-cordoba-por-el-torneo-clausura-2025
+Scraping content from article: https://lapaginamillonaria.com/torneo-clausura/viejos-conocidos-asi-se-saludaron-gallardo-y-tevez-en-la-previa-de-talleres-vs-river
+Scraping content from article: https://lapaginamillonaria.com/torneo-clausura/arranca-en-sudamericana-como-esta-river-en-la-tabla-anual-antes-de-jugar-con-talleres
+Scraping content from article: https://lapaginamillonaria.com/torneo-clausura/varios-regresos-y-una-sola-duda-la-posible-formacion-de-river-ante-talleres-por-el-torneo-clausura-2025
+Scraping content from article: https://lapaginamillonaria.com/torneo-clausura/la-decision-sin-precedentes-que-tomaria-carlos-tevez-en-talleres-para-enfrentar-a-river
+Scraping content from article: https://lapaginamillonaria.com/torneo-clausura/minuto-a-minuto-river-vs-talleres-por-el-torneo-clausura-con-los-relatos-de-lito-costa-febre
+Scraping content from article: https://lapaginamillonaria.com/river-plate/el-famoso-cantante-al-que-visito-juanfer-quintero-antes-de-jugar-con-talleres
+Scraping content from article: https://lapaginamillonaria.com/river-plate/hasta-las-lagrimas-el-gesto-de-juanfer-quintero-que-hizo-emocionar-a-una-hincha-de-river-en-cordoba
+Scraping content from article: https://lapaginamillonaria.com/river-plate/el-encuentro-especial-que-mantuvo-el-plantel-de-river-en-la-previa-del-partido-ante-talleres
+Scraping content from article: https://lapaginamillonaria.com/apuestas/pronosticos/talleres-vs-river-plate-18-10-2025
+Scraping content from article: https://lapaginamillonaria.com/torneo-clausura/a-que-hora-juega-river-hoy-vs-talleres-de-cordoba-por-el-torneo-clausura-horario-y-tv-en-vivo
+Scraping content from article: https://lapaginamillonaria.com/torneo-clausura/crisis-de-goles-los-numeros-de-colidio-driussi-y-borja-que-preocupan-en-river
+  Successfully processed source La Pagina Millonaria - River Plate.
+
+--- Processing source: Clarín - River Plate ---
+Scraping potential links from source: https://www.clarin.com/tema/river-plate.html
+Found 47 potential links.
+  Found 47 potential links.
+  AI identified 11 relevant links.
+Scraping content from article: https://www.clarin.com/deportes/talleres-vs-river-torneo-clausura-minuto-minuto-directo_0_w4bVNFYEyI.html
+Scraping content from article: https://www.clarin.com/deportes/river-conquista-intercontinental-tokio-youtube-3-Hyrxyq3lM.html
+    ⚠️ Error fetching content for https://www.clarin.com/deportes/river-conquista-intercontinental-tokio-youtube-3-Hyrxyq3lM.html, skipping.
+Scraping content from article: https://www.clarin.com/tema/estadio-monumental.html
+Could not extract significant content from https://www.clarin.com/tema/estadio-monumental.html.
+Scraping content from article: https://www.clarin.com/tema/marcelo-gallardo.html
+Could not extract significant content from https://www.clarin.com/tema/marcelo-gallardo.html.
+Scraping content from article: https://www.clarin.com/tema/rodolfo-donofrio.html
+Could not extract significant content from https://www.clarin.com/tema/rodolfo-donofrio.html.
+Scraping content from article: https://www.clarin.com/tema/leonardo-ponzio.html
+Could not extract significant content from https://www.clarin.com/tema/leonardo-ponzio.html.
+Scraping content from article: https://www.clarin.com/tema/superclasico.html
+Could not extract significant content from https://www.clarin.com/tema/superclasico.html.
+Scraping content from article: https://www.clarin.com/tema/enzo-francescoli.html
+Could not extract significant content from https://www.clarin.com/tema/enzo-francescoli.html.
+Scraping content from article: https://www.clarin.com/tema/ariel-burrito-ortega.html
+Could not extract significant content from https://www.clarin.com/tema/ariel-burrito-ortega.html.
+Scraping content from article: https://www.clarin.com/tema/fernando-cavenaghi.html
+Could not extract significant content from https://www.clarin.com/tema/fernando-cavenaghi.html.
+Scraping content from article: https://www.clarin.com/tema/ramon-diaz.html
+Could not extract significant content from https://www.clarin.com/tema/ramon-diaz.html.
+  Successfully processed source Clarín - River Plate.
+
+--- Processing source: Mdzol - River Plate ---
+Scraping potential links from source: https://www.mdzol.com/temas/river-plate-16.html
+Found 11 potential links.
+  Found 11 potential links.
+  AI identified 10 relevant links.
+Scraping content from article: https://www.mdzol.com/deportes/que-resultados-necesita-river-clasificar-directamente-la-copa-libertadores-2026-n1364643
+Scraping content from article: https://www.mdzol.com/deportes/que-dijo-tevez-la-caida-talleres-river-que-hoy-lo-puede-dejar-un-punto-del-descenso-sabemos-que-vamos-a-n1364457
+Scraping content from article: https://www.mdzol.com/deportes/la-polemica-decision-gallardo-pese-al-triunfo-vital-river-talleresencordoba-n1364348
+Scraping content from article: https://www.mdzol.com/deportes/river-vencio-2-0-talleres-cordoba-y-corto-una-racha-cuatro-derrotas-al-hilo-liga-n1364237
+Scraping content from article: https://www.mdzol.com/deportes/river-buscara-cortar-su-mala-racha-el-clausura-su-visita-talleres-cordoba-hora-y-como-ver-vivo-n1363780
+Scraping content from article: https://www.mdzol.com/deportes/un-integrante-river-recibio-3-fechas-suspension-un-terrible-insulto-falcon-perez-camino-los-vestuarios-son-unos-ladrones-hijos-p-n1363219
+Scraping content from article: https://www.mdzol.com/deportes/el-desafiante-comentario-fassi-los-jugadores-talleres-armani-el-choque-river-hay-que-n1361812
+Scraping content from article: https://www.mdzol.com/deportes/la-decision-que-tomaria-scaloni-los-convocados-boca-y-river-la-ultima-fecha-del-clausura-n1361431
+Scraping content from article: https://www.mdzol.com/deportes/bombazo-el-tottenham-esta-interesado-una-joya-del-river-gallardo-n1361303
+Scraping content from article: https://www.mdzol.com/deportes/que-es-la-messi-cup-el-certamen-futbol-formativo-que-anuncio-leo-y-el-que-participaran-river-y-newells-n1361078
+  Successfully processed source Mdzol - River Plate.
+
+--- Processing source: TN - River Plate ---
+Scraping potential links from source: https://tn.com.ar/tags/river-plate/
+Found 21 potential links.
+  Found 21 potential links.
+  AI identified 18 relevant links.
+Scraping content from article: https://tn.com.ar/deportes/futbol/2025/10/18/gallardo-suspendio-la-conferencia-de-prensa-luego-del-triunfo-de-river-ante-talleres-por-el-torneo-clausura/
+Scraping content from article: https://tn.com.ar/deportes/futbol/2025/10/18/river-quiere-volver-al-triunfo-en-su-vista-a-talleres-de-cordoba-por-la-13-fecha-del-torneo-clausura/
+Scraping content from article: https://tn.com.ar/deportes/futbol/2025/10/18/el-reencuentro-de-carlos-tevez-y-marcelo-gallardo-en-la-previa-del-partido-entre-talleres-ante-river/
+Scraping content from article: https://tn.com.ar/deportes/futbol/2025/10/16/buenas-noticias-para-river-marcelo-gallardo-recuperara-nueve-jugadores-para-enfrentar-a-talleres/
+Scraping content from article: https://tn.com.ar/deportes/futbol/2025/10/16/anuncio-de-ultimo-momento-cambio-el-horario-el-partido-entre-river-y-talleres-por-el-torneo-clausura/
+Scraping content from article: https://tn.com.ar/deportes/futbol/2025/10/16/se-confirmo-la-fecha-y-la-hora-de-la-semifinal-de-la-copa-argentina-entre-river-e-independiente-rivadavia/
+Scraping content from article: https://tn.com.ar/deportes/futbol/2025/10/15/el-tottenham-del-cuti-romero-esta-interesado-en-una-de-las-figuras-del-river-de-gallardo/
+Scraping content from article: https://tn.com.ar/deportes/futbol/2025/10/14/hasta-cuando-tiene-contrato-marcelo-gallardo-en-river/
+Scraping content from article: https://tn.com.ar/deportes/futbol/2025/10/14/lucas-pratto-dijo-quien-es-el-tecnico-mas-capacitado-para-este-momento-de-river/
+Scraping content from article: https://tn.com.ar/deportes/futbol/2025/10/14/jorge-brito-ratifico-a-gallardo-como-dt-de-river-pero-advirtio-es-el-principal-responsable-futbolistico/
+Scraping content from article: https://tn.com.ar/deportes/futbol/2025/10/14/las-cuatro-finales-que-le-quedan-a-river-para-clasificar-a-la-copa-libertadores-por-la-tabla-anual/
+Scraping content from article: https://tn.com.ar/deportes/futbol/2025/10/13/la-alarmante-racha-que-atraviesa-river-tras-su-derrota-ante-sarmiento/
+Scraping content from article: https://tn.com.ar/deportes/futbol/2025/10/12/river-enfrenta-a-sarmiento-con-muchas-bajas-y-varios-interrogantes-en-su-formacion-hora-y-tv/
+Scraping content from article: https://tn.com.ar/deportes/futbol/2025/10/12/marcelo-gallardo-fue-contundente-ante-el-mal-momento-que-atraviesa-river-no-vine-a-vivir-del-pasado/
+Scraping content from article: https://tn.com.ar/deportes/futbol/2025/10/12/el-gesto-de-lucas-martinez-quarta-ante-el-enojo-de-los-hinchas-de-river-por-la-derrota-ante-sarmiento-de-junin/
+Scraping content from article: https://tn.com.ar/deportes/futbol/2025/10/12/el-blooper-de-franco-armani-que-permitio-que-sarmiento-se-pusiera-en-ventaja-ante-river-en-el-monumental/
+Scraping content from article: https://tn.com.ar/deportes/futbol/2025/10/12/quien-es-franco-jaroszewicz-el-arquero-que-sera-suplente-de-armani-en-el-partido-de-river-ante-sarmiento/
+Scraping content from article: https://tn.com.ar/deportes/futbol/2025/10/12/quien-es-thiago-acosta-el-juvenil-de-river-que-debuta-como-titular-contra-sarmiento/
+  Successfully processed source TN - River Plate.
+
+--- Processing source: La Nación - River Plate ---
+Scraping potential links from source: https://www.lanacion.com.ar/deportes/futbol/river-plate/
+Found 48 potential links.
+  Found 48 potential links.
+  AI identified 33 relevant links.
+Scraping content from article: https://www.lanacion.com.ar/deportes/futbol/river-plate/
+Could not extract significant content from https://www.lanacion.com.ar/deportes/futbol/river-plate/.
+Scraping content from article: https://www.lanacion.com.ar/tema/mundo-river-tid50323/
+Could not extract significant content from https://www.lanacion.com.ar/tema/mundo-river-tid50323/.
+Scraping content from article: https://www.lanacion.com.ar/tema/marcelo-gallardo-tid51375/
+Could not extract significant content from https://www.lanacion.com.ar/tema/marcelo-gallardo-tid51375/.
+Scraping content from article: https://www.lanacion.com.ar/tema/maximiliano-salas/
+Could not extract significant content from https://www.lanacion.com.ar/tema/maximiliano-salas/.
+Scraping content from article: https://www.lanacion.com.ar/deportes/futbol/river-corto-la-sangria-los-cambios-y-una-jugada-made-in-madrid-claves-del-2-0-a-talleres-en-cordoba-nid18102025/
+Scraping content from article: https://www.lanacion.com.ar/deportes/futbol/talleres-river-en-vivo-por-el-torneo-clausura-nid18102025/
+Scraping content from article: https://www.lanacion.com.ar/deportes/futbol/river-ante-dos-partidos-decisivos-en-cordoba-todo-lo-que-se-juega-en-una-semana-nid18102025/
+Scraping content from article: https://www.lanacion.com.ar/deportes/futbol/jorge-brito-se-refirio-a-la-continuidad-de-gallardo-y-todo-lo-que-se-juega-river-en-los-proximos-45-nid14102025/
+Scraping content from article: https://www.lanacion.com.ar/deportes/futbol/los-datos-que-exponen-la-crisis-de-river-y-por-que-gallardo-dijo-al-final-de-temporada-veremos-como-nid13102025/
+Scraping content from article: https://www.lanacion.com.ar/deportes/futbol/river-ante-su-peor-racha-en-43-anos-la-crisis-que-desnudo-la-derrota-ante-sarmiento-nid13102025/
+Scraping content from article: https://www.lanacion.com.ar/deportes/futbol/el-blooper-de-franco-armani-en-el-gol-de-sarmiento-contra-river-en-el-monumental-nid12102025/
+Scraping content from article: https://www.lanacion.com.ar/deportes/futbol/la-debacle-de-river-paso-de-la-escala-de-los-silbidos-a-los-fuertes-insultos-nid12102025/
+Scraping content from article: https://www.lanacion.com.ar/deportes/futbol/marcelo-gallardo-el-momento-mas-no-reconocible-y-lo-que-sintio-con-los-insultos-y-silbidos-de-los-nid12102025/
+Scraping content from article: https://www.lanacion.com.ar/deportes/futbol/river-vs-sarmiento-en-vivo-nid12102025/
+Scraping content from article: https://www.lanacion.com.ar/deportes/futbol/river-a-maxi-salas-le-redujeron-la-sancion-y-podra-estar-frente-a-sarmiento-nid09102025/
+Scraping content from article: https://www.lanacion.com.ar/deportes/futbol/elecciones-en-river-un-oficialismo-instalado-hace-12-anos-y-las-cuatro-listas-opositoras-que-lo-nid07102025/
+Scraping content from article: https://www.lanacion.com.ar/deportes/futbol/river-sigue-empantanado-y-la-incertidumbre-rodea-a-un-ciclo-gallardo-que-no-termina-de-despegar-nid06102025/
+Scraping content from article: https://www.lanacion.com.ar/deportes/futbol/river-volvio-a-las-andadas-se-condiciono-con-la-expulsion-de-portillo-y-sufrio-con-la-varita-magica-nid06102025/
+Scraping content from article: https://www.lanacion.com.ar/deportes/futbol/marcelo-gallardo-explico-por-que-no-hay-que-levantar-la-voz-sobre-los-arbitrajes-y-pidio-nid06102025/
+Scraping content from article: https://www.lanacion.com.ar/deportes/futbol/rosario-central-vs-river-en-vivo-nid05102025/
+Scraping content from article: https://www.lanacion.com.ar/deportes/futbol/se-viene-otro-river-para-marcelo-gallardo-nacio-un-estilo-combativo-en-la-batalla-de-arroyito-nid04102025/
+Scraping content from article: https://www.lanacion.com.ar/deportes/futbol/lautaro-rivero-el-defensor-de-river-que-repesco-gallardo-fue-citado-a-la-seleccion-y-suena-con-el-nid03102025/
+Scraping content from article: https://www.lanacion.com.ar/tema/lautaro-rivero/
+Could not extract significant content from https://www.lanacion.com.ar/tema/lautaro-rivero/.
+Scraping content from article: https://www.lanacion.com.ar/deportes/futbol/maxi-salas-el-delantero-que-se-abstrajo-del-entorno-y-alivio-a-river-nid02102025/
+Scraping content from article: https://www.lanacion.com.ar/deportes/futbol/maximiliano-salas-volvio-a-apuntar-contar-la-actual-dirigencia-de-racing-tras-darle-el-triunfo-de-nid02102025/
+Scraping content from article: https://www.lanacion.com.ar/deportes/futbol/gallardo-apreto-los-dientes-y-river-le-pago-a-racing-con-la-misma-moneda-salas-linea-de-3-y-nid02102025/
+Scraping content from article: https://www.lanacion.com.ar/deportes/futbol/river-fue-mas-guapo-y-eyecto-de-la-copa-argentina-a-racing-gracias-a-maximiliano-salas-el-7-que-le-nid02102025/
+Scraping content from article: https://www.lanacion.com.ar/deportes/futbol/racing-vs-river-en-vivo-nid02102025/
+Scraping content from article: https://www.lanacion.com.ar/deportes/futbol/river-racing-copa-argentina-el-gol-de-maxi-salas-su-reaccion-y-como-lo-recibieron-los-hinchas-nid02102025/
+Scraping content from article: https://www.lanacion.com.ar/deportes/futbol/river-vs-racing-y-la-ruta-de-la-gloria-r-del-primer-gallardo-al-tercer-costas-mano-a-mano-en-un-nid02102025/
+Scraping content from article: https://www.lanacion.com.ar/deportes/futbol/river-vs-racing-uno-domina-el-historial-el-otro-gana-los-cruces-eliminatorios-y-chocan-por-copa-nid02102025/
+Scraping content from article: https://www.lanacion.com.ar/deportes/futbol/racing-vs-river-por-la-copa-argentina-maxi-salas-y-mucho-mas-con-marcos-rojo-la-exigencia-para-nid02102025/
+Scraping content from article: https://www.lanacion.com.ar/deportes/futbol/gallardo-solo-rinde-cuentas-a-si-mismo-el-rey-sol-en-un-river-al-que-le-caen-chaparrones-nid30092025/
+  Successfully processed source La Nación - River Plate.
+
+--- Processing source: Infobae - River Plate ---
+Scraping potential links from source: https://www.infobae.com/deportes/futbol/river-plate/
+Found 48 potential links.
+  Found 48 potential links.
+  AI identified 19 relevant links.
+Scraping content from article: https://www.infobae.com/colombia/deportes/2025/10/19/la-rabieta-de-juan-fernando-quintero-tras-ser-sustituido-en-la-victoria-de-river-plate-insulto-y-golpe-al-banco-de-suplentes/
+Scraping content from article: https://www.infobae.com/deportes/2025/10/19/marcelo-gallardo-suspendio-la-conferencia-de-prensa-tras-la-victoria-de-river-plate-contra-talleres-en-cordoba/
+Scraping content from article: https://www.infobae.com/deportes/2025/10/18/continua-la-fecha-13-asi-estan-las-posiciones-del-torneo-clausura-la-tabla-anual-con-la-clasificacion-a-las-copas-y-el-descenso/
+Scraping content from article: https://www.infobae.com/deportes/2025/10/18/river-plate-buscara-cortar-su-mala-racha-en-su-choque-ante-el-talleres-de-carlos-tevez-hora-tv-y-formaciones/
+Scraping content from article: https://www.infobae.com/deportes/2025/10/17/exequiel-palacios-hablo-tras-renovar-con-bayer-leverkusen-la-racha-de-river-el-llamado-de-scaloni-y-la-relacion-con-el-diablito-echeverri/
+Scraping content from article: https://www.infobae.com/deportes/2025/10/16/river-buscara-poner-fin-a-su-crisis-futbolistica-ante-talleres-entre-regresos-y-lesionados-gallardo-cambiara-medio-equipo/
+Scraping content from article: https://www.infobae.com/deportes/2025/10/16/la-decision-inedita-de-carlos-tevez-en-talleres-para-recibir-a-river-la-particularidad-de-su-ultimo-cruce-con-marcelo-gallardo/
+Scraping content from article: https://www.infobae.com/deportes/2025/10/16/se-cambio-el-horario-del-partido-entre-river-plate-y-talleres-en-cordoba-por-el-torneo-clausura/
+Scraping content from article: https://www.infobae.com/deportes/2025/10/16/se-confirmo-la-agenda-de-las-semifinales-de-la-copa-argentina-cuando-y-donde-jugaran-river-e-independiente-rivadavia/
+Scraping content from article: https://www.infobae.com/deportes/2025/10/16/el-polemico-comentario-de-andres-frassi-sobre-franco-armani-que-elevo-la-temperatura-en-la-previa-del-duelo-entre-talleres-y-river/
+Scraping content from article: https://www.infobae.com/deportes/2025/10/14/la-dura-critica-de-ruggeri-a-los-referentes-de-river-y-a-gallardo-tras-la-caida-ante-sarmiento/
+Scraping content from article: https://www.infobae.com/deportes/2025/10/13/que-felicidad-verte-jugar-con-la-de-river-la-reaparicion-de-demichelis-en-el-club-para-ver-a-su-hijo-bastian/
+Scraping content from article: https://www.infobae.com/colombia/deportes/2025/10/13/miguel-borja-se-volvio-viral-por-numero-escrito-en-la-palma-de-su-mano-durante-el-ultimo-partido-de-river-plate/
+Scraping content from article: https://www.infobae.com/deportes/2025/10/13/del-fastidio-de-gallardo-a-lesion-que-casi-se-produjo-sava-asi-vivieron-los-tecnicos-la-derrota-de-river-ante-sarmiento/
+Scraping content from article: https://www.infobae.com/deportes/2025/10/13/la-racha-negativa-que-igualo-el-river-de-gallardo-tras-la-dura-caida-ante-sarmiento-los-numeros-rojos-de-su-segundo-ciclo/
+Scraping content from article: https://www.infobae.com/deportes/2025/10/13/la-lupa-sobre-el-gol-anulado-a-borja-en-la-derrota-de-river-ante-sarmiento-el-misterioso-numero-en-la-mano-del-colombiano/
+Scraping content from article: https://www.infobae.com/deportes/2025/10/13/5-frases-de-marcelo-gallardo-tras-la-dura-caida-de-river-ante-sarmiento-fuerte-autocritica-su-futuro-y-un-mensaje-a-los-hinchas/
+Scraping content from article: https://www.infobae.com/deportes/2025/10/13/los-reacciones-por-la-derrota-de-river-ante-sarmiento-de-los-mejores-memes-a-los-hits-de-protesta-de-los-hinchas/
+Scraping content from article: https://www.infobae.com/deportes/2025/10/13/tras-la-caida-de-river-asi-estan-las-posiciones-del-clausura-la-clasificacion-a-las-copas-y-la-tabla-de-promedios/
+  Successfully processed source Infobae - River Plate.
+
+  4️⃣ Processing 17 themes (deduplicating, summarizing, saving)...
+  No similar theme found for "Victoria de River 2-0 vs Talleres (Clausura)". Creating new theme.
+Saving themed article to database: "Victoria de River 2-0 vs Talleres (Clausura)"
+Themed article saved with ID: 083345ce-7c9f-4ff0-8c35-01104442784f
+Successfully saved 20 original article links for "Victoria de River 2-0 vs Talleres (Clausura)".
+  No similar theme found for "Clasificación de River a Copa Libertadores 2026 (Tabla Anual)". Creating new theme.
+Saving themed article to database: "Clasificación de River a Copa Libertadores 2026 (Tabla Anual)"
+Themed article saved with ID: 2bcf91d2-1246-4b26-98a4-c9964876e7fb
+Successfully saved 5 original article links for "Clasificación de River a Copa Libertadores 2026 (Tabla Anual)".
+  No similar theme found for "Maxi Meza: Gol y Reacciones Post-Lesión". Creating new theme.
+Saving themed article to database: "Maxi Meza: Gol y Reacciones Post-Lesión"
+Themed article saved with ID: 7682e49b-6b29-426a-9053-cdc14c2dafba
+Successfully saved 3 original article links for "Maxi Meza: Gol y Reacciones Post-Lesión".
+  No similar theme found for "Motivo de Sustitución de Lautaro Rivero vs Talleres". Creating new theme.
+Saving themed article to database: "Motivo de Sustitución de Lautaro Rivero vs Talleres"
+Themed article saved with ID: a40816f5-8cac-46b5-a7b0-84ff4fb1d85c
+Successfully saved 2 original article links for "Motivo de Sustitución de Lautaro Rivero vs Talleres".
+  No similar theme found for "Reencuentro Gallardo y Tévez (Talleres)". Creating new theme.
+Saving themed article to database: "Reencuentro Gallardo y Tévez (Talleres)"
+Themed article saved with ID: 1cc06812-d621-47ce-9038-17dd2fed94dd
+Successfully saved 3 original article links for "Reencuentro Gallardo y Tévez (Talleres)".
+  No similar theme found for "Gallardo Suspende Conferencia de Prensa Post-Talleres". Creating new theme.
+Saving themed article to database: "Gallardo Suspende Conferencia de Prensa Post-Talleres"
+Themed article saved with ID: 83b0e13a-56d4-4665-935a-e6f504a3ae1f
+Successfully saved 3 original article links for "Gallardo Suspende Conferencia de Prensa Post-Talleres".
+  No similar theme found for "Enojo de Juanfer Quintero por Sustitución vs Talleres". Creating new theme.
+Saving themed article to database: "Enojo de Juanfer Quintero por Sustitución vs Talleres"
+Themed article saved with ID: 58365c20-2446-4969-8ec0-b8b102b9a45d
+Successfully saved 2 original article links for "Enojo de Juanfer Quintero por Sustitución vs Talleres".
+  No similar theme found for "Semifinal Copa Argentina vs Independiente Rivadavia". Creating new theme.
+Saving themed article to database: "Semifinal Copa Argentina vs Independiente Rivadavia"
+Themed article saved with ID: 6801b905-08be-4bb6-8d20-bcd5d91b8209
+Successfully saved 3 original article links for "Semifinal Copa Argentina vs Independiente Rivadavia".
+  No similar theme found for "Análisis del Futuro y Responsabilidad de Marcelo Gallardo". Creating new theme.
+Saving themed article to database: "Análisis del Futuro y Responsabilidad de Marcelo Gallardo"
+Themed article saved with ID: 8ca3526d-6c21-4d23-9b7b-fd18c5118418
+Successfully saved 4 original article links for "Análisis del Futuro y Responsabilidad de Marcelo Gallardo".
+  No similar theme found for "Racha Negativa Histórica de River (Pre-Talleres)". Creating new theme.
+Saving themed article to database: "Racha Negativa Histórica de River (Pre-Talleres)"
+Themed article saved with ID: 97e482ed-9153-4b88-8ba7-d6cdfd54f9ca
+Successfully saved 4 original article links for "Racha Negativa Histórica de River (Pre-Talleres)".
+  No similar theme found for "Derrota y Reacción Hinchas vs Sarmiento". Creating new theme.
+Saving themed article to database: "Derrota y Reacción Hinchas vs Sarmiento"
+Themed article saved with ID: 04880003-502b-4a68-b4eb-e8c6aefdbc22
+Successfully saved 3 original article links for "Derrota y Reacción Hinchas vs Sarmiento".
+  No similar theme found for "Error de Franco Armani vs Sarmiento". Creating new theme.
+Saving themed article to database: "Error de Franco Armani vs Sarmiento"
+Themed article saved with ID: 70013cdf-5ee4-4706-b375-cce104dbe903
+Successfully saved 2 original article links for "Error de Franco Armani vs Sarmiento".
+  No similar theme found for "Interés del Tottenham por Lautaro Rivero". Creating new theme.
+Saving themed article to database: "Interés del Tottenham por Lautaro Rivero"
+Themed article saved with ID: 2b22ee1a-d66e-4378-abb8-6da0006b8199
+Successfully saved 2 original article links for "Interés del Tottenham por Lautaro Rivero".
+  No similar theme found for "Repercusiones en Talleres Tras Caída vs River". Creating new theme.
+Saving themed article to database: "Repercusiones en Talleres Tras Caída vs River"
+Themed article saved with ID: faf4c100-44a1-4adc-bc15-a698748adb7a
+Successfully saved 3 original article links for "Repercusiones en Talleres Tras Caída vs River".
+  No similar theme found for "Crisis Goleadora (Driussi, Colidio y Borja)". Creating new theme.
+Saving themed article to database: "Crisis Goleadora (Driussi, Colidio y Borja)"
+Themed article saved with ID: f581e52e-eccc-4fff-94f4-637c63cdb39f
+Successfully saved 2 original article links for "Crisis Goleadora (Driussi, Colidio y Borja)".
+  No similar theme found for "Juanfer Quintero en Córdoba (Previo a Talleres)". Creating new theme.
+Saving themed article to database: "Juanfer Quintero en Córdoba (Previo a Talleres)"
+Themed article saved with ID: 88b6387e-fada-43b8-9a06-b7e693864ab4
+Successfully saved 2 original article links for "Juanfer Quintero en Córdoba (Previo a Talleres)".
+  No similar theme found for "Noticias Varias". Creating new theme.
+Saving themed article to database: "Noticias Varias"
+Themed article saved with ID: fc6e373a-7fc6-43cc-bf9e-84fdd98a3359
+Successfully saved 13 original article links for "Noticias Varias".
+
+
+🏁 Ingestion process finished.
+ GET / 200 in 186ms
+ ✓ Compiled /favicon.ico in 208ms
+🚀 Fetching feed from Supabase...
+ GET /favicon.ico?favicon.0b3bf435.ico 200 in 528ms
+✅ Feed built successfully with 17 items
+ GET /api/feed 200 in 1503ms

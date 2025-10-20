@@ -36,10 +36,10 @@ const generationConfig = {
 };
 
 const safetySettings = [
-  { category: HarmCategory.HARM_CATEGORY_HARASSMENT, threshold: HarmBlockThreshold.BLOCK_MEDIUM_AND_ABOVE },
-  { category: HarmCategory.HARM_CATEGORY_DANGEROUS_CONTENT, threshold: HarmBlockThreshold.BLOCK_MEDIUM_AND_ABOVE },
-  { category: HarmCategory.HARM_CATEGORY_HATE_SPEECH, threshold: HarmBlockThreshold.BLOCK_MEDIUM_AND_ABOVE },
-  { category: HarmCategory.HARM_CATEGORY_SEXUALLY_EXPLICIT, threshold: HarmBlockThreshold.BLOCK_MEDIUM_AND_ABOVE },
+  { category: HarmCategory.HARM_CATEGORY_HARASSMENT, threshold: HarmBlockThreshold.BLOCK_ONLY_HIGH },
+  { category: HarmCategory.HARM_CATEGORY_DANGEROUS_CONTENT, threshold: HarmBlockThreshold.BLOCK_ONLY_HIGH },
+  { category: HarmCategory.HARM_CATEGORY_HATE_SPEECH, threshold: HarmBlockThreshold.BLOCK_ONLY_HIGH },
+  { category: HarmCategory.HARM_CATEGORY_SEXUALLY_EXPLICIT, threshold: HarmBlockThreshold.BLOCK_ONLY_HIGH },
 ];
 
 const MAX_RETRIES = 3;
@@ -158,6 +158,47 @@ export async function clusterArticlesByTheme(articles: ArticleData[]): Promise<T
     return themedGroups;
   } catch (error) {
     console.error('Error clustering articles by theme:', error);
+    return []; // Return empty on error
+  }
+}
+
+/**
+ * Filters a list of potential article links to keep only those relevant to a specific team, based on their titles.
+ * @param links An array of objects, each with a URL and a title.
+ * @param teamName The name of the team.
+ * @returns A promise that resolves to a filtered array of relevant URLs.
+ */
+export async function filterRelevantLinks(links: { url: string; title: string }[], teamName: string): Promise<string[]> {
+  if (!genAI) {
+    console.warn('AI disabled. Assuming all links are relevant.');
+    return links.map(link => link.url);
+  }
+
+  if (links.length === 0) {
+    return [];
+  }
+
+  const prompt = `
+    Task: From the following list of links, identify which ones are relevant to the team "${teamName}".
+
+    A link is relevant if its title is primarily about the team "${teamName}", its players, matches, or official news.
+    Ignore links with generic titles (e.g., "Home", "Deportes", "Últimas noticias") or titles about other topics.
+
+    Links to evaluate:
+    ${JSON.stringify(links)}
+
+    Output Format:
+    Return a valid JSON object with a single key "relevantUrls", which is an array of URL strings for the links that are relevant.
+
+    JSON Output:
+  `;
+
+  try {
+    const rawJson = await generateContentWithGemini(prompt, true);
+    const { relevantUrls }: { relevantUrls: string[] } = JSON.parse(rawJson);
+    return relevantUrls;
+  } catch (error) {
+    console.error('Error filtering links for relevance:', error);
     return []; // Return empty on error
   }
 }
