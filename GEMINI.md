@@ -51,19 +51,19 @@ This directory houses reusable UI components.
 
 ### `lib/`
 This directory contains utility functions, services, and configurations.
-*   `aiService.ts`: Service for interacting with AI models. **Updated**: `clusterArticlesByTheme` prompt is now stricter to avoid generic articles and includes logic to filter out logo images. `summarizeThemedArticles` now generates a JSON object with both a `shortSummary` and a `fullSummary`. The `generateContentWithGemini` function includes a retry mechanism for API stability. The `filterRelevantArticles` prompt now includes article content for more accurate filtering.
+*   `aiService.ts`: Service for interacting with AI models. **Updated**: `clusterArticlesByTheme` prompt is now stricter to avoid generic articles and includes logic to filter out logo images. `summarizeThemedArticles` now generates a JSON object with both a `shortSummary` and a `fullSummary`. The `generateContentWithGemini` function includes a retry mechanism for API stability. The `filterRelevantArticles` prompt now includes article content for more accurate filtering. The `extractRelevantLinksFromHtml` function's HTML content limit has been increased from 15,000 to 50,000 characters to improve link discovery. The `teamKeywords` parameter was removed as it was unused. The `clusterArticlesByTheme` function now includes fallback logic for image selection: it prioritizes valid, non-generic images, but will use any available image as a fallback if no valid ones are found.
 *   `config.ts`: Application configuration settings.
 *   `sanitize.ts`: Utility for sanitizing content.
-*   `scrapingService.ts`: Service for fetching and parsing HTML content.
+*   `scrapingService.ts`: Service for fetching and parsing HTML content. **Updated**: Import paths for local modules (`aiService`) have been corrected. Type annotations for Cheerio elements (`cheerio.Cheerio<any>` replaced with `cheerio.Cheerio<Element>` and `import { Element } from 'domhandler';`) have been updated for better type safety.
 *   `sources.ts`: Defines news sources.
-*   `supabaseService.ts`: Service for interacting with Supabase. **Updated**: `saveThemedArticle` now saves both short and full summaries. Added `getThemedArticleWithOriginals` for the detail page.
+*   `supabaseService.ts`: Service for interacting with Supabase. **Updated**: `saveThemedArticle` now saves both short and full summaries. Added `getThemedArticleWithOriginals` for the detail page. The `saveThemedArticle` function has been significantly refactored. It now checks for existing themed articles (by title and team ID) before insertion. If an article already exists, it updates its details (summary, image, embedding, updated timestamp) and adds any new original links to it. If no existing article is found, a new one is created. This prevents duplicate themed articles and ensures new links are associated with existing themes. The unused `fetchError` variable was removed.
 *   `types.ts`: TypeScript type definitions. **Updated** to include `shortSummary` in the `GroupedNewsItem` type.
 *   `utils.ts`: General utility functions.
 *   **Removed**: `htmlProcessor.ts`, `mockFeed.ts`.
 
 ### `public/`
 This directory serves static assets.
-*   `_ejemplos.txt`: A file for saving examples and logs for debugging purposes.
+*   `_ejemplos.txt`: This file is now used for storing commented-out code examples. Its content was cleared and restored with updated examples where `JSON.stringify` was removed from AI prompts, aligning with user preferences.
 
 ### `scripts/`
 Contains various scripts for development and data processing.
@@ -74,6 +74,7 @@ Contains various scripts for development and data processing.
 Contains files related to Supabase integration.
 *   `migrations/`: Contains database migration files.
     *   **Added**: `20250929100007_add_short_summary_to_articles.sql`.
+    *   **Added**: `20250929100014_add_unique_constraint_to_themed_articles.sql` (Adds a unique constraint on `(title, team_id)` to the `themed_articles` table to prevent duplicate themed articles.)
 
 ## Database Schema
 
