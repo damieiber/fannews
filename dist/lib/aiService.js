@@ -15,25 +15,22 @@ const generationConfig = {
 // maxOutputTokens: 4096,
 };
 const safetySettings = [
-    { category: HarmCategory.HARM_CATEGORY_HARASSMENT, threshold: HarmBlockThreshold.BLOCK_MEDIUM_AND_ABOVE },
-    { category: HarmCategory.HARM_CATEGORY_DANGEROUS_CONTENT, threshold: HarmBlockThreshold.BLOCK_MEDIUM_AND_ABOVE },
-    { category: HarmCategory.HARM_CATEGORY_HATE_SPEECH, threshold: HarmBlockThreshold.BLOCK_MEDIUM_AND_ABOVE },
-    { category: HarmCategory.HARM_CATEGORY_SEXUALLY_EXPLICIT, threshold: HarmBlockThreshold.BLOCK_MEDIUM_AND_ABOVE },
+    { category: HarmCategory.HARM_CATEGORY_HARASSMENT, threshold: HarmBlockThreshold.BLOCK_ONLY_HIGH },
+    { category: HarmCategory.HARM_CATEGORY_DANGEROUS_CONTENT, threshold: HarmBlockThreshold.BLOCK_ONLY_HIGH },
+    { category: HarmCategory.HARM_CATEGORY_HATE_SPEECH, threshold: HarmBlockThreshold.BLOCK_ONLY_HIGH },
+    { category: HarmCategory.HARM_CATEGORY_SEXUALLY_EXPLICIT, threshold: HarmBlockThreshold.BLOCK_ONLY_HIGH },
 ];
 const MAX_RETRIES = 3;
 const RETRY_DELAY = 5000; // 5 seconds
 function hasStatus(error) {
-    return (typeof error === 'object' &&
-        error !== null &&
-        'status' in error &&
-        typeof error.status === 'number');
+    return typeof error === 'object' && error !== null && 'status' in error && typeof error.status === 'number';
 }
 async function generateContentWithGemini(prompt, json = false) {
     if (!genAI) {
         throw new Error('Gemini AI not available. Check API_KEY.');
     }
     const model = genAI.getGenerativeModel({
-        model: 'gemini-2.5-flash',
+        model: 'gemini-flash-latest',
         generationConfig: {
             ...generationConfig,
             responseMimeType: json ? 'application/json' : 'text/plain',
@@ -48,6 +45,7 @@ async function generateContentWithGemini(prompt, json = false) {
         }
         catch (error) {
             lastError = error;
+            console.error('Detailed error:', error); // Log the full error object
             let errorMessage = 'Unknown error';
             if (error instanceof Error) {
                 errorMessage = error.message;
@@ -79,15 +77,17 @@ export async function clusterArticlesByTheme(articles) {
     }
     const articlesInput = articles.map((a) => ({ url: a.url, title: a.title, content: a.content.substring(0, 2000) }));
     const prompt = `
-    Task: Group the provided news articles by a highly specific, shared theme. 
+    Task: Group the provided news articles by a highly specific, shared theme.
 
     Rules:
     1.  **Strict Grouping:** Only group articles that cover the exact same event, protagonist, or central news story. (e.g., multiple reports on a specific player's injury).
     2.  **No Broad Themes:** Do not group articles on loosely related topics (e.g., a transfer rumor and a player injury are different themes).
-    3.  **Fallback Category:** If an article does not share a specific theme with at least one other, assign it the theme "Noticias Varias".
-    4.  **Theme Title:** Create a short, descriptive theme title in Spanish for each group.
+    3.  **Ignore Generic Pages:** Do not group articles with generic titles like "Últimas noticias", "Home", or similar non-descriptive titles. These are likely section fronts, not actual articles.
+    4.  **Minimum Group Size:** A group must contain at least TWO articles. Do not create groups for single articles.
+    5.  **Ignore Unrelated:** If an article does not share a specific theme with at least one other, IGNORE IT. Do not create a theme for it.
+    6.  **Theme Title:** Create a short, descriptive theme title in Spanish for each group.
 
-    Output Format: 
+    Output Format:
     Return a valid JSON array of objects. Each object must have two keys:
     1. "theme": The Spanish theme title.
     2. "urls": An array of URL strings for that theme.
@@ -105,10 +105,81 @@ export async function clusterArticlesByTheme(articles) {
             theme: cluster.theme,
             articles: cluster.urls.map((url) => articles.find((a) => a.url === url)).filter((a) => !!a),
         }));
+        // Assign the first available and valid image URL to the themed group
+        themedGroups.forEach((group) => {
+            const firstArticleWithValidImage = group.articles.find((article) => {
+                if (!article.imageUrl)
+                    return false;
+                const lowercasedUrl = article.imageUrl.toLowerCase();
+                // Filter out common logo, icon, or placeholder names
+                return !lowercasedUrl.includes('logo') && !lowercasedUrl.includes('favicon') && !lowercasedUrl.includes('icon') && !lowercasedUrl.includes('placeholder') && !lowercasedUrl.includes('default');
+            });
+            if (firstArticleWithValidImage) {
+                group.imageUrl = firstArticleWithValidImage.imageUrl;
+            }
+        });
         return themedGroups;
     }
     catch (error) {
         console.error('Error clustering articles by theme:', error);
+        return []; // Return empty on error
+    }
+}
+/**
+ * Analyzes the HTML of a page to extract news article links relevant to a specific team.
+ * @param htmlContent The HTML content of the page.
+ * @param teamName The name of the team to find news for.
+ * @param teamKeywords Keywords associated with the team.
+ * @returns A promise that resolves to an array of objects, each with a URL and a title.
+ */
+export async function extractRelevantLinksFromHtml(htmlContent, teamName, teamKeywords) {
+    if (!genAI) {
+        console.warn('AI disabled. Cannot extract links from HTML.');
+        return [];
+    }
+    // Reduce the size of the HTML to avoid hitting token limits, focusing on the body.
+    const bodyMatch = htmlContent.match(/<body[^>]*>([\s\S]*)<\/body>/i);
+    const focusedHtml = bodyMatch ? bodyMatch[1] : htmlContent;
+    const cleanHtml = focusedHtml.replace(/<script[^>]*>[\s\S]*?<\/script>/gi, '')
+        .replace(/<style[^>]*>[\s\S]*?<\/style>/gi, '')
+        .replace(/<svg[^>]*>[\s\S]*?<\/svg>/gi, '')
+        .replace(/\s\s+/g, ' ')
+        .substring(0, 15000); // Limit to a reasonable size
+    const prompt = `
+    Actúa como un experto en web scraping. Tu tarea es analizar el siguiente contenido HTML y extraer todos los enlaces que apunten a noticias relevantes sobre el equipo "${teamName}".
+
+    Reglas de Relevancia:
+    1.  **Prioriza la Relevancia:** El objetivo principal es encontrar noticias sobre "${teamName}". Un enlace es relevante si el texto del enlace (el anchor text) o el título del enlace (el atributo 'title') menciona directamente al equipo o a sus jugadores clave.
+    2.  **Contexto Ampliado:** Si el texto del enlace no es suficiente, considera el texto circundante (párrafos o encabezados cercanos) para determinar la relevancia.
+    3.  **Busca en Estructuras de Noticias:** Presta especial atención a los enlaces que se encuentren dentro de etiquetas como \<article\>, \<section\>, \<div\> con clases como "news", "story", "post" o "item".
+    4.  **Excluye lo Irrelevante:** Ignora enlaces de navegación principal, menús, pies de página, redes sociales, secciones genéricas ("Deportes", "Videos") o publicidad. No extraigas enlaces a la misma página (href="#") o a páginas de login.
+    5.  **URLs Absolutas:** Asegúrate de que las URLs sean absolutas. Si encuentras una URL relativa (ej. /noticia/123), conviértela en absoluta.
+
+    HTML a analizar:
+    \<\>html
+    ${cleanHtml}
+    \<\>
+
+    Formato de Salida:
+    Devuelve un objeto JSON válido con una única clave "links". El valor de "links" debe ser un array de objetos, donde cada objeto tiene "url" y "title".
+    Ejemplo: { "links": [{ "url": "https://example.com/noticia-1", "title": "El gran partido de..." }] }
+
+    JSON Output:
+  `;
+    try {
+        const rawJson = await generateContentWithGemini(prompt, true);
+        const startIndex = rawJson.indexOf('{');
+        const endIndex = rawJson.lastIndexOf('}');
+        if (startIndex === -1 || endIndex === -1) {
+            console.error('No valid JSON object found in AI response:', rawJson);
+            return [];
+        }
+        const jsonString = rawJson.substring(startIndex, endIndex + 1);
+        const { links } = JSON.parse(jsonString);
+        return links || [];
+    }
+    catch (error) {
+        console.error('Error extracting relevant links from HTML:', error);
         return []; // Return empty on error
     }
 }
@@ -178,8 +249,8 @@ export async function summarizeThemedArticles(theme, articles) {
 
     Tu tarea es leer y sintetizar la información de TODOS los artículos para crear dos resúmenes en castellano y devolverlos en formato JSON.
 
-    1.  **fullSummary**: Un resumen consolidado, coherente y bien redactado. Debe ser objetivo, tener de 3 a 5 párrafos y combinar la información de todas las fuentes sin inventar datos.
-    2.  **shortSummary**: Un resumen de vista previa, mucho más corto. Debe consistir en una "bajada" (una frase introductoria potente) y un máximo de 2 párrafos cortos.
+    1.  **fullSummary**: Un resumen consolidado, coherente y bien redactado. Debe ser objetivo, tener de 1 a 3 párrafos y combinar la información de todas las fuentes sin inventar datos.
+    2.  **shortSummary**: Un resumen de vista previa, mucho más corto. Debe consistir en una "bajada" (una frase introductoria potente) y un máximo de 1 párrafo.
 
     El formato de salida debe ser un objeto JSON con las claves "fullSummary" y "shortSummary".
 
@@ -217,7 +288,7 @@ export async function generateEmbedding(text) {
     if (!genAI) {
         throw new Error('Gemini AI not available. Check API_KEY.');
     }
-    const model = genAI.getGenerativeModel({ model: "text-embedding-004" });
+    const model = genAI.getGenerativeModel({ model: 'text-embedding-004' });
     let lastError = null;
     for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
         try {

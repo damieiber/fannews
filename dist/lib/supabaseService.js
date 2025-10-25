@@ -33,7 +33,7 @@ export async function getOrCreateTeamId(teamKey) {
     return newTeam.id;
 }
 export async function saveThemedArticle(title, summary, // full summary
-shortSummary, teamId, originalArticles, embedding) {
+shortSummary, teamId, originalArticles, embedding, imageUrl) {
     console.log(`Saving themed article to database: "${title}"`);
     // Step 1: Insert the main themed article
     const { data: themedArticle, error: themedArticleError } = await supabase
@@ -45,6 +45,7 @@ shortSummary, teamId, originalArticles, embedding) {
         team_id: teamId,
         published_at: new Date().toISOString(),
         embedding: embedding, // Save the embedding vector
+        image_url: imageUrl,
     })
         .select('id')
         .single();
@@ -187,7 +188,7 @@ export const handleSourceSuccess = async (sourceId) => {
  */
 export const handleSourceFailure = async (source) => {
     const newFailureCount = (source.consecutive_failures || 0) + 1;
-    let updateData = {
+    const updateData = {
         consecutive_failures: newFailureCount,
     };
     console.log(`Source ${source.name} failed. New failure count: ${newFailureCount}. Threshold: ${source.quarantine_threshold}`);
@@ -231,4 +232,25 @@ export const reactivateSource = async (sourceId) => {
         console.error(`Error reactivating source ${sourceId}:`, error);
         throw error;
     }
+};
+/**
+ * Deletes themed articles and their associated links older than a specified number of days.
+ * @param daysOld The age in days to be considered old.
+ * @returns The result of the delete operation.
+ */
+export const purgeOldArticles = async (daysOld) => {
+    console.log(`🗑️ Starting purge of articles older than ${daysOld} days...`);
+    const cutoffDate = new Date();
+    cutoffDate.setDate(cutoffDate.getDate() - daysOld);
+    const { error, count } = await supabase
+        .from('themed_articles')
+        .delete({ count: 'exact' }) // Request the count of deleted rows
+        .lt('published_at', cutoffDate.toISOString());
+    if (error) {
+        console.error('Error purging old articles:', error);
+        // We throw the error to be handled by the calling API route
+        throw error;
+    }
+    console.log(`✅ Purge complete. Count of deleted rows: ${count}`);
+    return { count };
 };

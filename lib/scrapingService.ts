@@ -1,4 +1,7 @@
 import * as cheerio from 'cheerio';
+import { Element } from 'domhandler';
+import { extractRelevantLinksFromHtml } from './aiService';
+import { Source } from './types.js';
 
 /**
  * Fetches a URL and returns its HTML content as a string.
@@ -25,87 +28,53 @@ async function fetchHtml(url: string): Promise<string> {
  * @returns A promise that resolves to an array of unique, absolute article URLs.
  */
 
-
 //... (rest of the file is the same until the function definition)
 
 export async function getLinksFromSource(
-  source: { url: string; name: string; selectors?: { article: string; title: string; url?: string } | null },
-  limit: number = 100 // Increased limit to get more potential links for AI filtering
+  source: Source,
+  teamKey: string,
+  limit: number = 40 // Limit applied after AI gives us the links
 ): Promise<{ url: string; title: string }[]> {
-  console.log(`Scraping potential links from source: ${source.url}`);
-  const html = await fetchHtml(source.url);
-  const $ = cheerio.load(html);
-  const potentialLinks: { url: string; title: string }[] = [];
-  const addedUrls = new Set<string>();
+  console.log(`AI-driven link extraction from source: ${source.url}`);
+  try {
+    // 1. Fetch the raw HTML from the source page
+    const html = await fetchHtml(source.url);
 
-  const { selectors } = source;
+    // 2. Use the AI service to extract relevant links from the HTML
+    const relevantLinks = await extractRelevantLinksFromHtml(html, teamKey);
 
-  const processElement = (el: cheerio.Element) => {
-    const element = $(el);
-    let href: string | undefined;
-    let title: string | undefined;
+    console.log(`AI identified ${relevantLinks.length} relevant links.`);
 
-    // Determine the target element for href and title
-    let linkElement = element;
-    if (selectors?.url) {
-      linkElement = element.find(selectors.url);
-    }
-    
-    href = linkElement.attr('href');
-    
-    // Try to get a specific title, otherwise use the link's text
-    if (selectors?.title) {
-      title = element.find(selectors.title).text().trim();
-    } else {
-      title = element.text().trim();
-    }
-
-    if (href && title) {
-      try {
-        const absoluteUrl = new URL(href, source.url).toString();
-        if (!addedUrls.has(absoluteUrl)) {
-          potentialLinks.push({ url: absoluteUrl, title });
-          addedUrls.add(absoluteUrl);
+    // 3. Ensure all URLs are absolute
+    const absoluteLinks = relevantLinks
+      .map((link) => {
+        try {
+          return {
+            ...link,
+            url: new URL(link.url, source.url).toString(),
+          };
+        } catch {
+          return null; // Ignore invalid URLs
         }
-      } catch { /* Ignore invalid URLs */ }
-    }
-  };
+      })
+      .filter((link): link is { url: string; title: string } => link !== null);
 
-  if (selectors?.article) {
-    $(selectors.article).each((i, el) => processElement(el));
-  } else {
-    // Smarter fallback: Look for links within the main content area
-    let mainContent = $('main').first();
-    if (mainContent.length === 0) {
-      mainContent = $('[role="main"]').first();
-    }
-    if (mainContent.length === 0) {
-      mainContent = $('body'); // Fallback to body if no main content area
+    // 4. Remove duplicates
+    const uniqueLinks: { url: string; title: string }[] = [];
+    const addedUrls = new Set<string>();
+    for (const link of absoluteLinks) {
+      if (!addedUrls.has(link.url)) {
+        uniqueLinks.push(link);
+        addedUrls.add(link.url);
+      }
     }
 
-    mainContent.find('a').each((i, el) => {
-       const element = $(el);
-       const href = element.attr('href');
-       const title = element.text().trim();
-
-       if (href && title) {
-         try {
-           const absoluteUrl = new URL(href, source.url).toString();
-           const isNotFragment = !absoluteUrl.includes('#');
-           const isSameOrigin = new URL(absoluteUrl).origin === new URL(source.url).origin;
-           const hasMinPathSegments = new URL(absoluteUrl).pathname.split('/').length > 2; // Simplified heuristic
-
-           if (isNotFragment && isSameOrigin && hasMinPathSegments && !addedUrls.has(absoluteUrl)) {
-             potentialLinks.push({ url: absoluteUrl, title });
-             addedUrls.add(absoluteUrl);
-           }
-         } catch { /* Ignore invalid URLs */ }
-       }
-    });
+    return uniqueLinks.slice(0, limit);
+  } catch (error) {
+    console.error(`Failed to get links from source ${source.name} using AI.`, error);
+    // In case of failure, we return an empty array to avoid breaking the whole process.
+    return [];
   }
-
-  console.log(`Found ${potentialLinks.length} potential links.`);
-  return potentialLinks.slice(0, limit);
 }
 
 /**
@@ -128,22 +97,13 @@ export async function getContentFromUrl(articleUrl: string): Promise<{ title: st
 
   // --- New Robust Content Extraction Logic ---
 
-  let mainContentElement: cheerio.Cheerio<cheerio.Element> | null = null;
+  let mainContentElement: cheerio.Cheerio<Element> | null = null;
 
   // 1. Try a series of common selectors
-  const commonSelectors = [
-    'article',
-    'main',
-    '[role="main"]',
-    '.article-body',
-    '.story-content',
-    '#main-content',
-    '#content',
-    '.post-content'
-  ];
+  const commonSelectors = ['article', 'main', '[role="main"]', '.article-body', '.story-content', '#main-content', '#content', '.post-content'];
 
   for (const selector of commonSelectors) {
-    const element = $(selector).first();
+    const element = $(selector).first() as cheerio.Cheerio<Element>;
     if (element.length > 0 && element.find('p').length > 0) {
       mainContentElement = element;
       break;
@@ -153,8 +113,8 @@ export async function getContentFromUrl(articleUrl: string): Promise<{ title: st
   // 2. If no selector worked, find the element with the most paragraphs
   if (!mainContentElement) {
     let maxParagraphs = 0;
-    let bestElement: cheerio.Cheerio<cheerio.Element> | null = null;
-    
+    let bestElement: cheerio.Cheerio<Element> | null = null;
+
     $('div, section').each((i, el) => {
       const element = $(el);
       const paragraphCount = element.find('p').length;
@@ -168,7 +128,7 @@ export async function getContentFromUrl(articleUrl: string): Promise<{ title: st
       mainContentElement = bestElement;
     }
   }
-  
+
   // 3. Extract content from the determined element
   let content = '';
   if (mainContentElement) {
@@ -176,13 +136,13 @@ export async function getContentFromUrl(articleUrl: string): Promise<{ title: st
       .find('p')
       .map((i, el) => $(el).text().trim())
       .get()
-      .filter(text => text.length > 20) // Filter out short, non-content paragraphs
+      .filter((text) => text.length > 20) // Filter out short, non-content paragraphs
       .join('\n\n');
   }
 
   if (!content) {
-     console.warn(`Could not extract significant content from ${articleUrl}.`);
-     return { title, content: '', imageUrl };
+    console.warn(`Could not extract significant content from ${articleUrl}.`);
+    return { title, content: '', imageUrl };
   }
 
   return { title, content, imageUrl };

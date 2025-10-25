@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabaseService'; // Using path alias
 import { getActiveSources, handleSourceSuccess, handleSourceFailure, saveThemedArticle, findSimilarTheme, addArticlesToTheme } from '@/lib/supabaseService';
 import { getLinksFromSource, getContentFromUrl } from '@/lib/scrapingService';
-import { clusterArticlesByTheme, summarizeThemedArticles, ArticleData, filterRelevantLinks, generateEmbedding } from '@/lib/aiService';
+import { clusterArticlesByTheme, summarizeThemedArticles, ArticleData, generateEmbedding } from '@/lib/aiService';
 import { Source } from '@/lib/types';
 
 // The main ingestion logic, adapted from the script
@@ -65,26 +65,29 @@ async function runIngestionProcess() {
         try {
           console.log(`
 --- Processing source: ${source.name} ---`);
-          // Step 1: Get all potential links with their titles
-          const potentialLinks = await getLinksFromSource(source, 150);
-          console.log(`  Found ${potentialLinks.length} potential links.`);
+          // Step 1: Get relevant links directly using AI
+          const relevantLinks = await getLinksFromSource(source, teamKey, 40); // The limit is now handled inside
+          console.log(`  AI identified ${relevantLinks.length} relevant links from source.`);
 
-          // Step 2: Use AI to filter for relevant links based on title
-          const relevantLinks = await filterRelevantLinks(potentialLinks, teamKey);
-          console.log(`  AI identified ${relevantLinks.length} relevant links.`);
-          
-          // Step 3: Scrape content only from the relevant links
+          // Step 2: Scrape content from the relevant links
           let validArticlesCount = 0;
           for (const link of relevantLinks) {
-            if (validArticlesCount >= 40) break; // Limit to 40 articles per source
+            if (validArticlesCount >= 40) break; // Limit is also applied inside getLinksFromSource, but this is a safeguard.
             try {
-              const { title, content, imageUrl } = await getContentFromUrl(link);
+              const { content, imageUrl } = await getContentFromUrl(link.url);
               if (content && content.length > 500) {
-                allValidArticlesForTeam.push({ url: link, title, content, sourceName: source.name, teamId, imageUrl });
+                allValidArticlesForTeam.push({
+                  url: link.url,
+                  title: link.title, // Use title from the AI-extracted link
+                  content,
+                  sourceName: source.name,
+                  teamId,
+                  imageUrl,
+                });
                 validArticlesCount++;
               }
             } catch {
-              console.warn(`    ⚠️ Error fetching content for ${link}, skipping.`);
+              console.warn(`    ⚠️ Error fetching content for ${link.url}, skipping.`);
             }
           }
           await handleSourceSuccess(source.id);
