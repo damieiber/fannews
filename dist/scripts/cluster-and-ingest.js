@@ -1,6 +1,8 @@
-import { supabase, saveThemedArticle } from '../lib/supabaseService.js';
-import { getLinksFromSource, getContentFromUrl } from '../lib/scrapingService.js';
-import { clusterArticlesByTheme, summarizeThemedArticles, filterRelevantArticles, generateEmbedding } from '../lib/aiService.js';
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const supabaseService_1 = require("../lib/supabaseService");
+const scrapingService_1 = require("../lib/scrapingService");
+const aiService_1 = require("../lib/aiService");
 const MAX_LINKS_PER_SOURCE = 100;
 const VALID_ARTICLES_PER_SOURCE = 30;
 const MIN_CONTENT_LENGTH = 500;
@@ -18,7 +20,7 @@ async function main() {
     console.log('🚀 Starting the TEAM-CENTRIC ingestion and clustering process...');
     // 1. Fetch all sources from the database
     console.log('1️⃣ Fetching news sources...');
-    const { data: fetchedSources, error: sourcesError } = await supabase.from('sources').select('url, name, team_id, teams(key), keywords, selectors');
+    const { data: fetchedSources, error: sourcesError } = await supabaseService_1.supabase.from('sources').select('url, name, team_id, teams(key), keywords, selectors');
     if (sourcesError) {
         console.error('Error fetching sources:', sourcesError);
         return;
@@ -66,7 +68,7 @@ async function main() {
                 try { // <-- Start of source-level try/catch
                     console.log(`
 --- Processing source: ${source.name} ---`);
-                    const potentialLinks = await getLinksFromSource(source, teamData.teamKey, MAX_LINKS_PER_SOURCE);
+                    const potentialLinks = await (0, scrapingService_1.getLinksFromSource)(source, teamData.teamKey, MAX_LINKS_PER_SOURCE);
                     console.log(`  Found ${potentialLinks.length} potential links.`);
                     let validArticlesCount = 0;
                     console.log(`  Validating links by fetching content sequentially (slower but more stable)...`);
@@ -76,7 +78,7 @@ async function main() {
                             break;
                         }
                         try {
-                            const { title, content } = await getContentFromUrl(link.url);
+                            const { title, content } = await (0, scrapingService_1.getContentFromUrl)(link.url);
                             if (content && content.length > MIN_CONTENT_LENGTH) {
                                 console.log(`    ✅ Valid content found for: ${link.url}`);
                                 allPotentialArticlesForTeam.push({ url: link.url, title, content, sourceName: source.name, teamId });
@@ -98,7 +100,7 @@ async function main() {
             // 3b. Filter relevant articles in a single batch
             console.log(`
   3️⃣ Filtering relevant articles using AI...`);
-            const allValidArticlesForTeam = await filterRelevantArticles(allPotentialArticlesForTeam, teamData.teamKey, teamSources.flatMap(s => s.keywords || []));
+            const allValidArticlesForTeam = await (0, aiService_1.filterRelevantArticles)(allPotentialArticlesForTeam, teamData.teamKey, teamSources.flatMap(s => s.keywords || []));
             console.log(`  Found ${allValidArticlesForTeam.length} relevant articles after AI filtering.`);
             if (allValidArticlesForTeam.length === 0) {
                 console.log('No valid articles found for this team. Skipping to next team.');
@@ -112,7 +114,7 @@ async function main() {
             // 3c. Cluster articles for this team
             console.log(`
   4️⃣ Clustering articles for team ${teamId}...`);
-            const themedGroups = await clusterArticlesByTheme(articlesForClustering);
+            const themedGroups = await (0, aiService_1.clusterArticlesByTheme)(articlesForClustering);
             if (themedGroups.length === 0) {
                 console.log('AI could not identify any themes for this team. Skipping to next team.');
                 continue;
@@ -125,10 +127,12 @@ async function main() {
                 try { // <-- Start of group-level try/catch
                     console.log(`
   --- Processing theme: "${group.theme}" ---`);
-                    const { fullSummary, shortSummary } = await summarizeThemedArticles(group.theme, group.articles);
-                    const embedding = await generateEmbedding(`${group.theme} - ${shortSummary}`);
+                    const { fullSummary, shortSummary } = await (0, aiService_1.summarizeThemedArticles)(group.theme, group.articles);
+                    const embedding = await (0, aiService_1.generateEmbedding)(`${group.theme} - ${shortSummary}`);
+                    const articlesToSave = group.articles.map((a) => ({ url: a.url, source_name: a.sourceName, title: a.title, raw_content: a.content }));
+                    console.log('DEBUG: articlesToSave:', JSON.stringify(articlesToSave, null, 2)); // DEBUGGING
                     // 5. Save the themed article and its original links to the database
-                    await saveThemedArticle(group.theme, fullSummary, shortSummary, teamId, group.articles.map((a) => ({ url: a.url, source_name: a.sourceName, title: a.title })), embedding, group.imageUrl);
+                    await (0, supabaseService_1.saveThemedArticle)(group.theme, fullSummary, shortSummary, teamId, articlesToSave, embedding, group.imageUrl);
                     console.log(`  ✅ Successfully saved theme "${group.theme}" to the database for team ${teamId}.`);
                 }
                 catch (groupError) {

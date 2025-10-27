@@ -53,7 +53,7 @@ export async function saveThemedArticle(
   summary: string, // full summary
   shortSummary: string,
   teamId: string,
-  originalArticles: OriginalArticleLink[],
+  originalArticles: Omit<OriginalArticleLink, 'raw_content'>[],
   embedding: number[],
   imageUrl: string | null | undefined
 ): Promise<void> {
@@ -177,7 +177,7 @@ export async function findSimilarTheme(
 
 export async function addArticlesToTheme(
   themeId: string,
-  originalArticles: OriginalArticleLink[]
+  originalArticles: Omit<OriginalArticleLink, 'raw_content'>[]
 ): Promise<void> {
   // 1. Get URLs that already exist for this theme
   const { data: existingLinks, error: fetchError } = await supabase
@@ -219,7 +219,7 @@ export async function addArticlesToTheme(
 
 // --- Source Health Management ---
 
-import { Source } from './types.js'; // Make sure to import the Source type
+import { Source } from './types'; // Make sure to import the Source type
 
 /**
  * Fetches all sources that are currently marked as 'active'.

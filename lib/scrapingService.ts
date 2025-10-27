@@ -1,7 +1,7 @@
 import * as cheerio from 'cheerio';
 import { Element } from 'domhandler';
 import { extractRelevantLinksFromHtml } from './aiService';
-import { Source } from './types.js';
+import { Source } from './types';
 
 /**
  * Fetches a URL and returns its HTML content as a string.
@@ -82,7 +82,7 @@ export async function getLinksFromSource(
  * @param articleUrl The URL of the article to process.
  * @returns A promise that resolves to an object containing the title, content, and imageUrl.
  */
-export async function getContentFromUrl(articleUrl: string): Promise<{ title: string; content: string; imageUrl: string | null }> {
+export async function getContentFromUrl(articleUrl: string): Promise<{ title: string; imageUrl: string | null }> {
   console.log(`Scraping content from article: ${articleUrl}`);
   const html = await fetchHtml(articleUrl);
   const $ = cheerio.load(html);
@@ -95,55 +95,5 @@ export async function getContentFromUrl(articleUrl: string): Promise<{ title: st
 
   const title = $('title').text().trim() || $('h1').first().text().trim();
 
-  // --- New Robust Content Extraction Logic ---
-
-  let mainContentElement: cheerio.Cheerio<Element> | null = null;
-
-  // 1. Try a series of common selectors
-  const commonSelectors = ['article', 'main', '[role="main"]', '.article-body', '.story-content', '#main-content', '#content', '.post-content'];
-
-  for (const selector of commonSelectors) {
-    const element = $(selector).first() as cheerio.Cheerio<Element>;
-    if (element.length > 0 && element.find('p').length > 0) {
-      mainContentElement = element;
-      break;
-    }
-  }
-
-  // 2. If no selector worked, find the element with the most paragraphs
-  if (!mainContentElement) {
-    let maxParagraphs = 0;
-    let bestElement: cheerio.Cheerio<Element> | null = null;
-
-    $('div, section').each((i, el) => {
-      const element = $(el);
-      const paragraphCount = element.find('p').length;
-      if (paragraphCount > maxParagraphs) {
-        maxParagraphs = paragraphCount;
-        bestElement = element;
-      }
-    });
-
-    if (bestElement) {
-      mainContentElement = bestElement;
-    }
-  }
-
-  // 3. Extract content from the determined element
-  let content = '';
-  if (mainContentElement) {
-    content = mainContentElement
-      .find('p')
-      .map((i, el) => $(el).text().trim())
-      .get()
-      .filter((text) => text.length > 20) // Filter out short, non-content paragraphs
-      .join('\n\n');
-  }
-
-  if (!content) {
-    console.warn(`Could not extract significant content from ${articleUrl}.`);
-    return { title, content: '', imageUrl };
-  }
-
-  return { title, content, imageUrl };
+  return { title, imageUrl };
 }

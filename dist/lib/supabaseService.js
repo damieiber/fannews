@@ -1,14 +1,22 @@
-import { createClient } from '@supabase/supabase-js';
-import { v4 as uuidv4 } from 'uuid';
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.purgeOldArticles = exports.reactivateSource = exports.getQuarantinedSources = exports.handleSourceFailure = exports.handleSourceSuccess = exports.getActiveSources = exports.supabase = void 0;
+exports.getOrCreateTeamId = getOrCreateTeamId;
+exports.saveThemedArticle = saveThemedArticle;
+exports.getThemedArticleWithOriginals = getThemedArticleWithOriginals;
+exports.findSimilarTheme = findSimilarTheme;
+exports.addArticlesToTheme = addArticlesToTheme;
+const supabase_js_1 = require("@supabase/supabase-js");
+const uuid_1 = require("uuid");
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 if (!supabaseUrl || !supabaseAnonKey) {
     console.error('Supabase URL or Anon Key is not set.');
 }
-export const supabase = createClient(supabaseUrl, supabaseAnonKey); // Non-null assertion as we check above
-export async function getOrCreateTeamId(teamKey) {
+exports.supabase = (0, supabase_js_1.createClient)(supabaseUrl, supabaseAnonKey); // Non-null assertion as we check above
+async function getOrCreateTeamId(teamKey) {
     // First, try to get the team_id
-    const { data: team, error: selectError } = await supabase
+    const { data: team, error: selectError } = await exports.supabase
         .from('teams')
         .select('id')
         .eq('key', teamKey)
@@ -21,9 +29,9 @@ export async function getOrCreateTeamId(teamKey) {
         throw selectError;
     }
     // If team not found, create it.
-    const { data: newTeam, error: insertError } = await supabase
+    const { data: newTeam, error: insertError } = await exports.supabase
         .from('teams')
-        .insert({ id: uuidv4(), key: teamKey })
+        .insert({ id: (0, uuid_1.v4)(), key: teamKey })
         .select('id')
         .single();
     if (insertError) {
@@ -32,53 +40,62 @@ export async function getOrCreateTeamId(teamKey) {
     }
     return newTeam.id;
 }
-export async function saveThemedArticle(title, summary, // full summary
+async function saveThemedArticle(title, summary, // full summary
 shortSummary, teamId, originalArticles, embedding, imageUrl) {
-    console.log(`Saving themed article to database: "${title}"`);
-    // Step 1: Insert the main themed article
-    const { data: themedArticle, error: themedArticleError } = await supabase
+    console.log(`Attempting to save themed article: "${title}" for team: ${teamId}`);
+    // Step 1: Check if a themed article with the same title and team_id already exists
+    const { data: existingThemedArticle } = await exports.supabase
         .from('themed_articles')
-        .insert({
-        title,
-        summary, // full summary
-        short_summary: shortSummary,
-        team_id: teamId,
-        published_at: new Date().toISOString(),
-        embedding: embedding, // Save the embedding vector
-        image_url: imageUrl,
-    })
         .select('id')
+        .eq('title', title)
+        .eq('team_id', teamId)
         .single();
-    if (themedArticleError) {
-        console.error('Error saving themed article:', themedArticleError);
-        throw themedArticleError;
+    let themedArticleId;
+    if (existingThemedArticle) {
+        themedArticleId = existingThemedArticle.id;
+        console.log(`Themed article "${title}" already exists with ID: ${themedArticleId}. Adding new original links.`);
+        // If it exists, we should update its summary/short_summary/image_url if they are different
+        // For now, we'll just add new original links.
+        await exports.supabase
+            .from('themed_articles')
+            .update({
+            summary,
+            short_summary: shortSummary,
+            embedding,
+            image_url: imageUrl,
+            updated_at: new Date().toISOString(),
+        })
+            .eq('id', themedArticleId);
     }
-    const themedArticleId = themedArticle.id;
-    console.log(`Themed article saved with ID: ${themedArticleId}`);
-    // Step 2: Prepare the links to the original articles
-    const linksToInsert = originalArticles.map(article => ({
-        themed_article_id: themedArticleId,
-        url: article.url,
-        source_name: article.source_name,
-        title: article.title,
-    }));
-    // Step 3: Insert all the original article links
-    const { error: linksError } = await supabase
-        .from('original_article_links')
-        .insert(linksToInsert);
-    if (linksError) {
-        // If this fails, we have an orphaned themed_article.
-        // For a more robust system, this should be a transaction or an RPC call.
-        console.error('Error saving original article links:', linksError);
-        // We might want to delete the orphaned themed_article here as a cleanup step.
-        // await supabase.from('themed_articles').delete().eq('id', themedArticleId);
-        throw linksError;
+    else {
+        // If it doesn't exist, insert a new themed article
+        const { data: newThemedArticle, error: insertError } = await exports.supabase
+            .from('themed_articles')
+            .insert({
+            title,
+            summary, // full summary
+            short_summary: shortSummary,
+            team_id: teamId,
+            published_at: new Date().toISOString(),
+            embedding: embedding, // Save the embedding vector
+            image_url: imageUrl,
+        })
+            .select('id')
+            .single();
+        if (insertError) {
+            console.error('Error saving new themed article:', insertError);
+            throw insertError;
+        }
+        themedArticleId = newThemedArticle.id;
+        console.log(`New themed article saved with ID: ${themedArticleId}`);
     }
-    console.log(`Successfully saved ${linksToInsert.length} original article links for "${title}".`);
+    // Step 2: Add the original articles to the themed article (either new or existing)
+    await addArticlesToTheme(themedArticleId, originalArticles);
+    console.log(`Successfully processed themed article "${title}" and its original links.`);
 }
-export async function getThemedArticleWithOriginals(id) {
+async function getThemedArticleWithOriginals(id) {
     console.log(`Fetching themed article with ID: ${id}`);
-    const { data: themedArticle, error: themedArticleError } = await supabase
+    const { data: themedArticle, error: themedArticleError } = await exports.supabase
         .from('themed_articles')
         .select('*')
         .eq('id', id)
@@ -94,7 +111,7 @@ export async function getThemedArticleWithOriginals(id) {
         return null;
     }
     console.log(`Found themed article: "${themedArticle.title}". Now fetching original links.`);
-    const { data: originalLinks, error: linksError } = await supabase
+    const { data: originalLinks, error: linksError } = await exports.supabase
         .from('original_article_links')
         .select('*')
         .eq('themed_article_id', themedArticle.id);
@@ -109,8 +126,8 @@ export async function getThemedArticleWithOriginals(id) {
         original_article_links: originalLinks || [],
     };
 }
-export async function findSimilarTheme(embedding, teamId, similarityThreshold = 0.9) {
-    const { data, error } = await supabase.rpc('find_similar_theme', {
+async function findSimilarTheme(embedding, teamId, similarityThreshold = 0.9) {
+    const { data, error } = await exports.supabase.rpc('find_similar_theme', {
         query_embedding: embedding,
         p_team_id: teamId,
         similarity_threshold: similarityThreshold,
@@ -121,9 +138,9 @@ export async function findSimilarTheme(embedding, teamId, similarityThreshold = 
     }
     return data && data.length > 0 ? data[0] : null;
 }
-export async function addArticlesToTheme(themeId, originalArticles) {
+async function addArticlesToTheme(themeId, originalArticles) {
     // 1. Get URLs that already exist for this theme
-    const { data: existingLinks, error: fetchError } = await supabase
+    const { data: existingLinks, error: fetchError } = await exports.supabase
         .from('original_article_links')
         .select('url')
         .eq('themed_article_id', themeId);
@@ -144,8 +161,9 @@ export async function addArticlesToTheme(themeId, originalArticles) {
         url: article.url,
         source_name: article.source_name,
         title: article.title,
+        raw_content: article.raw_content,
     }));
-    const { error } = await supabase.from('original_article_links').insert(linksToInsert);
+    const { error } = await exports.supabase.from('original_article_links').insert(linksToInsert);
     if (error) {
         console.error(`Error adding articles to theme ${themeId}:`, error);
         throw error;
@@ -154,8 +172,8 @@ export async function addArticlesToTheme(themeId, originalArticles) {
 /**
  * Fetches all sources that are currently marked as 'active'.
  */
-export const getActiveSources = async () => {
-    const { data, error } = await supabase
+const getActiveSources = async () => {
+    const { data, error } = await exports.supabase
         .from('sources')
         .select('*') // Select all source fields, avoid the fragile join for now
         .eq('status', 'active');
@@ -168,12 +186,13 @@ export const getActiveSources = async () => {
     // For now, we cast it, but a proper transformation might be needed.
     return data;
 };
+exports.getActiveSources = getActiveSources;
 /**
  * Resets the consecutive failure count for a source upon successful processing.
  * @param sourceId The ID of the source to update.
  */
-export const handleSourceSuccess = async (sourceId) => {
-    const { error } = await supabase
+const handleSourceSuccess = async (sourceId) => {
+    const { error } = await exports.supabase
         .from('sources')
         .update({ consecutive_failures: 0 })
         .eq('id', sourceId);
@@ -182,11 +201,12 @@ export const handleSourceSuccess = async (sourceId) => {
         // We don't throw here to avoid stopping the entire ingestion process
     }
 };
+exports.handleSourceSuccess = handleSourceSuccess;
 /**
  * Increments the failure count for a source and quarantines it if the threshold is met.
  * @param source The source object that failed.
  */
-export const handleSourceFailure = async (source) => {
+const handleSourceFailure = async (source) => {
     const newFailureCount = (source.consecutive_failures || 0) + 1;
     const updateData = {
         consecutive_failures: newFailureCount,
@@ -196,7 +216,7 @@ export const handleSourceFailure = async (source) => {
         updateData.status = 'quarantined';
         console.warn(`Source ${source.name} has been quarantined after ${newFailureCount} consecutive failures.`);
     }
-    const { error } = await supabase
+    const { error } = await exports.supabase
         .from('sources')
         .update(updateData)
         .eq('id', source.id);
@@ -205,11 +225,12 @@ export const handleSourceFailure = async (source) => {
         // We don't throw here to avoid stopping the entire ingestion process
     }
 };
+exports.handleSourceFailure = handleSourceFailure;
 /**
  * Fetches all sources that are currently marked as 'quarantined'.
  */
-export const getQuarantinedSources = async () => {
-    const { data, error } = await supabase
+const getQuarantinedSources = async () => {
+    const { data, error } = await exports.supabase
         .from('sources')
         .select('*')
         .eq('status', 'quarantined');
@@ -219,12 +240,13 @@ export const getQuarantinedSources = async () => {
     }
     return data;
 };
+exports.getQuarantinedSources = getQuarantinedSources;
 /**
  * Reactivates a quarantined source by setting its status to 'active' and resetting its failure count.
  * @param sourceId The ID of the source to reactivate.
  */
-export const reactivateSource = async (sourceId) => {
-    const { error } = await supabase
+const reactivateSource = async (sourceId) => {
+    const { error } = await exports.supabase
         .from('sources')
         .update({ status: 'active', consecutive_failures: 0 })
         .eq('id', sourceId);
@@ -233,16 +255,17 @@ export const reactivateSource = async (sourceId) => {
         throw error;
     }
 };
+exports.reactivateSource = reactivateSource;
 /**
  * Deletes themed articles and their associated links older than a specified number of days.
  * @param daysOld The age in days to be considered old.
  * @returns The result of the delete operation.
  */
-export const purgeOldArticles = async (daysOld) => {
+const purgeOldArticles = async (daysOld) => {
     console.log(`🗑️ Starting purge of articles older than ${daysOld} days...`);
     const cutoffDate = new Date();
     cutoffDate.setDate(cutoffDate.getDate() - daysOld);
-    const { error, count } = await supabase
+    const { error, count } = await exports.supabase
         .from('themed_articles')
         .delete({ count: 'exact' }) // Request the count of deleted rows
         .lt('published_at', cutoffDate.toISOString());
@@ -254,3 +277,4 @@ export const purgeOldArticles = async (daysOld) => {
     console.log(`✅ Purge complete. Count of deleted rows: ${count}`);
     return { count };
 };
+exports.purgeOldArticles = purgeOldArticles;

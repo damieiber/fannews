@@ -1,3 +1,17 @@
+## Module Resolution Issue
+
+There is a recurring issue in this project regarding module resolution. The Next.js application and the TypeScript scripts (in the `scripts/` directory) have conflicting requirements for module imports.
+
+- The Next.js application expects extension-less imports (e.g., `import { myFunction } from './myFile'`).
+- The TypeScript compiler (`tsc`), when configured with modern module systems like `NodeNext`, requires file extensions in relative imports (e.g., `import { myFunction } from './myFile.js'`).
+
+To resolve this, the project has been configured to use CommonJS modules, which allows for extension-less imports in both the Next.js app and the scripts. This is achieved by:
+
+1.  Removing `"type": "module"` from `package.json`.
+2.  Setting `"module": "CommonJS"` and `"moduleResolution": "node"` in the `tsconfig.scripts.json` file.
+3.  Ensuring all relative imports in the `lib/` and `scripts/` directories are extension-less.
+
+This is the Gemini CLI. We are setting up the context for our chat.
 # Project Documentation
 
 This document provides an overview of the FanNews project structure and key components.
@@ -56,7 +70,7 @@ This directory contains utility functions, services, and configurations.
 *   `sanitize.ts`: Utility for sanitizing content.
 *   `scrapingService.ts`: Service for fetching and parsing HTML content. **Updated**: Import paths for local modules (`aiService`) have been corrected. Type annotations for Cheerio elements (`cheerio.Cheerio<any>` replaced with `cheerio.Cheerio<Element>` and `import { Element } from 'domhandler';`) have been updated for better type safety.
 *   `sources.ts`: Defines news sources.
-*   `supabaseService.ts`: Service for interacting with Supabase. **Updated**: `saveThemedArticle` now saves both short and full summaries. Added `getThemedArticleWithOriginals` for the detail page. The `saveThemedArticle` function has been significantly refactored. It now checks for existing themed articles (by title and team ID) before insertion. If an article already exists, it updates its details (summary, image, embedding, updated timestamp) and adds any new original links to it. If no existing article is found, a new one is created. This prevents duplicate themed articles and ensures new links are associated with existing themes. The unused `fetchError` variable was removed.
+*   `supabaseService.ts`: Service for interacting with Supabase. **Updated**: `saveThemedArticle` now saves both short and full summaries. Added `getThemedArticleWithOriginals` for the detail page. The `saveThemedArticle` function has been significantly refactored. It now checks for existing themed articles (by title and team ID) before insertion. If an article already exists, it updates its details (summary, image, embedding, updated timestamp) and adds any new original links to it. If no existing article is found, a new one is created. This prevents duplicate themed articles and ensures new links are associated with existing themes. The unused `fetchError` variable was removed. The `OriginalArticleLink` interface has been updated to include `rawContent`, and the `saveThemedArticle` and `addArticlesToTheme` functions now store this `rawContent` in the database.
 *   `types.ts`: TypeScript type definitions. **Updated** to include `shortSummary` in the `GroupedNewsItem` type.
 *   `utils.ts`: General utility functions.
 *   **Removed**: `htmlProcessor.ts`, `mockFeed.ts`.
@@ -67,7 +81,7 @@ This directory serves static assets.
 
 ### `scripts/`
 Contains various scripts for development and data processing.
-*   `cluster-and-ingest.ts`: Main orchestrator script for the ingestion workflow. **Updated** to handle the new two-summary structure from the AI service.
+*   `cluster-and-ingest.ts`: Main orchestrator script for the ingestion workflow. **Updated** to handle the new two-summary structure from the AI service. It now also passes the `rawContent` of original articles to `supabaseService.ts` for storage.
 *   **Removed**: `recover-sources.ts` and other temporary test scripts.
 
 ### `supabase/`
@@ -75,6 +89,7 @@ Contains files related to Supabase integration.
 *   `migrations/`: Contains database migration files.
     *   **Added**: `20250929100007_add_short_summary_to_articles.sql`.
     *   **Added**: `20250929100014_add_unique_constraint_to_themed_articles.sql` (Adds a unique constraint on `(title, team_id)` to the `themed_articles` table to prevent duplicate themed articles.)
+    *   **Added**: `20250929100015_add_raw_content_to_original_article_links.sql` (Adds a `raw_content` TEXT column to the `original_article_links` table to store the full text of each original article.)
 
 ## Database Schema
 
@@ -94,6 +109,7 @@ The database schema has been significantly updated.
     *   `url` (TEXT)
     *   `source_name` (TEXT)
     *   `title` (TEXT)
+    *   **`raw_content` (TEXT, new column for the full text of the original article)**
 
 ## AI-Driven Ingestion Workflow
 
@@ -103,8 +119,8 @@ The ingestion process is orchestrated by `scripts/cluster-and-ingest.ts`.
 2.  **Team-Centric Processing**: Iterates through each team.
 3.  **Scrape & Validate**: Scrapes all potential article links from each source. After fetching the content of each link, it uses an improved AI prompt (which now includes the article's content) to filter for articles that are truly relevant to the team.
 4.  **AI Clustering**: Groups validated articles using a strict thematic prompt.
-5.  **AI Summarization**: **Updated** - For each theme, the AI now generates a JSON object containing both a `shortSummary` (for previews) and a `fullSummary` (for detail pages).
-6.  **Save to Database**: **Updated** - The script saves the themed article, including both the short and full summaries, to the `themed_articles` table.
+5.  **AI Summarization**: **Updated** - For each theme, the AI now generates a JSON object with both a `shortSummary` (for previews) and a `fullSummary` (for detail pages).
+6.  **Save to Database**: **Updated** - The script saves the themed article, including both the short and full summaries, to the `themed_articles` table. It also now stores the `raw_content` of each original article in the `original_article_links` table.
 7.  **Robust Error Handling**: The process includes `try/catch` blocks and an automatic retry mechanism for the AI service calls.
 
 ## Vercel Cron Jobs

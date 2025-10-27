@@ -1,4 +1,8 @@
-export const commonSources = [
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.commonSources = void 0;
+exports.getSourceById = getSourceById;
+exports.commonSources = [
     { id: 'lpm', name: 'La Página Millonaria' },
     { id: 'tyc', name: 'TyCSports' },
     { id: 'ole', name: 'Olé' },
@@ -10,6 +14,6 @@ export const commonSources = [
     { id: 'canchallena', name: 'Cancha Llena' },
     { id: 'riverplateoficial', name: 'River Plate Oficial' },
 ];
-export function getSourceById(id) {
-    return commonSources.find(source => source.id === id);
+function getSourceById(id) {
+    return exports.commonSources.find(source => source.id === id);
 }

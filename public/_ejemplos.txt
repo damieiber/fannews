@@ -1,13 +1,338 @@
-[{
-	"resource": "/c:/Users/damie/DamiEiber/Laburo/FanNews/fanNews/lib/scrapingService.ts",
-	"owner": "typescript",
-	"code": "2322",
-	"severity": 8,
-	"message": "Type 'Cheerio<AnyNode>' is not assignable to type 'Cheerio<Element>'.\n  Type 'AnyNode' is not assignable to type 'Element'.\n    Type 'Document' is missing the following properties from type 'Element': name, attribs, tagName, attributes",
-	"source": "ts",
-	"startLineNumber": 108,
-	"startColumn": 7,
-	"endLineNumber": 108,
-	"endColumn": 25,
-	"origin": "extHost1"
-}]
+🚀 Starting the TEAM-CENTRIC ingestion and clustering process via API...
+1️⃣ Fetching active news sources...
+ POST /api/ingest 200 in 363ms
+Found 7 active sources.
+Found sources for 1 team(s).
+
+
+🔥🔥🔥 Processing TEAM: River Plate (ID: f47ac10b-58cc-4372-a567-0e02b2c3d479) 🔥🔥🔥
+
+--- Processing source: Infobae - River Plate ---
+AI-driven link extraction from source: https://www.infobae.com/deportes/futbol/river-plate/
+AI identified 16 relevant links.
+  AI identified 16 relevant links from source.
+Scraping content from article: https://www.infobae.com/peru/deportes/2025/10/26/alianza-lima-vs-river-plate-en-vivo-hoy-canal-america-television-noche-blanquiazul-2025-resumen-resultado/
+Extracted content length for https://www.infobae.com/peru/deportes/2025/10/26/alianza-lima-vs-river-plate-en-vivo-hoy-canal-america-television-noche-blanquiazul-2025-resumen-resultado/: 37068
+Scraping content from article: https://www.infobae.com/colombia/deportes/2025/10/25/juan-fernando-quintero-tuvo-tensa-discusion-con-marcelo-gallardo-en-la-eliminacion-de-river-plate-en-la-copa-argentina/
+Extracted content length for https://www.infobae.com/colombia/deportes/2025/10/25/juan-fernando-quintero-tuvo-tensa-discusion-con-marcelo-gallardo-en-la-eliminacion-de-river-plate-en-la-copa-argentina/: 15943
+Scraping content from article: https://www.infobae.com/deportes/2025/10/25/la-furia-de-los-fanaticos-de-river-en-cordoba-tras-la-eliminacion-de-la-copa-argentina-el-ciclo-de-gallardo-esta-terminado/
+Extracted content length for https://www.infobae.com/deportes/2025/10/25/la-furia-de-los-fanaticos-de-river-en-cordoba-tras-la-eliminacion-de-la-copa-argentina-el-ciclo-de-gallardo-esta-terminado/: 17495
+Scraping content from article: https://www.infobae.com/colombia/deportes/2025/10/25/sebastian-villa-fue-el-protagonista-en-la-clasificacion-de-independiente-rivadavia-a-la-final-de-la-copa-argentina-tras-eliminar-a-
+
+
+
+
+
+
+
+
+
+
+
+
+                                                                                                                                                                                                                      -river/
+Extracted content length for https://www.infobae.com/colombia/deportes/2025/10/25/sebastian-villa-fue-el-protagonista-en-la-clasificacion-de-independiente-rivadavia-a-la-final-de-la-copa-argentina-tras-eliminar-a-river/: 16890
+Scraping content from article: https://www.infobae.com/deportes/2025/10/25/la-discusion-entre-juanfer-quintero-y-marcelo-gallardo-en-medio-del-partido-entre-river-plate-e-independiente-rivadavia/
+Extracted content length for https://www.infobae.com/deportes/2025/10/25/la-discusion-entre-juanfer-quintero-y-marcelo-gallardo-en-medio-del-partido-entre-river-plate-e-independiente-rivadavia/: 12501
+Scraping content from article: https://www.infobae.com/deportes/2025/10/25/el-segundo-ciclo-de-gallardo-en-river-plate-una-pesadilla-otra-eliminacion-millones-en-refuerzos-que-no-rinden-y-las-criticas-que-crecen/
+Extracted content length for https://www.infobae.com/deportes/2025/10/25/el-segundo-ciclo-de-gallardo-en-river-plate-una-pesadilla-otra-eliminacion-millones-en-refuerzos-que-no-rinden-y-las-criticas-que-crecen/: 27433
+Scraping content from article: https://www.infobae.com/deportes/2025/10/25/los-penales-que-erraron-borja-y-galoppo-en-la-tanda-que-dejo-a-river-plate-afuera-de-la-copa-argentina/
+Extracted content length for https://www.infobae.com/deportes/2025/10/25/los-penales-que-erraron-borja-y-galoppo-en-la-tanda-que-dejo-a-river-plate-afuera-de-la-copa-argentina/: 14856
+Scraping content from article: https://www.infobae.com/deportes/2025/10/25/gallardo-tuvo-una-dura-reflexion-tras-la-eliminacion-de-river-y-aviso-a-fin-de-ano-haremos-un-analisis-para-ver-como-seguimos/
+Extracted content length for https://www.infobae.com/deportes/2025/10/25/gallardo-tuvo-una-dura-reflexion-tras-la-eliminacion-de-river-y-aviso-a-fin-de-ano-haremos-un-analisis-para-ver-como-seguimos/: 12652
+Scraping content from article: https://www.infobae.com/deportes/2025/10/23/river-plate-supero-a-boca-juniors-y-se-subio-al-podio-de-las-mejores-inferiores-del-mundo-los-tres-clubes-argentinos-en-el-top-ten/
+Extracted content length for https://www.infobae.com/deportes/2025/10/23/river-plate-supero-a-boca-juniors-y-se-subio-al-podio-de-las-mejores-inferiores-del-mundo-los-tres-clubes-argentinos-en-el-top-ten/: 13721
+Scraping content from article: https://www.infobae.com/deportes/2025/10/23/river-plate-y-la-facultad-de-ciencias-economicas-de-la-uba-lanzaron-una-diplomatura-de-management-deportivo/
+Extracted content length for https://www.infobae.com/deportes/2025/10/23/river-plate-y-la-facultad-de-ciencias-economicas-de-la-uba-lanzaron-una-diplomatura-de-management-deportivo/: 12359
+Scraping content from article: https://www.infobae.com/deportes/2025/10/23/los-refuerzos-de-gallardo-y-berti-para-la-semis-de-copa-argentina-las-probables-formaciones-de-river-e-independiente-rivadavia/
+Extracted content length for https://www.infobae.com/deportes/2025/10/23/los-refuerzos-de-gallardo-y-berti-para-la-semis-de-copa-argentina-las-probables-formaciones-de-river-e-independiente-rivadavia/: 17254
+Scraping content from article: https://www.infobae.com/deportes/2025/10/20/nueva-velada-del-river-boxing-team-en-el-microestadio/
+Extracted content length for https://www.infobae.com/deportes/2025/10/20/nueva-velada-del-river-boxing-team-en-el-microestadio/: 9554
+Scraping content from article: https://www.infobae.com/colombia/deportes/2025/10/19/la-rabieta-de-juan-fernando-quintero-tras-ser-sustituido-en-la-victoria-de-river-plate-insulto-y-golpe-al-banco-de-suplentes/
+Extracted content length for https://www.infobae.com/colombia/deportes/2025/10/19/la-rabieta-de-juan-fernando-quintero-tras-ser-sustituido-en-la-victoria-de-river-plate-insulto-y-golpe-al-banco-de-suplentes/: 13911
+Scraping content from article: https://www.infobae.com/deportes/2025/10/19/marcelo-gallardo-suspendio-la-conferencia-de-prensa-tras-la-victoria-de-river-plate-contra-talleres-en-cordoba/
+Extracted content length for https://www.infobae.com/deportes/2025/10/19/marcelo-gallardo-suspendio-la-conferencia-de-prensa-tras-la-victoria-de-river-plate-contra-talleres-en-cordoba/: 11215
+Scraping content from article: https://www.infobae.com/deportes/2025/10/18/continua-la-fecha-13-asi-estan-las-posiciones-del-torneo-clausura-la-tabla-anual-con-la-clasificacion-a-las-copas-y-el-descenso/
+Extracted content length for https://www.infobae.com/deportes/2025/10/18/continua-la-fecha-13-asi-estan-las-posiciones-del-torneo-clausura-la-tabla-anual-con-la-clasificacion-a-las-copas-y-el-descenso/: 12417
+Scraping content from article: https://www.infobae.com/deportes/2025/10/18/river-plate-buscara-cortar-su-mala-racha-en-su-choque-ante-el-talleres-de-carlos-tevez-hora-tv-y-formaciones/
+Extracted content length for https://www.infobae.com/deportes/2025/10/18/river-plate-buscara-cortar-su-mala-racha-en-su-choque-ante-el-talleres-de-carlos-tevez-hora-tv-y-formaciones/: 49873
+  Successfully processed source Infobae - River Plate.
+
+--- Processing source: Olé - River Plate ---
+AI-driven link extraction from source: https://www.ole.com.ar/river-plate
+AI identified 21 relevant links.
+  AI identified 21 relevant links from source.
+Scraping content from article: https://www.ole.com.ar/river-plate/gallardo-river-plate-libertadores-copa-argentina_0_CMJ3i71iTq.html
+Extracted content length for https://www.ole.com.ar/river-plate/gallardo-river-plate-libertadores-copa-argentina_0_CMJ3i71iTq.html: 15478
+Scraping content from article: https://www.ole.com.ar/river-plate/river-subiabre-refuerzo-seleccion-sub-20_0_pEdAbi1puA.html
+Extracted content length for https://www.ole.com.ar/river-plate/river-subiabre-refuerzo-seleccion-sub-20_0_pEdAbi1puA.html: 7140
+Scraping content from article: https://www.ole.com.ar/river-plate/river-gallardo-apoyo-mora-copa-argentina_0_E3L3I0Hnld.html
+Extracted content length for https://www.ole.com.ar/river-plate/river-gallardo-apoyo-mora-copa-argentina_0_E3L3I0Hnld.html: 4140
+Scraping content from article: https://www.ole.com.ar/river-plate/river-gimnasia-clausura_0_oBkYdJojvG.html
+Extracted content length for https://www.ole.com.ar/river-plate/river-gimnasia-clausura_0_oBkYdJojvG.html: 5840
+Scraping content from article: https://www.ole.com.ar/river-plate/river-salas-gallardo-refuerzo_0_m1ICHK9o9G.html
+Extracted content length for https://www.ole.com.ar/river-plate/river-salas-gallardo-refuerzo_0_m1ICHK9o9G.html: 7333
+Scraping content from article: https://www.ole.com.ar/river-plate/river-gallardo-castano-borja-galoppo-borja-paulo-diaz-colidio-galarza-fonda_0_LmbVqe9wxz.html
+Extracted content length for https://www.ole.com.ar/river-plate/river-gallardo-castano-borja-galoppo-borja-paulo-diaz-colidio-galarza-fonda_0_LmbVqe9wxz.html: 7512
+Scraping content from article: https://www.ole.com.ar/opinion/gallardo-solo-derrota-dt-river-cordoba-galoppo-demichelis_0_RJbXeX11nV.html
+Extracted content length for https://www.ole.com.ar/opinion/gallardo-solo-derrota-dt-river-cordoba-galoppo-demichelis_0_RJbXeX11nV.html: 4701
+Scraping content from article: https://www.ole.com.ar/river-plate/gallardo-river-clausura-libertadores-crisis-gallardo-nunez-temporada_0_9rh7p2SbIb.html
+Extracted content length for https://www.ole.com.ar/river-plate/gallardo-river-clausura-libertadores-crisis-gallardo-nunez-temporada_0_9rh7p2SbIb.html: 10153
+Scraping content from article: https://www.ole.com.ar/river-plate/gallardo-river-construccion-eliminado-copa-argentina-jugadores_0_iBwqhbXHFb.html
+Extracted content length for https://www.ole.com.ar/river-plate/gallardo-river-construccion-eliminado-copa-argentina-jugadores_0_iBwqhbXHFb.html: 8038
+Scraping content from article: https://www.ole.com.ar/independiente-rivadavia/independiente-rivadavia-ezequiel-centurion_0_i7gS7kNmdR.html
+Extracted content length for https://www.ole.com.ar/independiente-rivadavia/independiente-rivadavia-ezequiel-centurion_0_i7gS7kNmdR.html: 6238
+Scraping content from article: https://www.ole.com.ar/rosario-central/holan-video-pinola-patada-benitez-rosario-puntero_0_ZUdGZ42yLg.html
+Extracted content length for https://www.ole.com.ar/rosario-central/holan-video-pinola-patada-benitez-rosario-puntero_0_ZUdGZ42yLg.html: 7754
+Scraping content from article: https://www.ole.com.ar/river-plate/river-plate-sebastian-driussi-superclasico-lesion_0_Am1XEaoJIF.html
+Extracted content length for https://www.ole.com.ar/river-plate/river-plate-sebastian-driussi-superclasico-lesion_0_Am1XEaoJIF.html: 7469
+Scraping content from article: https://www.ole.com.ar/river-plate/river-eliminacion-preguntas-respuestas-gallardo_0_5656rGPt8u.html
+Extracted content length for https://www.ole.com.ar/river-plate/river-eliminacion-preguntas-respuestas-gallardo_0_5656rGPt8u.html: 14285
+Scraping content from article: https://www.ole.com.ar/river-plate/river-plate-gallardo-eliminaciones-2025_0_tFA7dbDmCU.html
+Extracted content length for https://www.ole.com.ar/river-plate/river-plate-gallardo-eliminaciones-2025_0_tFA7dbDmCU.html: 7007
+Scraping content from article: https://www.ole.com.ar/river-plate/video-marcelo-gallardo-jorge-brito-saludo-abrazo-eliminacion-copa-argentina-independiente-rivadavia_0_7TKWinHYzS.html
+Extracted content length for https://www.ole.com.ar/river-plate/video-marcelo-gallardo-jorge-brito-saludo-abrazo-eliminacion-copa-argentina-independiente-rivadavia_0_7TKWinHYzS.html: 4755
+Scraping content from article: https://www.ole.com.ar/river-plate/river-plate-salida-plantel-hotel-cordoba-copa-argentina_0_1nsAAFQJwv.html
+Extracted content length for https://www.ole.com.ar/river-plate/river-plate-salida-plantel-hotel-cordoba-copa-argentina_0_1nsAAFQJwv.html: 6363
+Scraping content from article: https://www.ole.com.ar/futbol-primera/programacion-dia-hora-fecha-14-liga-profesional-futbol-torneo-clausura-2025-juegan-partidos_0_ot3N6FGOuE.html
+Extracted content length for https://www.ole.com.ar/futbol-primera/programacion-dia-hora-fecha-14-liga-profesional-futbol-torneo-clausura-2025-juegan-partidos_0_ot3N6FGOuE.html: 7580
+Scraping content from article: https://www.ole.com.ar/independiente-rivadavia/independiente-rivadavia-kempes-tierra-prometida-river-almirante-brown-copa-argentina-ascenso_0_R5ju0KxNbK.html
+Extracted content length for https://www.ole.com.ar/independiente-rivadavia/independiente-rivadavia-kempes-tierra-prometida-river-almirante-brown-copa-argentina-ascenso_0_R5ju0KxNbK.html: 7869
+Scraping content from article: https://www.ole.com.ar/independiente-rivadavia/video-pelicula-sebastian-villa-independiente-rivadavia-eliminacion-copa-argentina-river-penal_0_dYgOmPuqDP.html
+Extracted content length for https://www.ole.com.ar/independiente-rivadavia/video-pelicula-sebastian-villa-independiente-rivadavia-eliminacion-copa-argentina-river-penal_0_dYgOmPuqDP.html: 5751
+Scraping content from article: https://www.ole.com.ar/river-plate/river-plate-cruce-galoppo-hincha-penal-banfield_0_MwpfbNZU29.html
+Extracted content length for https://www.ole.com.ar/river-plate/river-plate-cruce-galoppo-hincha-penal-banfield_0_MwpfbNZU29.html: 4769
+Scraping content from article: https://www.ole.com.ar/independiente-rivadavia/independiente-rivadavia-festejos-river-plate-copa-argentina-eliminacion-final-repercusiones-vila-centurion_0_XXpXW4jRa7.html
+Extracted content length for https://www.ole.com.ar/independiente-rivadavia/independiente-rivadavia-festejos-river-plate-copa-argentina-eliminacion-final-repercusiones-vila-centurion_0_XXpXW4jRa7.html: 8410
+  Successfully processed source Olé - River Plate.
+
+--- Processing source: La Pagina Millonaria - River Plate ---
+AI-driven link extraction from source: https://lapaginamillonaria.com/ultimas-noticias
+Detailed error: Error: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit.
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 250
+Please retry in 51.92106602s. [{"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerDayPerProjectPerModel-FreeTier","quotaDimensions":{"location":"global","model":"gemini-2.5-flash"},"quotaValue":"250"}]},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Learn more about Gemini API quotas","url":"https://ai.google.dev/gemini-api/docs/rate-limits"}]},{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"51s"}]
+    at async generateContentWithGemini (lib\aiService.ts:70:22)
+    at async extractRelevantLinksFromHtml (lib\aiService.ts:220:21)
+    at async getLinksFromSource (lib\scrapingService.ts:44:27)
+    at async runIngestionProcess (app\api\ingest\route.ts:69:33)
+  68 |   for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
+  69 |     try {
+> 70 |       const result = await model.generateContent(prompt);
+     |                      ^
+  71 |       return result.response.text();
+  72 |     } catch (error: unknown) {
+  73 |       lastError = error; {
+  status: 429,
+  statusText: 'Too Many Requests',
+  errorDetails: [Array]
+}
+Error extracting relevant links from HTML: Error: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit.
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 250
+Please retry in 51.92106602s. [{"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerDayPerProjectPerModel-FreeTier","quotaDimensions":{"location":"global","model":"gemini-2.5-flash"},"quotaValue":"250"}]},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Learn more about Gemini API quotas","url":"https://ai.google.dev/gemini-api/docs/rate-limits"}]},{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"51s"}]
+    at async generateContentWithGemini (lib\aiService.ts:70:22)
+    at async extractRelevantLinksFromHtml (lib\aiService.ts:220:21)
+    at async getLinksFromSource (lib\scrapingService.ts:44:27)
+    at async runIngestionProcess (app\api\ingest\route.ts:69:33)
+  68 |   for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
+  69 |     try {
+> 70 |       const result = await model.generateContent(prompt);
+     |                      ^
+  71 |       return result.response.text();
+  72 |     } catch (error: unknown) {
+  73 |       lastError = error; {
+  status: 429,
+  statusText: 'Too Many Requests',
+  errorDetails: [Array]
+}
+AI identified 0 relevant links.
+  AI identified 0 relevant links from source.
+  Successfully processed source La Pagina Millonaria - River Plate.
+
+--- Processing source: Clarín - River Plate ---
+AI-driven link extraction from source: https://www.clarin.com/tema/river-plate.html
+Detailed error: Error: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit.
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 250
+Please retry in 50.858330086s. [{"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerDayPerProjectPerModel-FreeTier","quotaDimensions":{"location":"global","model":"gemini-2.5-flash"},"quotaValue":"250"}]},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Learn more about Gemini API quotas","url":"https://ai.google.dev/gemini-api/docs/rate-limits"}]},{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"50s"}]
+    at async generateContentWithGemini (lib\aiService.ts:70:22)
+    at async extractRelevantLinksFromHtml (lib\aiService.ts:220:21)
+    at async getLinksFromSource (lib\scrapingService.ts:44:27)
+    at async runIngestionProcess (app\api\ingest\route.ts:69:33)
+  68 |   for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
+  69 |     try {
+> 70 |       const result = await model.generateContent(prompt);
+     |                      ^
+  71 |       return result.response.text();
+  72 |     } catch (error: unknown) {
+  73 |       lastError = error; {
+  status: 429,
+  statusText: 'Too Many Requests',
+  errorDetails: [Array]
+}
+Error extracting relevant links from HTML: Error: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit.
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 250
+Please retry in 50.858330086s. [{"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerDayPerProjectPerModel-FreeTier","quotaDimensions":{"location":"global","model":"gemini-2.5-flash"},"quotaValue":"250"}]},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Learn more about Gemini API quotas","url":"https://ai.google.dev/gemini-api/docs/rate-limits"}]},{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"50s"}]
+    at async generateContentWithGemini (lib\aiService.ts:70:22)
+    at async extractRelevantLinksFromHtml (lib\aiService.ts:220:21)
+    at async getLinksFromSource (lib\scrapingService.ts:44:27)
+    at async runIngestionProcess (app\api\ingest\route.ts:69:33)
+  68 |   for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
+  69 |     try {
+> 70 |       const result = await model.generateContent(prompt);
+     |                      ^
+  71 |       return result.response.text();
+  72 |     } catch (error: unknown) {
+  73 |       lastError = error; {
+  status: 429,
+  statusText: 'Too Many Requests',
+  errorDetails: [Array]
+}
+AI identified 0 relevant links.
+  AI identified 0 relevant links from source.
+  Successfully processed source Clarín - River Plate.
+
+--- Processing source: Mdzol - River Plate ---
+AI-driven link extraction from source: https://www.mdzol.com/temas/river-plate-16.html
+AI identified 10 relevant links.
+  AI identified 10 relevant links from source.
+Scraping content from article: https://www.mdzol.com/deportes/el-fuerte-respaldo-un-multicampeon-river-gallardo-el-mal-presente-del-equipo-si-supimos-disfrutar-n1370688
+Extracted content length for https://www.mdzol.com/deportes/el-fuerte-respaldo-un-multicampeon-river-gallardo-el-mal-presente-del-equipo-si-supimos-disfrutar-n1370688: 13098
+Scraping content from article: https://www.mdzol.com/deportes/la-importante-noticia-que-recibio-river-relacionada-miguel-angel-borja-n1370387
+Extracted content length for https://www.mdzol.com/deportes/la-importante-noticia-que-recibio-river-relacionada-miguel-angel-borja-n1370387: 12787
+Scraping content from article: https://www.mdzol.com/deportes/otro-cachetazo-mas-gallardo-los-cinco-golpes-que-recibio-river-lo-que-va-del-2025-n1370005
+Extracted content length for https://www.mdzol.com/deportes/otro-cachetazo-mas-gallardo-los-cinco-golpes-que-recibio-river-lo-que-va-del-2025-n1370005: 14435
+Scraping content from article: https://www.mdzol.com/deportes/se-agotan-las-chances-que-necesita-river-clasificarse-la-copa-libertadores-2026-n1369952
+Extracted content length for https://www.mdzol.com/deportes/se-agotan-las-chances-que-necesita-river-clasificarse-la-copa-libertadores-2026-n1369952: 16693
+Scraping content from article: https://www.mdzol.com/deportes/el-insolito-enojo-gallardo-juanfer-quintero-su-remate-al-palo-que-se-dijeron-pleno-partido-n1369869
+Extracted content length for https://www.mdzol.com/deportes/el-insolito-enojo-gallardo-juanfer-quintero-su-remate-al-palo-que-se-dijeron-pleno-partido-n1369869: 13257
+Scraping content from article: https://www.mdzol.com/deportes/el-llamativo-gesto-jorge-brito-la-durisima-eliminacion-river-la-copa-argentina-respuesta-una-bomba-gallardo-n1369794
+Extracted content length for https://www.mdzol.com/deportes/el-llamativo-gesto-jorge-brito-la-durisima-eliminacion-river-la-copa-argentina-respuesta-una-bomba-gallardo-n1369794: 14583
+Scraping content from article: https://www.mdzol.com/deportes/la-polemica-frase-bomba-gallardo-la-eliminacion-river-la-copa-argentina-en-este-momento-mierdatendremosque-n1369731
+Extracted content length for https://www.mdzol.com/deportes/la-polemica-frase-bomba-gallardo-la-eliminacion-river-la-copa-argentina-en-este-momento-mierdatendremosque-n1369731: 14758
+Scraping content from article: https://www.mdzol.com/deportes/los-despiadados-memes-la-eliminacion-river-semis-la-copa-argentina-gallardo-apuntado-n1369711
+Extracted content length for https://www.mdzol.com/deportes/los-despiadados-memes-la-eliminacion-river-semis-la-copa-argentina-gallardo-apuntado-n1369711: 25121
+Scraping content from article: https://www.mdzol.com/deportes/otro-golpazo-river-jugo-mal-cayo-penales-independiente-rivadavia-y-chau-copa-argentina-n1369544
+Extracted content length for https://www.mdzol.com/deportes/otro-golpazo-river-jugo-mal-cayo-penales-independiente-rivadavia-y-chau-copa-argentina-n1369544: 21270
+Scraping content from article: https://www.mdzol.com/deportes/la-lepra-vencio-river-los-penales-y-es-finalista-la-copa-argentina-n1369640
+Extracted content length for https://www.mdzol.com/deportes/la-lepra-vencio-river-los-penales-y-es-finalista-la-copa-argentina-n1369640: 18134
+  Successfully processed source Mdzol - River Plate.
+
+--- Processing source: TN - River Plate ---
+AI-driven link extraction from source: https://tn.com.ar/tags/river-plate/
+Detailed error: Error: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit.
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 250
+Please retry in 18.393898996s. [{"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerDayPerProjectPerModel-FreeTier","quotaDimensions":{"location":"global","model":"gemini-2.5-flash"},"quotaValue":"250"}]},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Learn more about Gemini API quotas","url":"https://ai.google.dev/gemini-api/docs/rate-limits"}]},{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"18s"}]
+    at async generateContentWithGemini (lib\aiService.ts:70:22)
+    at async extractRelevantLinksFromHtml (lib\aiService.ts:220:21)
+    at async getLinksFromSource (lib\scrapingService.ts:44:27)
+    at async runIngestionProcess (app\api\ingest\route.ts:69:33)
+  68 |   for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
+  69 |     try {
+> 70 |       const result = await model.generateContent(prompt);
+     |                      ^
+  71 |       return result.response.text();
+  72 |     } catch (error: unknown) {
+  73 |       lastError = error; {
+  status: 429,
+  statusText: 'Too Many Requests',
+  errorDetails: [Array]
+}
+Error extracting relevant links from HTML: Error: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit.
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 250
+Please retry in 18.393898996s. [{"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerDayPerProjectPerModel-FreeTier","quotaDimensions":{"location":"global","model":"gemini-2.5-flash"},"quotaValue":"250"}]},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Learn more about Gemini API quotas","url":"https://ai.google.dev/gemini-api/docs/rate-limits"}]},{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"18s"}]
+    at async generateContentWithGemini (lib\aiService.ts:70:22)
+    at async extractRelevantLinksFromHtml (lib\aiService.ts:220:21)
+    at async getLinksFromSource (lib\scrapingService.ts:44:27)
+    at async runIngestionProcess (app\api\ingest\route.ts:69:33)
+  68 |   for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
+  69 |     try {
+> 70 |       const result = await model.generateContent(prompt);
+     |                      ^
+  71 |       return result.response.text();
+  72 |     } catch (error: unknown) {
+  73 |       lastError = error; {
+  status: 429,
+  statusText: 'Too Many Requests',
+  errorDetails: [Array]
+}
+AI identified 0 relevant links.
+  AI identified 0 relevant links from source.
+  Successfully processed source TN - River Plate.
+
+--- Processing source: La Nación - River Plate ---
+AI-driven link extraction from source: https://www.lanacion.com.ar/deportes/futbol/river-plate/
+Detailed error: Error: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit.
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 250
+Please retry in 15.702782541s. [{"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerDayPerProjectPerModel-FreeTier","quotaDimensions":{"location":"global","model":"gemini-2.5-flash"},"quotaValue":"250"}]},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Learn more about Gemini API quotas","url":"https://ai.google.dev/gemini-api/docs/rate-limits"}]},{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"15s"}]
+    at async generateContentWithGemini (lib\aiService.ts:70:22)
+    at async extractRelevantLinksFromHtml (lib\aiService.ts:220:21)
+    at async getLinksFromSource (lib\scrapingService.ts:44:27)
+    at async runIngestionProcess (app\api\ingest\route.ts:69:33)
+  68 |   for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
+  69 |     try {
+> 70 |       const result = await model.generateContent(prompt);
+     |                      ^
+  71 |       return result.response.text();
+  72 |     } catch (error: unknown) {
+  73 |       lastError = error; {
+  status: 429,
+  statusText: 'Too Many Requests',
+  errorDetails: [Array]
+}
+Error extracting relevant links from HTML: Error: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit.
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 250
+Please retry in 15.702782541s. [{"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerDayPerProjectPerModel-FreeTier","quotaDimensions":{"location":"global","model":"gemini-2.5-flash"},"quotaValue":"250"}]},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Learn more about Gemini API quotas","url":"https://ai.google.dev/gemini-api/docs/rate-limits"}]},{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"15s"}]
+    at async generateContentWithGemini (lib\aiService.ts:70:22)
+    at async extractRelevantLinksFromHtml (lib\aiService.ts:220:21)
+    at async getLinksFromSource (lib\scrapingService.ts:44:27)
+    at async runIngestionProcess (app\api\ingest\route.ts:69:33)
+  68 |   for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
+  69 |     try {
+> 70 |       const result = await model.generateContent(prompt);
+     |                      ^
+  71 |       return result.response.text();
+  72 |     } catch (error: unknown) {
+  73 |       lastError = error; {
+  status: 429,
+  statusText: 'Too Many Requests',
+  errorDetails: [Array]
+}
+AI identified 0 relevant links.
+  AI identified 0 relevant links from source.
+  Successfully processed source La Nación - River Plate.
+Detailed error: Error: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit.
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 250
+Please retry in 14.772682605s. [{"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerDayPerProjectPerModel-FreeTier","quotaDimensions":{"location":"global","model":"gemini-2.5-flash"},"quotaValue":"250"}]},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Learn more about Gemini API quotas","url":"https://ai.google.dev/gemini-api/docs/rate-limits"}]},{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"14s"}]
+    at async generateContentWithGemini (lib\aiService.ts:70:22)
+    at async clusterArticlesByTheme (lib\aiService.ts:132:21)
+    at async runIngestionProcess (app\api\ingest\route.ts:110:28)
+  68 |   for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
+  69 |     try {
+> 70 |       const result = await model.generateContent(prompt);
+     |                      ^
+  71 |       return result.response.text();
+  72 |     } catch (error: unknown) {
+  73 |       lastError = error; {
+  status: 429,
+  statusText: 'Too Many Requests',
+  errorDetails: [Array]
+}
+Error clustering articles by theme: Error: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit.
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 250
+Please retry in 14.772682605s. [{"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerDayPerProjectPerModel-FreeTier","quotaDimensions":{"location":"global","model":"gemini-2.5-flash"},"quotaValue":"250"}]},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Learn more about Gemini API quotas","url":"https://ai.google.dev/gemini-api/docs/rate-limits"}]},{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"14s"}]
+    at async generateContentWithGemini (lib\aiService.ts:70:22)
+    at async clusterArticlesByTheme (lib\aiService.ts:132:21)
+    at async runIngestionProcess (app\api\ingest\route.ts:110:28)
+  68 |   for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
+  69 |     try {
+> 70 |       const result = await model.generateContent(prompt);
+     |                      ^
+  71 |       return result.response.text();
+  72 |     } catch (error: unknown) {
+  73 |       lastError = error; {
+  status: 429,
+  statusText: 'Too Many Requests',
+  errorDetails: [Array]
+}
+
+
+🏁 Ingestion process finished.

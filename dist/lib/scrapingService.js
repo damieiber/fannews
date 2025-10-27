@@ -1,5 +1,42 @@
-import * as cheerio from 'cheerio';
-import { extractRelevantLinksFromHtml } from './aiService.js';
+"use strict";
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() { return m[k]; } };
+    }
+    Object.defineProperty(o, k2, desc);
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+}) : function(o, v) {
+    o["default"] = v;
+});
+var __importStar = (this && this.__importStar) || (function () {
+    var ownKeys = function(o) {
+        ownKeys = Object.getOwnPropertyNames || function (o) {
+            var ar = [];
+            for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) ar[ar.length] = k;
+            return ar;
+        };
+        return ownKeys(o);
+    };
+    return function (mod) {
+        if (mod && mod.__esModule) return mod;
+        var result = {};
+        if (mod != null) for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== "default") __createBinding(result, mod, k[i]);
+        __setModuleDefault(result, mod);
+        return result;
+    };
+})();
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.getLinksFromSource = getLinksFromSource;
+exports.getContentFromUrl = getContentFromUrl;
+const cheerio = __importStar(require("cheerio"));
+const aiService_1 = require("./aiService");
 /**
  * Fetches a URL and returns its HTML content as a string.
  * Includes a realistic User-Agent header.
@@ -24,27 +61,29 @@ async function fetchHtml(url) {
  * @returns A promise that resolves to an array of unique, absolute article URLs.
  */
 //... (rest of the file is the same until the function definition)
-export async function getLinksFromSource(source, teamKey, limit = 40 // Limit applied after AI gives us the links
+async function getLinksFromSource(source, teamKey, limit = 40 // Limit applied after AI gives us the links
 ) {
     console.log(`AI-driven link extraction from source: ${source.url}`);
     try {
         // 1. Fetch the raw HTML from the source page
         const html = await fetchHtml(source.url);
         // 2. Use the AI service to extract relevant links from the HTML
-        const relevantLinks = await extractRelevantLinksFromHtml(html, teamKey, source.keywords || []);
+        const relevantLinks = await (0, aiService_1.extractRelevantLinksFromHtml)(html, teamKey);
         console.log(`AI identified ${relevantLinks.length} relevant links.`);
         // 3. Ensure all URLs are absolute
-        const absoluteLinks = relevantLinks.map((link) => {
+        const absoluteLinks = relevantLinks
+            .map((link) => {
             try {
                 return {
                     ...link,
-                    url: new URL(link.url, source.url).toString()
+                    url: new URL(link.url, source.url).toString(),
                 };
             }
             catch {
                 return null; // Ignore invalid URLs
             }
-        }).filter((link) => link !== null);
+        })
+            .filter((link) => link !== null);
         // 4. Remove duplicates
         const uniqueLinks = [];
         const addedUrls = new Set();
@@ -67,7 +106,7 @@ export async function getLinksFromSource(source, teamKey, limit = 40 // Limit ap
  * @param articleUrl The URL of the article to process.
  * @returns A promise that resolves to an object containing the title, content, and imageUrl.
  */
-export async function getContentFromUrl(articleUrl) {
+async function getContentFromUrl(articleUrl) {
     console.log(`Scraping content from article: ${articleUrl}`);
     const html = await fetchHtml(articleUrl);
     const $ = cheerio.load(html);
@@ -79,16 +118,7 @@ export async function getContentFromUrl(articleUrl) {
     // --- New Robust Content Extraction Logic ---
     let mainContentElement = null;
     // 1. Try a series of common selectors
-    const commonSelectors = [
-        'article',
-        'main',
-        '[role="main"]',
-        '.article-body',
-        '.story-content',
-        '#main-content',
-        '#content',
-        '.post-content'
-    ];
+    const commonSelectors = ['article', 'main', '[role="main"]', '.article-body', '.story-content', '#main-content', '#content', '.post-content'];
     for (const selector of commonSelectors) {
         const element = $(selector).first();
         if (element.length > 0 && element.find('p').length > 0) {
@@ -119,7 +149,7 @@ export async function getContentFromUrl(articleUrl) {
             .find('p')
             .map((i, el) => $(el).text().trim())
             .get()
-            .filter(text => text.length > 20) // Filter out short, non-content paragraphs
+            .filter((text) => text.length > 20) // Filter out short, non-content paragraphs
             .join('\n\n');
     }
     if (!content) {

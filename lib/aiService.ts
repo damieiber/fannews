@@ -5,7 +5,6 @@ import { sanitizeHtml } from './sanitize';
 export interface ArticleData {
   url: string;
   title: string;
-  content: string;
   sourceName: string;
   teamId: string; // Added teamId
   imageUrl?: string | null;
@@ -104,7 +103,7 @@ export async function clusterArticlesByTheme(articles: ArticleData[]): Promise<T
     return [];
   }
 
-  const articlesInput = articles.map((a) => ({ url: a.url, title: a.title, content: a.content.substring(0, 2000) }));
+  const articlesInput = articles.map((a) => ({ url: a.url, title: a.title }));
 
   const prompt = `
     Task: Group the provided news articles by a highly specific, shared theme.
@@ -250,7 +249,7 @@ export async function filterRelevantArticles(articles: ArticleData[], teamName: 
     return [];
   }
 
-  const articlesInput = articles.map((a) => ({ url: a.url, title: a.title, content: a.content.substring(0, 1000) }));
+  const articlesInput = articles.map((a) => ({ url: a.url, title: a.title }));
 
   const prompt = `
     Task: Identify which of the following articles are relevant to the team "${teamName}".
@@ -300,7 +299,7 @@ export async function summarizeThemedArticles(theme: string, articles: ArticleDa
     };
   }
 
-  const articlesInput = articles.map((a) => ({ source: a.sourceName, title: a.title, content: a.content }));
+  const articlesInput = articles.map((a) => ({ source: a.sourceName, title: a.title }));
 
   const prompt = `
     Actúa como un periodista deportivo experto. A continuación, se te proporcionan varios artículos de diferentes fuentes, todos sobre el mismo tema: "${theme}".

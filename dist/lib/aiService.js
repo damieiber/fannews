@@ -1,9 +1,16 @@
-import { GoogleGenerativeAI, HarmCategory, HarmBlockThreshold } from '@google/generative-ai';
-import { sanitizeHtml } from './sanitize.js';
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.clusterArticlesByTheme = clusterArticlesByTheme;
+exports.extractRelevantLinksFromHtml = extractRelevantLinksFromHtml;
+exports.filterRelevantArticles = filterRelevantArticles;
+exports.summarizeThemedArticles = summarizeThemedArticles;
+exports.generateEmbedding = generateEmbedding;
+const generative_ai_1 = require("@google/generative-ai");
+const sanitize_1 = require("./sanitize");
 const API_KEY = process.env.GOOGLE_AI_API_KEY;
 let genAI = null;
 if (API_KEY) {
-    genAI = new GoogleGenerativeAI(API_KEY);
+    genAI = new generative_ai_1.GoogleGenerativeAI(API_KEY);
 }
 else {
     console.warn('Google AI API key not found. AI functionality will be disabled.');
@@ -15,10 +22,10 @@ const generationConfig = {
 // maxOutputTokens: 4096,
 };
 const safetySettings = [
-    { category: HarmCategory.HARM_CATEGORY_HARASSMENT, threshold: HarmBlockThreshold.BLOCK_ONLY_HIGH },
-    { category: HarmCategory.HARM_CATEGORY_DANGEROUS_CONTENT, threshold: HarmBlockThreshold.BLOCK_ONLY_HIGH },
-    { category: HarmCategory.HARM_CATEGORY_HATE_SPEECH, threshold: HarmBlockThreshold.BLOCK_ONLY_HIGH },
-    { category: HarmCategory.HARM_CATEGORY_SEXUALLY_EXPLICIT, threshold: HarmBlockThreshold.BLOCK_ONLY_HIGH },
+    { category: generative_ai_1.HarmCategory.HARM_CATEGORY_HARASSMENT, threshold: generative_ai_1.HarmBlockThreshold.BLOCK_ONLY_HIGH },
+    { category: generative_ai_1.HarmCategory.HARM_CATEGORY_DANGEROUS_CONTENT, threshold: generative_ai_1.HarmBlockThreshold.BLOCK_ONLY_HIGH },
+    { category: generative_ai_1.HarmCategory.HARM_CATEGORY_HATE_SPEECH, threshold: generative_ai_1.HarmBlockThreshold.BLOCK_ONLY_HIGH },
+    { category: generative_ai_1.HarmCategory.HARM_CATEGORY_SEXUALLY_EXPLICIT, threshold: generative_ai_1.HarmBlockThreshold.BLOCK_ONLY_HIGH },
 ];
 const MAX_RETRIES = 3;
 const RETRY_DELAY = 5000; // 5 seconds
@@ -70,7 +77,7 @@ async function generateContentWithGemini(prompt, json = false) {
  * @param articles An array of article data objects.
  * @returns A promise that resolves to an array of themed article groups.
  */
-export async function clusterArticlesByTheme(articles) {
+async function clusterArticlesByTheme(articles) {
     if (!genAI) {
         console.warn('AI disabled. Returning empty array for clustering.');
         return [];
@@ -107,6 +114,9 @@ export async function clusterArticlesByTheme(articles) {
         }));
         // Assign the first available and valid image URL to the themed group
         themedGroups.forEach((group) => {
+            let selectedImageUrl = null;
+            let fallbackImageUrl = null;
+            // First, try to find a "valid" image (not a logo, icon, etc.)
             const firstArticleWithValidImage = group.articles.find((article) => {
                 if (!article.imageUrl)
                     return false;
@@ -115,8 +125,16 @@ export async function clusterArticlesByTheme(articles) {
                 return !lowercasedUrl.includes('logo') && !lowercasedUrl.includes('favicon') && !lowercasedUrl.includes('icon') && !lowercasedUrl.includes('placeholder') && !lowercasedUrl.includes('default');
             });
             if (firstArticleWithValidImage) {
-                group.imageUrl = firstArticleWithValidImage.imageUrl;
+                selectedImageUrl = firstArticleWithValidImage.imageUrl || null;
             }
+            else {
+                // If no "valid" image is found, try to find any image
+                const firstArticleWithAnyImage = group.articles.find((article) => article.imageUrl);
+                if (firstArticleWithAnyImage) {
+                    fallbackImageUrl = firstArticleWithAnyImage.imageUrl || null;
+                }
+            }
+            group.imageUrl = selectedImageUrl || fallbackImageUrl;
         });
         return themedGroups;
     }
@@ -132,7 +150,7 @@ export async function clusterArticlesByTheme(articles) {
  * @param teamKeywords Keywords associated with the team.
  * @returns A promise that resolves to an array of objects, each with a URL and a title.
  */
-export async function extractRelevantLinksFromHtml(htmlContent, teamName, teamKeywords) {
+async function extractRelevantLinksFromHtml(htmlContent, teamName) {
     if (!genAI) {
         console.warn('AI disabled. Cannot extract links from HTML.');
         return [];
@@ -140,11 +158,12 @@ export async function extractRelevantLinksFromHtml(htmlContent, teamName, teamKe
     // Reduce the size of the HTML to avoid hitting token limits, focusing on the body.
     const bodyMatch = htmlContent.match(/<body[^>]*>([\s\S]*)<\/body>/i);
     const focusedHtml = bodyMatch ? bodyMatch[1] : htmlContent;
-    const cleanHtml = focusedHtml.replace(/<script[^>]*>[\s\S]*?<\/script>/gi, '')
+    const cleanHtml = focusedHtml
+        .replace(/<script[^>]*>[\s\S]*?<\/script>/gi, '')
         .replace(/<style[^>]*>[\s\S]*?<\/style>/gi, '')
         .replace(/<svg[^>]*>[\s\S]*?<\/svg>/gi, '')
         .replace(/\s\s+/g, ' ')
-        .substring(0, 15000); // Limit to a reasonable size
+        .substring(0, 50000); // Limit to a reasonable size
     const prompt = `
     Actúa como un experto en web scraping. Tu tarea es analizar el siguiente contenido HTML y extraer todos los enlaces que apunten a noticias relevantes sobre el equipo "${teamName}".
 
@@ -190,7 +209,7 @@ export async function extractRelevantLinksFromHtml(htmlContent, teamName, teamKe
  * @param teamKeywords Additional keywords for the team.
  * @returns A promise that resolves to a filtered array of relevant article data objects.
  */
-export async function filterRelevantArticles(articles, teamName, teamKeywords) {
+async function filterRelevantArticles(articles, teamName, teamKeywords) {
     if (!genAI) {
         console.warn('AI disabled. Assuming all articles are relevant.');
         return articles; // Return all articles if AI is not available
@@ -235,7 +254,7 @@ export async function filterRelevantArticles(articles, teamName, teamKeywords) {
  * @param articles The articles belonging to the theme.
  * @returns A promise that resolves to a consolidated summary string.
  */
-export async function summarizeThemedArticles(theme, articles) {
+async function summarizeThemedArticles(theme, articles) {
     if (!genAI) {
         console.warn('AI disabled. Returning placeholder summary.');
         return {
@@ -267,8 +286,8 @@ export async function summarizeThemedArticles(theme, articles) {
         const jsonString = rawJson.substring(startIndex, endIndex + 1);
         const summaries = JSON.parse(jsonString);
         // Sanitize the output
-        summaries.fullSummary = sanitizeHtml(summaries.fullSummary || '');
-        summaries.shortSummary = sanitizeHtml(summaries.shortSummary || '');
+        summaries.fullSummary = (0, sanitize_1.sanitizeHtml)(summaries.fullSummary || '');
+        summaries.shortSummary = (0, sanitize_1.sanitizeHtml)(summaries.shortSummary || '');
         return summaries;
     }
     catch (error) {
@@ -284,7 +303,7 @@ export async function summarizeThemedArticles(theme, articles) {
  * @param text The text to generate an embedding for.
  * @returns A promise that resolves to an array of numbers representing the embedding.
  */
-export async function generateEmbedding(text) {
+async function generateEmbedding(text) {
     if (!genAI) {
         throw new Error('Gemini AI not available. Check API_KEY.');
     }

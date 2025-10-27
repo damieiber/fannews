@@ -1,11 +1,10 @@
-import { supabase, saveThemedArticle } from '../lib/supabaseService.js';
-import { getLinksFromSource, getContentFromUrl } from '../lib/scrapingService.js';
-import { clusterArticlesByTheme, summarizeThemedArticles, filterRelevantArticles, ArticleData, generateEmbedding } from '../lib/aiService.js';
-import { Source } from '../lib/types.js';
+import { supabase, saveThemedArticle } from '../lib/supabaseService';
+import { getLinksFromSource, getContentFromUrl } from '../lib/scrapingService';
+import { clusterArticlesByTheme, summarizeThemedArticles, filterRelevantArticles, ArticleData, generateEmbedding } from '../lib/aiService';
+import { Source } from '../lib/types';
 
 const MAX_LINKS_PER_SOURCE = 100;
 const VALID_ARTICLES_PER_SOURCE = 30;
-const MIN_CONTENT_LENGTH = 500;
 
 interface FetchedSource {
     url: string;
@@ -109,11 +108,10 @@ async function main() {
                             break;
                         }
                         try {
-                            const { title, content } = await getContentFromUrl(link.url);
-                            if (content && content.length > MIN_CONTENT_LENGTH) {
-                                console.log(`    ✅ Valid content found for: ${link.url}`);
-                                allPotentialArticlesForTeam.push({ url: link.url, title, content, sourceName: source.name, teamId });
-                                validArticlesCount++;
+                            const { title, imageUrl } = await scrapingService.getContentFromUrl(link.url);
+                            console.log(`    ✅ Valid article found for: ${link.url}`);
+                            allPotentialArticlesForTeam.push({ url: link.url, title, sourceName: source.name, teamId, imageUrl });
+                            validArticlesCount++;
                             }
                         } catch (articleError: any) {
                             console.warn(`    ⚠️ Error fetching content for ${link.url}, skipping.`, articleError.message);
@@ -166,16 +164,19 @@ async function main() {
                     const { fullSummary, shortSummary } = await summarizeThemedArticles(group.theme, group.articles);
                     const embedding = await generateEmbedding(`${group.theme} - ${shortSummary}`);
 
+                    const articlesToSave = group.articles.map((a: ArticleData) => ({ url: a.url, source_name: a.sourceName, title: a.title }));
+
                     // 5. Save the themed article and its original links to the database
                     await saveThemedArticle(
                         group.theme,
                         fullSummary,
                         shortSummary,
                         teamId,
-                        group.articles.map((a: ArticleData) => ({ url: a.url, source_name: a.sourceName, title: a.title })),
+                        articlesToSave,
                         embedding,
                         group.imageUrl
                     );
+
                     console.log(`  ✅ Successfully saved theme "${group.theme}" to the database for team ${teamId}.`);
                 } catch (groupError) {
                     console.error(`
