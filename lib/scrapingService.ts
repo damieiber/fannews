@@ -82,7 +82,7 @@ export async function getLinksFromSource(
  * @param articleUrl The URL of the article to process.
  * @returns A promise that resolves to an object containing the title, content, and imageUrl.
  */
-export async function getContentFromUrl(articleUrl: string): Promise<{ title: string; imageUrl: string | null }> {
+export async function getContentFromUrl(articleUrl: string): Promise<{ title: string; content: string; imageUrl: string | null }> {
   console.log(`Scraping content from article: ${articleUrl}`);
   const html = await fetchHtml(articleUrl);
   const $ = cheerio.load(html);
@@ -95,5 +95,8 @@ export async function getContentFromUrl(articleUrl: string): Promise<{ title: st
 
   const title = $('title').text().trim() || $('h1').first().text().trim();
 
-  return { title, imageUrl };
+  // Extract the main content from the body, trying to get clean text
+  const content = $('body').text().trim();
+
+  return { title, content, imageUrl };
 }

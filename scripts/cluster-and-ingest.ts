@@ -108,11 +108,10 @@ async function main() {
                             break;
                         }
                         try {
-                            const { title, imageUrl } = await scrapingService.getContentFromUrl(link.url);
+                            const { title, content, imageUrl } = await getContentFromUrl(link.url);
                             console.log(`    ✅ Valid article found for: ${link.url}`);
-                            allPotentialArticlesForTeam.push({ url: link.url, title, sourceName: source.name, teamId, imageUrl });
+                            allPotentialArticlesForTeam.push({ url: link.url, title, content, sourceName: source.name, teamId, imageUrl });
                             validArticlesCount++;
-                            }
                         } catch (articleError: any) {
                             console.warn(`    ⚠️ Error fetching content for ${link.url}, skipping.`, articleError.message);
                         }

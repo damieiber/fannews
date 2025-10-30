@@ -8,6 +8,7 @@ export interface ArticleData {
   sourceName: string;
   teamId: string; // Added teamId
   imageUrl?: string | null;
+  content?: string;
 }
 
 // Define the structure for the output of the clustering function
@@ -249,7 +250,7 @@ export async function filterRelevantArticles(articles: ArticleData[], teamName: 
     return [];
   }
 
-  const articlesInput = articles.map((a) => ({ url: a.url, title: a.title }));
+  const articlesInput = articles.map((a) => ({ url: a.url, title: a.title, content: a.content?.substring(0, 2000) }));
 
   const prompt = `
     Task: Identify which of the following articles are relevant to the team "${teamName}".
