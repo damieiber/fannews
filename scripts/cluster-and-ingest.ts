@@ -176,7 +176,7 @@ async function main() {
                         group.imageUrl
                     );
 
-                    console.log(`  ✅ Successfully saved theme "${group.theme}" to the database for team ${teamId}.`);
+                    console.log(`  ✅ Successfully processed theme "${group.theme}" for team ${teamId}.`);
                 } catch (groupError) {
                     console.error(`
   🚨 Error processing theme group "${group.theme}". Skipping.`, groupError);

@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import { v4 as uuidv4 } from 'uuid';
+import { generateEmbedding } from './aiService'; // Import generateEmbedding
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -12,27 +13,20 @@ export const supabase = createClient(supabaseUrl!, supabaseAnonKey!); // Non-nul
 
 export async function getOrCreateTeamId(teamKey: string): Promise<string> {
   // First, try to get the team_id
-  const { data: team, error: selectError } = await supabase
-    .from('teams')
-    .select('id')
-    .eq('key', teamKey)
-    .single();
+  const { data: team, error: selectError } = await supabase.from('teams').select('id').eq('key', teamKey).single();
 
   if (team) {
     return team.id;
   }
 
-  if (selectError && selectError.code !== 'PGRST116') { // PGRST116 means no rows found
+  if (selectError && selectError.code !== 'PGRST116') {
+    // PGRST116 means no rows found
     console.error('Error fetching team:', selectError);
     throw selectError;
   }
 
   // If team not found, create it.
-  const { data: newTeam, error: insertError } = await supabase
-    .from('teams')
-    .insert({ id: uuidv4(), key: teamKey })
-    .select('id')
-    .single();
+  const { data: newTeam, error: insertError } = await supabase.from('teams').insert({ id: uuidv4(), key: teamKey }).select('id').single();
 
   if (insertError) {
     console.error('Error inserting new team:', insertError);
@@ -48,6 +42,21 @@ interface OriginalArticleLink {
   title: string;
 }
 
+export async function findSimilarTheme(queryEmbedding: number[], teamId: string, similarityThreshold: number = 0.85): Promise<{ id: string; title: string; published_at: string; similarity: number } | null> {
+  const { data, error } = await supabase.rpc('find_similar_theme', {
+    query_embedding: queryEmbedding,
+    p_team_id: teamId,
+    similarity_threshold: similarityThreshold,
+  });
+
+  if (error) {
+    console.error('Error calling find_similar_theme:', error);
+    return null;
+  }
+
+  return data && data.length > 0 ? data[0] : null;
+}
+
 export async function saveThemedArticle(
   title: string,
   summary: string, // full summary
@@ -59,43 +68,50 @@ export async function saveThemedArticle(
 ): Promise<void> {
   console.log(`Attempting to save themed article: "${title}" for team: ${teamId}`);
 
-  // Step 1: Check if a themed article with the same title and team_id already exists
-  const { data: existingThemedArticle } = await supabase
-    .from('themed_articles')
-    .select('id')
-    .eq('title', title)
-    .eq('team_id', teamId)
-    .single();
+  const SIMILARITY_THRESHOLD = 0.8; // Lowered threshold for more aggressive merging
+  const similarTheme = await findSimilarTheme(embedding, teamId, SIMILARITY_THRESHOLD);
+  let themedArticleId: string | undefined = undefined;
 
-  let themedArticleId: string;
+  if (similarTheme) {
+    const themeDate = new Date(similarTheme.published_at);
+    const threeDaysAgo = new Date();
+    threeDaysAgo.setDate(threeDaysAgo.getDate() - 3);
 
-  if (existingThemedArticle) {
-    themedArticleId = existingThemedArticle.id;
-    console.log(`Themed article "${title}" already exists with ID: ${themedArticleId}. Adding new original links.`);
-    // If it exists, we should update its summary/short_summary/image_url if they are different
-    // For now, we'll just add new original links.
-    await supabase
-      .from('themed_articles')
-      .update({
-        summary,
-        short_summary: shortSummary,
-        embedding,
-        image_url: imageUrl,
-        updated_at: new Date().toISOString(),
-      })
-      .eq('id', themedArticleId);
+    if (themeDate >= threeDaysAgo) {
+      themedArticleId = similarTheme.id;
+      console.log(`Found recent similar theme: "${similarTheme.title}" (Similarity: ${similarTheme.similarity}). Merging articles.`);
 
-  } else {
-    // If it doesn't exist, insert a new themed article
+      // Update the existing theme with the new data
+      const { error: updateError } = await supabase
+        .from('themed_articles')
+        .update({
+          summary: summary, // Update with new summary
+          short_summary: shortSummary, // Update with new short summary
+          image_url: imageUrl, // Update with new image
+          updated_at: new Date().toISOString(),
+        })
+        .eq('id', themedArticleId);
+
+      if (updateError) {
+        console.error(`Error updating theme ${themedArticleId}:`, updateError);
+      }
+    } else {
+        console.log(`Similar theme "${similarTheme.title}" is older than 3 days. Creating a new theme.`);
+    }
+  }
+
+  // If no recent similar theme was found, create a new one
+  if (!themedArticleId) {
+    console.log('No recent similar theme found. Creating a new themed article.');
     const { data: newThemedArticle, error: insertError } = await supabase
       .from('themed_articles')
       .insert({
         title,
-        summary, // full summary
+        summary,
         short_summary: shortSummary,
         team_id: teamId,
         published_at: new Date().toISOString(),
-        embedding: embedding, // Save the embedding vector
+        embedding: embedding,
         image_url: imageUrl,
       })
       .select('id')
@@ -109,20 +125,12 @@ export async function saveThemedArticle(
     console.log(`New themed article saved with ID: ${themedArticleId}`);
   }
 
-  // Step 2: Add the original articles to the themed article (either new or existing)
   await addArticlesToTheme(themedArticleId, originalArticles);
-
-  console.log(`Successfully processed themed article "${title}" and its original links.`);
 }
-
 export async function getThemedArticleWithOriginals(id: string) {
   console.log(`Fetching themed article with ID: ${id}`);
 
-  const { data: themedArticle, error: themedArticleError } = await supabase
-    .from('themed_articles')
-    .select('*')
-    .eq('id', id)
-    .single();
+  const { data: themedArticle, error: themedArticleError } = await supabase.from('themed_articles').select('*').eq('id', id).single();
 
   if (themedArticleError) {
     console.error('Error fetching themed article:', themedArticleError);
@@ -137,10 +145,7 @@ export async function getThemedArticleWithOriginals(id: string) {
 
   console.log(`Found themed article: "${themedArticle.title}". Now fetching original links.`);
 
-  const { data: originalLinks, error: linksError } = await supabase
-    .from('original_article_links')
-    .select('*')
-    .eq('themed_article_id', themedArticle.id);
+  const { data: originalLinks, error: linksError } = await supabase.from('original_article_links').select('*').eq('themed_article_id', themedArticle.id);
 
   if (linksError) {
     console.error('Error fetching original article links:', linksError);
@@ -156,44 +161,19 @@ export async function getThemedArticleWithOriginals(id: string) {
   };
 }
 
-export async function findSimilarTheme(
-  embedding: number[],
-  teamId: string,
-  similarityThreshold: number = 0.9
-): Promise<{ id: string; title: string; similarity: number } | null> {
-  const { data, error } = await supabase.rpc('find_similar_theme', {
-    query_embedding: embedding,
-    p_team_id: teamId,
-    similarity_threshold: similarityThreshold,
-  });
-
-  if (error) {
-    console.error('Error finding similar theme:', error);
-    return null;
-  }
-
-  return data && data.length > 0 ? data[0] : null;
-}
-
-export async function addArticlesToTheme(
-  themeId: string,
-  originalArticles: Omit<OriginalArticleLink, 'raw_content'>[]
-): Promise<void> {
+export async function addArticlesToTheme(themeId: string, originalArticles: Omit<OriginalArticleLink, 'raw_content'>[]): Promise<void> {
   // 1. Get URLs that already exist for this theme
-  const { data: existingLinks, error: fetchError } = await supabase
-    .from('original_article_links')
-    .select('url')
-    .eq('themed_article_id', themeId);
+  const { data: existingLinks, error: fetchError } = await supabase.from('original_article_links').select('url').eq('themed_article_id', themeId);
 
   if (fetchError) {
     console.error(`Error fetching existing links for theme ${themeId}:`, fetchError);
     throw fetchError;
   }
 
-  const existingUrlSet = new Set(existingLinks.map(link => link.url));
+  const existingUrlSet = new Set(existingLinks.map((link) => link.url));
 
   // 2. Filter out articles that are already linked
-  const newArticlesToInsert = originalArticles.filter(article => !existingUrlSet.has(article.url));
+  const newArticlesToInsert = originalArticles.filter((article) => !existingUrlSet.has(article.url));
 
   if (newArticlesToInsert.length === 0) {
     console.log(`No new articles to add to theme ID: ${themeId}.`);
@@ -202,7 +182,7 @@ export async function addArticlesToTheme(
 
   console.log(`Adding ${newArticlesToInsert.length} new articles to existing theme ID: ${themeId}`);
 
-  const linksToInsert = newArticlesToInsert.map(article => ({
+  const linksToInsert = newArticlesToInsert.map((article) => ({
     themed_article_id: themeId,
     url: article.url,
     source_name: article.source_name,
@@ -246,10 +226,7 @@ export const getActiveSources = async (): Promise<Source[]> => {
  * @param sourceId The ID of the source to update.
  */
 export const handleSourceSuccess = async (sourceId: string): Promise<void> => {
-  const { error } = await supabase
-    .from('sources')
-    .update({ consecutive_failures: 0 })
-    .eq('id', sourceId);
+  const { error } = await supabase.from('sources').update({ consecutive_failures: 0 }).eq('id', sourceId);
 
   if (error) {
     console.error(`Error resetting failure count for source ${sourceId}:`, error);
@@ -275,10 +252,7 @@ export const handleSourceFailure = async (source: Source): Promise<void> => {
     console.warn(`Source ${source.name} has been quarantined after ${newFailureCount} consecutive failures.`);
   }
 
-  const { error } = await supabase
-    .from('sources')
-    .update(updateData)
-    .eq('id', source.id);
+  const { error } = await supabase.from('sources').update(updateData).eq('id', source.id);
 
   if (error) {
     console.error(`Error updating failure count for source ${source.id}:`, error);
@@ -290,10 +264,7 @@ export const handleSourceFailure = async (source: Source): Promise<void> => {
  * Fetches all sources that are currently marked as 'quarantined'.
  */
 export const getQuarantinedSources = async (): Promise<Source[]> => {
-  const { data, error } = await supabase
-    .from('sources')
-    .select('*')
-    .eq('status', 'quarantined');
+  const { data, error } = await supabase.from('sources').select('*').eq('status', 'quarantined');
 
   if (error) {
     console.error('Error fetching quarantined sources:', error);
@@ -308,10 +279,7 @@ export const getQuarantinedSources = async (): Promise<Source[]> => {
  * @param sourceId The ID of the source to reactivate.
  */
 export const reactivateSource = async (sourceId: string): Promise<void> => {
-  const { error } = await supabase
-    .from('sources')
-    .update({ status: 'active', consecutive_failures: 0 })
-    .eq('id', sourceId);
+  const { error } = await supabase.from('sources').update({ status: 'active', consecutive_failures: 0 }).eq('id', sourceId);
 
   if (error) {
     console.error(`Error reactivating source ${sourceId}:`, error);

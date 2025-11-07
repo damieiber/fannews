@@ -147,3 +147,24 @@ To keep the database size manageable and optimize costs, a data purge mechanism 
 *   **Usage**: This endpoint can be called manually or configured as a periodic cron job to ensure regular database cleanup.
 
 This updated documentation reflects the current state and functionality of the FanNews project.
+
+### Deduplication Strategy (Semantic Search)
+
+To address the issue of duplicate themed articles being created for the same underlying news event, a semantic deduplication strategy has been implemented:
+
+1.  **Semantic Similarity Search:** Before a new themed article is created, its generated embedding (derived from the theme title and short summary) is used to query the database for existing themed articles that are semantically similar. This is achieved using a PostgreSQL RPC function `find_similar_theme`.
+2.  **Dynamic Similarity Threshold:** The `SIMILARITY_THRESHOLD` in `lib/supabaseService.ts` has been set to `0.8` to allow for more aggressive merging of similar themes.
+3.  **Merging Logic:**
+    *   If a sufficiently similar existing theme is found, the new original articles are added to that existing theme.
+    *   The existing theme's `summary`, `short_summary`, `image_url`, and `updated_at` timestamp are updated with the information from the newly ingested articles. This ensures the theme remains current and incorporates the latest available details.
+4.  **New Theme Creation:** If no sufficiently similar theme is found, a new themed article is created in the database.
+
+**Files Modified:**
+
+*   `lib/supabaseService.ts`:
+    *   Refactored `saveThemedArticle` to implement the semantic similarity search and merging logic.
+    *   Corrected the RPC function call from `find_similar_themed_articles` to `find_similar_theme`.
+    *   Adjusted the `SIMILARITY_THRESHOLD` to `0.8`.
+    *   Ensured that when merging, the existing theme's `summary`, `short_summary`, `image_url`, and `updated_at` are updated.
+*   `scripts/cluster-and-ingest.ts`: Updated to align with the refactored `saveThemedArticle` function, removing previous logic for handling unclustered articles and simplifying the call to `saveThemedArticle`.
+*   `app/api/ingest/route.ts`: Updated to reflect the changes in `lib/supabaseService.ts` and `scripts/cluster-and-ingest.ts`, ensuring correct imports and ingestion flow for the API endpoint.

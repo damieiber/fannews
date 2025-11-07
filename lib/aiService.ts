@@ -78,9 +78,10 @@ async function generateContentWithGemini(prompt: string, json: boolean = false):
       }
 
       // Check if the error is a 503 Service Unavailable or a fetch failure
-      if ((hasStatus(error) && error.status === 503) || (error instanceof TypeError && errorMessage.includes('fetch failed'))) {
-        console.warn(`Attempt ${attempt} failed with error: ${errorMessage}. Retrying in ${RETRY_DELAY / 1000}s...`);
-        await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY));
+      if ((hasStatus(error) && (error.status === 503 || error.status === 500)) || (error instanceof TypeError && errorMessage.includes('fetch failed'))) {
+        const delay = RETRY_DELAY * Math.pow(2, attempt - 1); // Exponential backoff
+        console.warn(`Attempt ${attempt} failed with error: ${errorMessage}. Retrying in ${delay / 1000}s...`);
+        await new Promise((resolve) => setTimeout(resolve, delay));
       } else {
         // For other errors, don't retry
         throw error;
@@ -218,14 +219,7 @@ export async function extractRelevantLinksFromHtml(htmlContent: string, teamName
 
   try {
     const rawJson = await generateContentWithGemini(prompt, true);
-    const startIndex = rawJson.indexOf('{');
-    const endIndex = rawJson.lastIndexOf('}');
-    if (startIndex === -1 || endIndex === -1) {
-      console.error('No valid JSON object found in AI response:', rawJson);
-      return [];
-    }
-    const jsonString = rawJson.substring(startIndex, endIndex + 1);
-    const { links }: { links: { url: string; title: string }[] } = JSON.parse(jsonString);
+    const { links }: { links: { url: string; title: string }[] } = JSON.parse(rawJson);
     return links || [];
   } catch (error) {
     console.error('Error extracting relevant links from HTML:', error);
@@ -250,12 +244,13 @@ export async function filterRelevantArticles(articles: ArticleData[], teamName: 
     return [];
   }
 
-  const articlesInput = articles.map((a) => ({ url: a.url, title: a.title, content: a.content?.substring(0, 2000) }));
+  const articlesInput = articles.map((a) => ({ url: a.url, title: a.title, content: a.content?.substring(0, 1000) }));
 
   const prompt = `
     Task: Identify which of the following articles are relevant to the team "${teamName}".
 
-    An article is relevant if its content is primarily about the team "${teamName}", its players, matches, or official news.
+    An article is relevant if its content contains significant information about the team "${teamName}" and is exclusively about FOOTBALL (fútbol), its players, matches, or official news.
+    **Exclude articles primarily about other sports (e.g., volleyball, basketball, tennis, etc.) even if they mention "${teamName}".**
     General sports news, betting odds, or articles where the team is only mentioned in passing are NOT relevant.
 
     Evaluate the relevance based on the provided 'content' for each article.
@@ -308,7 +303,7 @@ export async function summarizeThemedArticles(theme: string, articles: ArticleDa
     Tu tarea es leer y sintetizar la información de TODOS los artículos para crear dos resúmenes en castellano y devolverlos en formato JSON.
 
     1.  **fullSummary**: Un resumen consolidado, coherente y bien redactado. Debe ser objetivo, tener de 1 a 3 párrafos y combinar la información de todas las fuentes sin inventar datos.
-    2.  **shortSummary**: Un resumen de vista previa, mucho más corto. Debe consistir en una "bajada" (una frase introductoria potente) y un máximo de 1 párrafo.
+    2.  **shortSummary**: Un resumen de vista previa, mucho más corto, en una única cadena de texto (string). Debe consistir en una "bajada" (una frase introductoria potente) y un máximo de 1 párrafo. Por ejemplo: "El equipo sufre una baja sensible. El jugador estrella se lesionó y se pierde el resto de la temporada."
 
     El formato de salida debe ser un objeto JSON con las claves "fullSummary" y "shortSummary".
 
@@ -320,18 +315,25 @@ export async function summarizeThemedArticles(theme: string, articles: ArticleDa
 
   try {
     const rawJson = await generateContentWithGemini(prompt, true);
-    // Basic cleanup to find the JSON object
-    const startIndex = rawJson.indexOf('{');
-    const endIndex = rawJson.lastIndexOf('}');
-    const jsonString = rawJson.substring(startIndex, endIndex + 1);
+    const summaries = JSON.parse(rawJson);
 
-    const summaries = JSON.parse(jsonString);
+    let fullSummary = summaries.fullSummary;
+    let shortSummary = summaries.shortSummary;
+
+    if (typeof fullSummary !== 'string') {
+      console.error('AI returned non-string fullSummary. Using placeholder.', fullSummary);
+      fullSummary = `No se pudo generar el resumen completo para el tema "${theme}".`;
+    }
+    if (typeof shortSummary !== 'string') {
+      console.error('AI returned non-string shortSummary. Using placeholder.', shortSummary);
+      shortSummary = `No se pudo generar el resumen corto para el tema "${theme}".`;
+    }
 
     // Sanitize the output
-    summaries.fullSummary = sanitizeHtml(summaries.fullSummary || '');
-    summaries.shortSummary = sanitizeHtml(summaries.shortSummary || '');
+    fullSummary = sanitizeHtml(fullSummary || '');
+    shortSummary = sanitizeHtml(shortSummary || '');
 
-    return summaries;
+    return { fullSummary, shortSummary };
   } catch (error) {
     console.error(`Error generating summary for theme "${theme}":`, error);
     return {
@@ -366,9 +368,10 @@ export async function generateEmbedding(text: string): Promise<number[]> {
         errorMessage = error.message;
       }
 
-      if ((hasStatus(error) && error.status === 503) || (error instanceof TypeError && errorMessage.includes('fetch failed'))) {
-        console.warn(`Embedding attempt ${attempt} failed with error: ${errorMessage}. Retrying in ${RETRY_DELAY / 1000}s...`);
-        await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY));
+      if ((hasStatus(error) && (error.status === 503 || error.status === 500)) || (error instanceof TypeError && errorMessage.includes('fetch failed'))) {
+        const delay = RETRY_DELAY * Math.pow(2, attempt - 1); // Exponential backoff
+        console.warn(`Embedding attempt ${attempt} failed with error: ${errorMessage}. Retrying in ${delay / 1000}s...`);
+        await new Promise((resolve) => setTimeout(resolve, delay));
       } else {
         throw error; // Don't retry on other errors
       }
