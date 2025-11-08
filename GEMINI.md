@@ -77,7 +77,7 @@ This directory contains utility functions, services, and configurations.
 
 ### `public/`
 This directory serves static assets.
-*   `_ejemplos.txt`: This file is now used for storing commented-out code examples. Its content was cleared and restored with updated examples where `JSON.stringify` was removed from AI prompts, aligning with user preferences.
+*   `_ejemplos.txt`: This file is now used for storing commented-out code examples. Its content was cleared and restored with updated examples where `JSON.stringify` was removed from AI prompts, a log from a failed migration was added and then cleared.
 
 ### `scripts/`
 Contains various scripts for development and data processing.
@@ -90,6 +90,7 @@ Contains files related to Supabase integration.
     *   **Added**: `20250929100007_add_short_summary_to_articles.sql`.
     *   **Added**: `20250929100014_add_unique_constraint_to_themed_articles.sql` (Adds a unique constraint on `(title, team_id)` to the `themed_articles` table to prevent duplicate themed articles.)
     *   **Added**: `20250929100015_add_raw_content_to_original_article_links.sql` (Adds a `raw_content` TEXT column to the `original_article_links` table to store the full text of each original article.)
+    *   **Added**: `20251107100000_alter_find_similar_theme_function.sql` (Drops and recreates the `find_similar_theme` function to include `published_at` in its return signature, preventing errors when changing function return types).
 
 ## Database Schema
 
@@ -168,3 +169,22 @@ To address the issue of duplicate themed articles being created for the same und
     *   Ensured that when merging, the existing theme's `summary`, `short_summary`, `image_url`, and `updated_at` are updated.
 *   `scripts/cluster-and-ingest.ts`: Updated to align with the refactored `saveThemedArticle` function, removing previous logic for handling unclustered articles and simplifying the call to `saveThemedArticle`.
 *   `app/api/ingest/route.ts`: Updated to reflect the changes in `lib/supabaseService.ts` and `scripts/cluster-and-ingest.ts`, ensuring correct imports and ingestion flow for the API endpoint.
+
+### Time-based Clustering and User Preferences
+
+To prevent articles from being grouped into very old themes, a time-based constraint was added to the deduplication logic.
+
+1.  **3-Day Limit:** When performing a semantic search for a similar theme, the system now also checks the `published_at` date of the found theme. An incoming article will only be merged if the existing theme is less than 3 days old.
+2.  **New Theme Creation:** If the most similar theme is older than 3 days, the system will ignore the match and create a new themed article to ensure content remains fresh and relevant.
+
+**Files Modified:**
+
+*   `lib/supabaseService.ts`:
+    *   The `saveThemedArticle` function was updated to include the 3-day date check before merging articles into an existing theme.
+*   `supabase/migrations/20251107100000_alter_find_similar_theme_function.sql`:
+    *   A new migration was created to update the `find_similar_theme` PostgreSQL function.
+    *   The function was modified to `DROP` and `CREATE` itself, which is necessary to alter its return signature to include the `published_at` column.
+
+**User Preferences:**
+
+*   A new operational constraint has been noted: The agent should not use `npm`, `npx`, or `git` commands. The user will handle all package management, database migrations, and version control operations manually.
