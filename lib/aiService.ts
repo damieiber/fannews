@@ -302,8 +302,8 @@ export async function summarizeThemedArticles(theme: string, articles: ArticleDa
 
     Tu tarea es leer y sintetizar la información de TODOS los artículos para crear dos resúmenes en castellano y devolverlos en formato JSON.
 
-    1.  **fullSummary**: Un resumen consolidado, coherente y bien redactado. Debe ser objetivo, tener de 1 a 3 párrafos y combinar la información de todas las fuentes sin inventar datos.
-    2.  **shortSummary**: Un resumen de vista previa, mucho más corto, en una única cadena de texto (string). Debe consistir en una "bajada" (una frase introductoria potente) y un máximo de 1 párrafo. Por ejemplo: "El equipo sufre una baja sensible. El jugador estrella se lesionó y se pierde el resto de la temporada."
+    1.  **fullSummary**: Un resumen consolidado, coherente y bien redactado. Debe ser objetivo, escrito en un **único párrafo de entre 3 y 5 frases**, y combinar la información de todas las fuentes sin inventar datos.
+    2.  **shortSummary**: Un resumen de vista previa, extremadamente corto y directo. Debe ser **una única oración de no más de 15 palabras**. Por ejemplo: "El jugador estrella se lesionó y no jugará el próximo partido."
 
     El formato de salida debe ser un objeto JSON con las claves "fullSummary" y "shortSummary".
 
