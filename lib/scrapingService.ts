@@ -1,5 +1,4 @@
 import * as cheerio from 'cheerio';
-import { Element } from 'domhandler';
 import { extractRelevantLinksFromHtml } from './aiService';
 import { Source } from './types';
 

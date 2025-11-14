@@ -1,46 +1,40 @@
-PS C:\Users\damie> cd C:\Users\damie\DamiEiber\Laburo\FanNews\fannews
-PS C:\Users\damie\DamiEiber\Laburo\FanNews\fannews> supabase db push
-Initialising login role...
-Connecting to remote database...
-Do you want to push these migrations to the remote database?
- • 20251030_create_find_similar_themed_articles_function.sql
- • 20251107100000_alter_find_similar_theme_function.sql
-
- [Y/n] y
-Applying migration 20251030_create_find_similar_themed_articles_function.sql...
-Applying migration 20251107100000_alter_find_similar_theme_function.sql...
-ERROR: cannot change return type of existing function (SQLSTATE 42P13)
-Row type defined by OUT parameters is different.
-At statement: 0
--- Alter the function to include published_at in the result
-CREATE OR REPLACE FUNCTION find_similar_theme(
-  query_embedding vector(768),
-  p_team_id uuid,
-  similarity_threshold float
-)
-RETURNS TABLE (
-  id uuid,
-  title text,
-  published_at timestamptz,
-  similarity double precision
-)
-LANGUAGE plpgsql
-AS $$
-BEGIN
-  RETURN QUERY
-  SELECT
-    themed_articles.id,
-    themed_articles.title,
-    themed_articles.published_at,
-    1 - (themed_articles.embedding <=> query_embedding) AS similarity
-  FROM
-    themed_articles
-  WHERE
-    themed_articles.team_id = p_team_id
-    AND 1 - (themed_articles.embedding <=> query_embedding) > similarity_threshold
-  ORDER BY
-    similarity DESC
-  LIMIT 1;
-END;
-$$
-Try rerunning the command with --debug to troubleshoot the error.
+23:26:30.737 Running build in Washington, D.C., USA (East) – iad1
+23:26:30.737 Build machine configuration: 2 cores, 8 GB
+23:26:30.892 Cloning github.com/damieiber/fannews (Branch: mejorasPorRodamap, Commit: fd22b17)
+23:26:31.299 Cloning completed: 407.000ms
+23:26:32.302 Restored build cache from previous deployment (Bm7vN3Ck3vZsHt12xzfv4T35ii27)
+23:26:33.087 Running "vercel build"
+23:26:33.607 Vercel CLI 48.9.2
+23:26:34.016 Installing dependencies...
+23:26:35.611 
+23:26:35.613 up to date in 1s
+23:26:35.614 
+23:26:35.614 177 packages are looking for funding
+23:26:35.615   run `npm fund` for details
+23:26:35.650 Detected Next.js version: 15.5.4
+23:26:35.656 Running "npm run build"
+23:26:35.795 
+23:26:35.795 > fannews@0.1.0 build
+23:26:35.796 > next build --turbopack
+23:26:35.796 
+23:26:37.209    ▲ Next.js 15.5.4 (Turbopack)
+23:26:37.209 
+23:26:37.303    Creating an optimized production build ...
+23:26:54.452  ✓ Finished writing to disk in 33ms
+23:26:54.471  ✓ Compiled successfully in 16.2s
+23:26:54.480    Linting and checking validity of types ...
+23:27:00.878 
+23:27:00.881 Failed to compile.
+23:27:00.882 
+23:27:00.882 ./app/api/ingest/route.ts
+23:27:00.882 64:17  Error: 'allPotentialArticlesForTeam' is never reassigned. Use 'const' instead.  prefer-const
+23:27:00.882 88:48  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+23:27:00.882 
+23:27:00.882 ./lib/scrapingService.ts
+23:27:00.882 2:10  Warning: 'Element' is defined but never used.  @typescript-eslint/no-unused-vars
+23:27:00.882 
+23:27:00.883 ./lib/supabaseService.ts
+23:27:00.883 3:10  Warning: 'generateEmbedding' is defined but never used.  @typescript-eslint/no-unused-vars
+23:27:00.883 
+23:27:00.883 info  - Need to disable some ESLint rules? Learn more here: https://nextjs.org/docs/app/api-reference/config/eslint#disabling-rules
+23:27:00.925 Error: Command "npm run build" exited with 1

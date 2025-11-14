@@ -61,7 +61,7 @@ async function runIngestionProcess() {
             console.log(`
 
 🔥🔥🔥 Processing TEAM: ${teamKey} (ID: ${teamId}) 🔥🔥🔥`);
-            let allPotentialArticlesForTeam: ArticleData[] = [];
+            const allPotentialArticlesForTeam: ArticleData[] = [];
 
             // 4a. Scrape and validate articles for this team
             console.log(`
@@ -85,8 +85,9 @@ async function runIngestionProcess() {
                             console.log(`    ✅ Valid article found for: ${link.url}`);
                             allPotentialArticlesForTeam.push({ url: link.url, title, content, sourceName: source.name, teamId, imageUrl });
                             validArticlesCount++;
-                        } catch (articleError: any) {
-                            console.warn(`    ⚠️ Error fetching content for ${link.url}, skipping.`, articleError.message);
+                        } catch (articleError: unknown) {
+                            const errorMessage = articleError instanceof Error ? articleError.message : String(articleError);
+                            console.warn(`    ⚠️ Error fetching content for ${link.url}, skipping.`, errorMessage);
                         }
                     }
                     await handleSourceSuccess(source.id);
