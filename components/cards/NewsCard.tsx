@@ -34,7 +34,7 @@ export function NewsCard({ id, title, aiSummary, shortSummary, sourceName, publi
         <div className="flex flex-col flex-grow p-4">
           <CardTitle className="text-lg font-bold text-gray-900 dark:text-white mb-2 group-hover:underline">{title}</CardTitle>
           <CardContent className="flex-grow p-0">
-            <p className="text-gray-600 dark:text-gray-400 line-clamp-2 text-sm">
+            <p className="text-gray-600 dark:text-gray-400 line-clamp-3 text-sm">
               {shortSummary || aiSummary}
             </p>
           </CardContent>

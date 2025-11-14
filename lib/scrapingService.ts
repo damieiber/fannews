@@ -1,4 +1,6 @@
 import * as cheerio from 'cheerio';
+import { extractRelevantLinksFromHtml } from './aiService';
+import { Source } from './types';
 
 /**
  * Fetches a URL and returns its HTML content as a string.
@@ -25,57 +27,53 @@ async function fetchHtml(url: string): Promise<string> {
  * @returns A promise that resolves to an array of unique, absolute article URLs.
  */
 
-
 //... (rest of the file is the same until the function definition)
 
 export async function getLinksFromSource(
-  source: { url: string; name: string; selectors?: { article: string; title: string; url?: string } | null },
-  limit: number = 30
-): Promise<string[]> {
-  console.log(`Scraping potential links from source: ${source.url}`);
-  const html = await fetchHtml(source.url);
-  const $ = cheerio.load(html);
-  const articleUrls = new Set<string>();
+  source: Source,
+  teamKey: string,
+  limit: number = 40 // Limit applied after AI gives us the links
+): Promise<{ url: string; title: string }[]> {
+  console.log(`AI-driven link extraction from source: ${source.url}`);
+  try {
+    // 1. Fetch the raw HTML from the source page
+    const html = await fetchHtml(source.url);
 
-  const { selectors } = source;
+    // 2. Use the AI service to extract relevant links from the HTML
+    const relevantLinks = await extractRelevantLinksFromHtml(html, teamKey);
 
-  // If specific selectors are provided, use them.
-  if (selectors?.article) {
-    $(selectors.article).each((i, element) => {
-      let href = $(element).attr('href');
-      
-      // If a URL selector is provided within the article selector, use it
-      if (selectors.url) {
-        href = $(element).find(selectors.url).attr('href');
-      }
+    console.log(`AI identified ${relevantLinks.length} relevant links.`);
 
-      if (href) {
+    // 3. Ensure all URLs are absolute
+    const absoluteLinks = relevantLinks
+      .map((link) => {
         try {
-          const absoluteUrl = new URL(href, source.url).toString();
-          articleUrls.add(absoluteUrl);
-        } catch { /* Ignore invalid URLs */ }
-      }
-    });
-  } else {
-    // Fallback to the generic method if no specific selectors are provided
-    $('a').each((i, element) => {
-      const href = $(element).attr('href');
-      if (href) {
-        try {
-          const absoluteUrl = new URL(href, source.url).toString();
-          const isNotFragment = !absoluteUrl.includes('#');
-          const isSameOrigin = new URL(absoluteUrl).origin === new URL(source.url).origin;
+          return {
+            ...link,
+            url: new URL(link.url, source.url).toString(),
+          };
+        } catch {
+          return null; // Ignore invalid URLs
+        }
+      })
+      .filter((link): link is { url: string; title: string } => link !== null);
 
-          if (isNotFragment && isSameOrigin) {
-            articleUrls.add(absoluteUrl);
-          }
-        } catch { /* Ignore invalid URLs */ }
+    // 4. Remove duplicates
+    const uniqueLinks: { url: string; title: string }[] = [];
+    const addedUrls = new Set<string>();
+    for (const link of absoluteLinks) {
+      if (!addedUrls.has(link.url)) {
+        uniqueLinks.push(link);
+        addedUrls.add(link.url);
       }
-    });
+    }
+
+    return uniqueLinks.slice(0, limit);
+  } catch (error) {
+    console.error(`Failed to get links from source ${source.name} using AI.`, error);
+    // In case of failure, we return an empty array to avoid breaking the whole process.
+    return [];
   }
-
-  console.log(`Found ${articleUrls.size} potential links.`);
-  return Array.from(articleUrls).slice(0, limit);
 }
 
 /**
@@ -96,29 +94,8 @@ export async function getContentFromUrl(articleUrl: string): Promise<{ title: st
 
   const title = $('title').text().trim() || $('h1').first().text().trim();
 
-  // Try to find the main content in common container elements
-  let mainContentElement = $('article').first();
-  if (mainContentElement.length === 0) {
-    mainContentElement = $('main').first();
-  }
-  if (mainContentElement.length === 0) {
-    // As a fallback, use the whole body
-    mainContentElement = $('body');
-  }
-
-  // Get text from all paragraphs within the main content, and join them.
-  const content = mainContentElement
-    .find('p')
-    .map((i, el) => $(el).text().trim())
-    .get()
-    .filter(text => text.length > 20) // Filter out short, non-content paragraphs
-    .join('\n\n');
-
-  if (!content) {
-     console.warn(`Could not extract significant content from ${articleUrl}. Falling back to body text.`);
-     const bodyText = $('body').text().replace(/\s\s+/g, ' ').trim();
-     return { title, content: bodyText, imageUrl };
-  }
+  // Extract the main content from the body, trying to get clean text
+  const content = $('body').text().trim();
 
   return { title, content, imageUrl };
 }

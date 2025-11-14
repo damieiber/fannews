@@ -1,103 +1,557 @@
-Historia 1.2 - Ingesta de Contenido Básico y Gestión de Salud de Fuentes
-1. Propósito de la Historia
-La Historia 1.2 es fundamental: su objetivo es asegurar un flujo constante y fiable de noticias frescas en nuestra base de datos. Para ello, implementará un servicio que periódicamente:
-Visita las URLs de fuentes de noticias pre-definidas.
-Extrae los artículos nuevos.
-Los guarda en la base de datos (articles table).
-Gestiona la "salud" de cada fuente para optimizar el consumo de recursos y mantener la calidad del feed.
-Elimina artículos antiguos para controlar el tamaño de la base de datos.
-Este es un componente de backend crítico y autónomo.
-2. Desglose de Tareas y Consideraciones de Desarrollo
-Tarea 1.2.1: Crear Modelo de Datos para Artículos
-Descripción: Diseñar y crear la tabla articles en Supabase (PostgreSQL).
-Columnas Clave:
-id: UUID (Primary Key).
-title: TEXT (Título de la noticia).
-source_url: TEXT (URL única del artículo original, se usará para evitar duplicados exactos).
-published_at: TIMESTAMP WITH TIME ZONE (Fecha de publicación).
-source_name: TEXT (Nombre de la fuente, ej., "La Página Millonaria").
-team_id: UUID (Foreign Key a teams.id, permite escalar a múltiples equipos).
-raw_content: TEXT (El texto completo del artículo. CRÍTICO para IA).
-ai_summary: TEXT (Almacenará el resumen de IA, se llena en H1.4a).
-embedding: VECTOR(1536) (Almacenará los embeddings para agrupación, se llena en H1.4b).
-group_id: UUID (Foreign Key a article_groups.id, para agrupar noticias, se llena en H1.4b).
-is_featured_in_group: BOOLEAN (Indica si es el artículo destacado de su grupo, se llena en H1.4c).
-Consideraciones:
-Asegurar que source_url tenga un índice UNIQUE para evitar duplicados a nivel de base de datos.
-raw_content podría ser un tipo de dato más grande (TEXT o JSONB si pensamos en metadatos adicionales).
-Tarea 1.2.2: Crear el Módulo de "Scraping" Básico (Lector RSS)
-Descripción: Desarrollar una función o un conjunto de funciones que, dada una URL de un feed RSS o Atom, sea capaz de:
-Descargar el contenido XML/JSON del feed.
-Parsear el feed para extraer una lista de objetos, donde cada objeto representa un artículo.
-Para cada artículo, extraer: título, URL, fecha de publicación y un resumen corto (si el feed lo provee).
-CLAVE: Para obtener el raw_content completo (texto del artículo), será necesario visitar la source_url del artículo y extraer el cuerpo principal del texto. Esto podría requerir el uso de una librería de "HTML parsing" (ej., cheerio para Node.js) y una heurística para identificar el contenido principal (ej., el div con más texto).
-Consideraciones:
-Manejo de diferentes formatos de feeds (RSS 1.0, 2.0, Atom).
-Robusto manejo de errores de red o parseo.
-La extracción del raw_content es un paso delicado y puede requerir ajustes por cada fuente.
-Tarea 1.2.3: Crear el Servicio de Ingesta Principal (IngestionService)
-Descripción: Este es el corazón de la historia. Es un servicio de backend que se ejecuta periódicamente.
-Funcionalidad:
-Obtener Fuentes: Consulta la tabla sources en la base de datos para obtener todas las fuentes con status = 'active'.
-Iterar Fuentes: Para cada fuente activa:
-Llama al módulo de "Scraping" (Tarea 1.2.2) con la URL del feed de la fuente.
-Para cada artículo nuevo encontrado:
-Verifica si article.source_url ya existe en la tabla articles.
-Si no existe, crea un nuevo registro en la tabla articles con todos los campos necesarios.
-Asigna el team_id correcto (para el MVP, siempre el de River Plate).
-Manejo de Fallos: Si el scraping de una fuente falla, se registra el fallo y se actualiza el contador consecutive_failures para esa fuente. Si tiene éxito, consecutive_failures se resetea a 0.
-Consideraciones:
-Eficiencia en la consulta y el guardado de artículos para evitar cuellos de botella.
-Manejo de transacciones de base de datos para asegurar la integridad de los datos.
-Tarea 1.2.4: Implementar Sistema de Salud de Fuentes
-Descripción: Modificar la tabla sources e implementar la lógica que activa la cuarentena.
-Columnas Clave en sources:
-id: UUID (PK).
-name: TEXT (Nombre de la fuente, ej., "Olé").
-feed_url: TEXT (URL del feed RSS/Atom).
-team_id: UUID (FK a teams.id).
-status: ENUM ('active', 'quarantined') (Estado actual de la fuente, por defecto 'active').
-consecutive_failures: INTEGER (Contador de fallos seguidos, por defecto 0).
-quarantine_threshold: INTEGER (Número de fallos para ir a cuarentena, configurable, ej., 20).
-Lógica: Dentro del IngestionService (Tarea 1.2.3), después de intentar procesar una fuente:
-Si falla: source.consecutive_failures++. Si source.consecutive_failures >= source.quarantine_threshold, source.status = 'quarantined'.
-Si tiene éxito: source.consecutive_failures = 0.
-Consideraciones: Notificaciones (ej., vía Slack/email) al equipo si una fuente entra en cuarentena para revisión.
-Tarea 1.2.5: Implementar los "Cron Jobs" (Tareas Programadas)
-Descripción: Configurar la ejecución de los servicios de ingesta en Vercel.
-Configuración en Vercel:
-Se usarán las "Serverless Functions" y la funcionalidad de "Cron Jobs" de Vercel.
-High-Frequency Service: Un endpoint API (ej., /api/cron/ingest-active) que ejecuta el IngestionService para fuentes active. Programado para ejecutarse cada 30 minutos.
-Low-Frequency Service: Otro endpoint API (ej., /api/cron/check-quarantined) que ejecuta una versión modificada del IngestionService solo para fuentes quarantined. Programado para ejecutarse una vez al día.
-Consideraciones: Asegurarse de que los cron jobs tengan permisos y variables de entorno correctamente configurados en Vercel.
-Tarea 1.2.6: Implementar el Script de Purga de Datos
-Descripción: Crear un script o función que elimine artículos antiguos.
-Lógica:
-Se ejecutará diariamente (puede ser otro cron job en Vercel).
-Elimina todas las filas de la tabla articles donde published_at < (NOW() - INTERVAL '30 days').
-Consideraciones: El tiempo de ejecución del script debe ser fuera de las horas pico de uso de la aplicación para minimizar el impacto en el rendimiento.
-3. Rol del AI Agent para la Ingesta de Contenido (Historia 1.2)
-¡Clarificación Fundamental! Para la Historia 1.2, el "AI Agent" NO busca ni encuentra noticias en las URLs asignadas. Esa es la tarea del "Módulo de Scraping Básico" (Tarea 1.2.2) y del "Servicio de Ingesta Principal" (Tarea 1.2.3).
-El rol del "AI Agent" (o, más precisamente, de las APIs de IA) comienza después de que la Historia 1.2 ha cumplido su objetivo de obtener el raw_content del artículo y guardarlo en la base de datos.
-¿Cuándo se hace el llamado al AI Agent (en el contexto del flujo general)?
-Los llamados a los "AI Agents" se realizarán principalmente dentro del proceso de ingesta de la Historia 1.2, pero serán implementados como parte de las Historias 1.4a, 1.4b y 1.4c.
-El flujo será:
-Historia 1.2: IngestionService (backend) -> Obtiene el texto completo (raw_content) de un artículo de la web -> Lo guarda en articles (base de datos).
-Historia 1.4a (Resúmenes): Inmediatamente después de guardar el raw_content en la base de datos, el IngestionService (o un proceso adyacente) -> Llama al Agente de Generación de Texto de IA -> Para resumir el raw_content -> Guarda el ai_summary en la base de datos.
-Historia 1.4b (Agrupación): Inmediatamente después de guardar el raw_content, el IngestionService (o un proceso adyacente) -> Llama al Agente de Embeddings de IA -> Para generar un vector (embedding) del raw_content -> Guarda el embedding en la base de datos y compara para agrupar.
-Historia 1.4c (Jerarquización): Después de que varios artículos han sido agrupados por H1.4b, y antes de que se muestre en el feed -> Llama al Agente de Generación de Texto de IA -> Para determinar el artículo más completo dentro del grupo.
-4. Configuración del AI Agent
-La configuración de las API Keys de los "AI Agents" se gestionará de la siguiente manera:
-API Keys: Se necesitarán dos claves de API de Gemini, almacenadas como variables de entorno:
-GEMINI_API_KEY_TEXT_GENERATION: Para generar resúmenes (H1.4a) y determinar el artículo más completo (H1.4c).
-GEMINI_API_KEY_EMBEDDINGS: Para generar los embeddings (H1.4b).
-Ubicación: Estas variables de entorno se configurarán en .env.local para el desarrollo local y como "Environment Variables" en Vercel para los Cron Jobs en producción.
-Módulo de Servicio de IA (aiService.ts): Será el único lugar del código donde se accederán estas claves. Este módulo se encargará de:
-Inicializar los clientes de la API de Gemini (o el proveedor elegido).
-Manejar los prompts específicos para cada tarea de IA (resúmenes, puntos de información, etc.).
-Implementar la sanitización de la respuesta (H1.4a).
-Manejar los errores y reintentos en las llamadas a la API de IA.
-5. Notas Adicionales para el Desarrollador
-Resiliencia: El IngestionService debe ser extremadamente resiliente. Los fallos individuales (una fuente que no carga, una llamada a la IA que falla) no deben detener todo el proceso.
-Concurrencia: Considerar la posibilidad de procesar múltiples fuentes o múltiples llamadas a la IA de forma concurrente (ej., usando Promise.all) para acelerar el proceso, respetando los límites de rate limit de las APIs.
-Observabilidad: Es crucial implementar buen logging en el IngestionService para poder depurar problemas de fuentes o de llamadas a la IA. Cada fallo debe registrarse con suficiente detalle.
+Fase 1 – MVP: Epic 1 – Fundación y experiencia del hincha de River Plate
+
+Historia MVP-1: Ingesta de Contenido y Gestión de Salud de Fuentes
+Objetivo:
+Diseñar e implementar el sistema que obtiene noticias para el equipo principal (en el MVP: River Plate) desde diversas fuentes RSS/API y las guarda en la base de datos.
+El sistema debe también monitorear la “salud” de cada fuente, poniendo en cuarentena las problemáticas para evitar consumo innecesario de recursos.
+En el MVP, la lista de fuentes se cargará manualmente; en fases futuras la IA las descubrirá y actualizará.
+
+Pasos Técnicos:
+Base de datos:
+Crear tabla sources con campos:
+id (UUID, PK)
+name (nombre de la fuente)
+feed_url (URL RSS/API)
+team_id (FK a teams)
+status (active, quarantined)
+consecutive_failures (INT)
+quarantine_threshold (INT, configurable)
+Crear tabla articles con campos:
+id (UUID, PK)
+title (TEXT)
+source_url (TEXT, UNIQUE)
+published_at (TIMESTAMP)
+source_name (TEXT)
+team_id (FK)
+raw_content (TEXT)
+Scraper RSS:
+Implementar módulo que:
+Descargue y parsee feeds RSS/Atom.
+Extraiga título, URL, fecha, fuente.
+Visite cada source_url y extraiga el contenido desde HTML (cheerio o similar).
+Normalice texto (eliminar HTML innecesario).
+Servicio de ingesta:
+Iterar sobre sources con status=active.
+Guardar artículos nuevos, evitar duplicados (source_url UNIQUE).
+Actualizar consecutive_failures:
+Si >= quarantine_threshold → status='quarantined'.
+Resetear a 0 en caso de éxito.
+Cron Jobs:
+Alta frecuencia (/api/cron/ingest-active cada 30 min).
+Baja frecuencia (/api/cron/check-quarantined 1 vez/día).
+Purga:
+Cron diario que borre artículos con más de 30 días.
+
+UX/UI Guidelines (MVP):
+No hay UI directa para este módulo; el impacto se verá en el feed.
+Si no hay artículos recopilados, el feed debe mostrar mensaje claro (“Aún no hay noticias”).
+La UI del feed debe poblarse rápida y con datos consistentes.
+
+Criterios de Aceptación:
+El sistema ingiere al menos X artículos nuevos cada 30 min desde fuentes activas.
+Las fuentes que fallan repetidamente alcanzan el umbral y pasan a quarantined.
+Artículos duplicados (igual source_url) no se guardan.
+Artículos más antiguos de 30 días se eliminan automáticamente.
+En baja frecuencia, una fuente en quarantined que funcione vuelve a active.
+
+QA Test Cases:
+Flujo Ok: Fuente activa → ingesta exitosa → artículo nuevo en base.
+Quarantena: Fuente con URL inválida → incrementa consecutive_failures → pasa a quarantined.
+No duplicados: Ingresar manualmente artículo ya existente → sistema lo rechaza.
+Purga: Insertar artículo con fecha +40 días → cron lo elimina.
+Recuperación: En cuarentena, corregir URL → cron diario la reactiva.
+
+Historia MVP-2: Visualización de Feed Básico
+Objetivo:
+Diseñar la interfaz que muestra las noticias almacenadas en la tabla articles al usuario, ordenadas por fecha y con navegación hacia la fuente original.
+
+Pasos Técnicos:
+Backend/API:
+Crear endpoint /api/feed que:
+Consulta articles por team_id.
+Ordena por published_at descendente.
+Devuelve JSON con: título, resumen (si existe), fuente, fecha/hora, URL original.
+Frontend/UI:
+Página principal (/) que consume /api/feed.
+Componente ArticleCard:
+Props: título, fuente, fecha, resumen.
+Click → abre source_url en nueva pestaña (target="_blank").
+Estados UI:
+Cargando: spinner o texto “Cargando noticias…”.
+Vacío: mensaje claro “No hay noticias disponibles”.
+
+UX/UI Guidelines:
+Orden visual:
+Título → Resumen (si existe) → Fuente / Fecha.
+Resumen truncado a máximo 3 líneas con ellipsis.
+Fuente/Fecha en tipografía más pequeña y color secundario.
+Espaciado uniforme (8–12px entre elementos internos).
+
+Criterios de Aceptación:
+Feed carga en menos de 2 segundos en conexiones estándar.
+Títulos y resúmenes corresponden con lo almacenado en DB.
+Click en tarjeta abre fuente externa en nueva pestaña.
+Si no hay noticias, se muestra mensaje de estado vacío.
+Los elementos cargan siempre ordenados por fecha descendente.
+
+QA Test Cases:
+Verificar orden cronológico del feed.
+Simular estado vacío → mostrar mensaje correcto.
+Click abre artículo original en nueva pestaña.
+Estado de carga se muestra mientras responde API.
+Probar en móvil → tarjetas adaptadas y legibles.
+
+Historia MVP-3: Resúmenes por IA
+Objetivo:
+Generar para cada noticia un resumen breve y factual (2‑3 frases) usando IA, asegurando que el contenido sea 100 % fiable y basado solo en el texto original.
+
+Pasos Técnicos:
+Integrar aiService.ts con 3 funciones:
+extractKeyPoints(articleText): devuelve lista de hechos del texto, usando IA.
+generateSummaryFromKeyPoints(keyPoints): construye resumen usando solo lista de hechos.
+validateSummary(summary, articleText): segundo agente que coteja resumen con texto y aprueba/rechaza.
+Pipeline secuencial:
+Limpiar y normalizar raw_content.
+Ejecutar extractKeyPoints(raw_content).
+Ejecutar generateSummaryFromKeyPoints(keyPoints).
+Ejecutar validateSummary(summary, raw_content).
+Si RECHAZADO → regenerar con prompt más restrictivo.
+Si APROBADO → guardar resultado.
+DB update:
+Almacenar resumen validado en articles.ai_summary.
+Fallback:
+Si falla la IA o pasa límite de intentos → truncar primer párrafo del texto original como resumen provisional.
+
+UX/UI Guidelines:
+Resumen visible bajo título en el ArticleCard.
+Máximo 250 caracteres en vista feed, truncado si excede.
+Estilo tipográfico diferenciado del cuerpo (color secundario).
+
+Criterios de Aceptación:
+El resumen contiene solo información presente en el artículo original.
+Listado de puntos clave y resumen se conservan en logs para auditorías.
+Validación por segundo agente da APROBADO antes de mostrar al usuario.
+En caso de fallo, usar fallback seguro (truncar contenido real).
+
+QA Test Cases:
+Artículo con resumen IA comparado contra original → ninguna afirmación inventada.
+Intentar forzar contenido inventado → segundo agente lo rechaza.
+Validar truncado visual si resumen excede límite.
+Desactivar IA temporal → resumir desde primer párrafo del texto original.
+
+Historia MVP-4: Agrupación Semántica
+Objetivo:
+Detectar y agrupar artículos que tratan sobre el mismo evento.
+
+Pasos Técnicos:
+DB:
+Activar extensión pgvector.
+Añadir columna embedding (vector) a articles.
+IA Embeddings:
+Función generateEmbedding(articleText).
+Guardar vector en DB.
+Agrupación:
+Comparar embeddings nuevos con últimos X días.
+Si similitud > 0.9 → asignar mismo group_id.
+
+UX/UI Guidelines:
+Tarjeta agrupada muestra título del “mejor artículo” + icono "+X fuentes".
+Visual diferenciado (borde o fondo distinto).
+
+Criterios de Aceptación:
+Artículos similares tienen mismo group_id.
+Tarjetas agrupadas muestran número de fuentes.
+
+QA Test Cases:
+Dos artículos mismo evento → agrupar.
+Artículos distintos → no agrupar.
+Tarjeta agrupada indica número correcto de fuentes.
+
+Historia MVP-5: Jerarquización del Mejor Artículo
+Objetivo:
+Seleccionar y destacar el artículo más completo dentro de un grupo, usando conteo factual validado por IA.
+
+Pasos Técnicos:
+Para cada artículo del grupo → ejecutar extractKeyPoints().
+Contar cantidad de hechos únicos vs otros artículos.
+Seleccionar artículo con mayor puntuación de hechos únicos.
+Validar destacado con segundo agente → confirmar que contiene más hechos y todos están presentes.
+Guardar featured_article_id en article_groups.
+
+UX/UI Guidelines:
+Vista expandida del grupo: artículo destacado primero con ⭐.
+Fuentes secundarias debajo en lista.
+
+Criterios de Aceptación:
+Artículo destacado tiene mayor puntaje de información única.
+Algoritmo documentado y reproducible.
+UI muestra destacado primero con metadatos completos.
+
+QA Test Cases:
+Comparar elegido vs conteo manual.
+Insertar dato inventado → verificación lo rechaza.
+Cambiar grupo → recalcular destacado.
+
+Historia MVP-6: Engagement Diario
+Objetivo:
+Generar (en MVP) efemérides y foto del día desde base manual, pero usar pipeline IA para validar y sintetizar el texto.
+
+Pasos Técnicos (MVP):
+Tabla ephemerides con campos (id, team_id, date, title, importance) cargada manualmente.
+Leer entrada de efeméride manual de tabla.
+IA extractKeyPoints() del texto origen.
+Generar descripción usando solo puntos clave.
+Validar con segundo agente contra texto origen.
+Guardar resultado en daily_content para entrega.
+Proceso diario selecciona efeméride por fecha e importancia.
+Foto del día subida manualmente o obtenida de fuente oficial pré-configurada.
+
+UX/UI Guidelines:
+Tarjeta efeméride: tono sepia, icono pelota antigua.
+Tarjeta foto: imagen cuadrada, link original.
+
+Criterios de Aceptación:
+Tarjeta efeméride aparece cada día, consistente con datos originales.
+Validación antes de publicar en feed.
+Foto del día visible y clic abre fuente original.
+
+QA Test Cases:
+Fecha con efeméride → tarjeta correcta.
+Texto inventado → rechazo IA.
+Foto visible y abre link original.
+Sin foto → tarjeta oculta.
+
+Fase 2 – Funcionalidades Premium y Expansión multi-equipo (IA Progressiva)
+💰 Monetización: Todas las funcionalidades en Fase 2 están disponibles sólo con suscripción activa. El MVP seguirá siendo gratuito con contenido básico de Epic 1.
+
+Historia F2-1: Autenticación y Perfil de Usuario
+Objetivo:
+Permitir que el usuario se registre/inicie sesión, guarde y recupere sus preferencias: equipo principal, equipos secundarios, configuración premium y personalización explícita.
+Debe integrarse con Supabase Auth para almacenamiento seguro y escalable.
+Disponible sólo con suscripción activa para guardar y aplicar configuraciones Premium.
+
+Pasos Técnicos:
+Backend – Supabase Auth:
+Configurar autenticación por email/contraseña.
+Crear tabla user_profiles vinculada por auth.user_id:
+primary_team_id (FK a teams)
+secondary_team_ids (array de FK)
+subscription_status
+preferences (JSON)
+Frontend:
+Pantalla de login/registro.
+Validación en tiempo real de email y contraseñas.
+Form para configurar equipo principal y secundarios (máximo X secundarios).
+Persistencia:
+Guardar en Supabase al confirmar selección.
+Recuperar datos en login para aplicar configuración automática.
+
+UX/UI Guidelines:
+Formularios simples, mensajes de error inline.
+Selección de equipos con logos y nombres visibles.
+Indicar claramente qué equipo es principal y cuales son secundarios.
+
+Criterios de Aceptación:
+Usuario puede crear cuenta y loguearse correctamente.
+Perfil guarda correctamente equipo principal y secundarios.
+La configuración se aplica automáticamente después de login.
+No se permite tener “sin equipo principal”.
+
+QA Test Cases:
+Registro con email válido, login exitoso.
+Intentar login con credenciales incorrectas → error mostrado.
+Guardar perfil y hacer logout/login → configuración persiste.
+Intentar borrar equipo principal → se rechaza.
+
+
+Historia F2-2: Modo Rival Automático con IA
+Objetivo:
+Mostrar feed especial del equipo principal con noticias de sus rivales predeterminados, priorizando automáticamente noticias negativas.
+La lista de rivales es inicial manualmente y luego gestionada y ajustada por IA.
+Disponible sólo con suscripción activa.
+
+Pasos Técnicos:
+DB:
+Tabla rivalries: team_id, rival_team_id, rank.
+Insertar dataset inicial.
+IA Rival Manager:
+Agente IA que, cada X días, analiza resultados y cobertura mediática para confirmar relevancia de rivalidad.
+Ajusta lista en rivalries.
+Clasificación Noticias:
+Función IA classifyRivalNews(text, rivalName):
+
+
+IA extractKeyPoints() del texto.
+Clasifica la noticia como NEGATIVA, NEUTRA o POSITIVA para [rivalName].
+Validar con segundo agente que la clasificación usa hechos reales.
+Guardar en articles.rival_sentiment.
+Feed API:
+/api/feed?mode=rivals: filtrado solo rivales del equipo principal.
+Ordenado: NEGATIVA → NEUTRA → POSITIVA → fecha.
+
+UX/UI Guidelines:
+Toggle “Modo Rival” en barra superior.
+Tarjetas muestran escudo rival + distintivo visual según sentimiento:
+NEGATIVA: borde rojo oscuro.
+NEUTRA: gris.
+POSITIVA: verde.
+
+Criterios de Aceptación:
+Rivales detectados automáticamente según equipo principal.
+Feed muestra solo rivales.
+Noticias ordenadas por sentimiento (NEGATIVA > NEUTRA > POSITIVA).
+Validación aprobada antes de mostrar.
+UI refleja rivales y sentimiento con distintivos claros.
+
+QA Test Cases:
+Seleccionar River Plate → ver Boca, Racing, Independiente.
+Inyectar noticia negativa → aparece primero.
+Toggle off → feed normal.
+IA ajusta rivales tras cambio en contexto deportivo.
+
+
+Historia F2-3: Personalización Visual Automática con IA
+Objetivo:
+Configurar automáticamente la apariencia de la app (colores oficiales, escudo actual, banners, camisetas históricas) según el equipo principal, gracias a un agente IA que obtiene y mantiene esos assets.
+Disponible sólo con suscripción activa.
+
+Pasos Técnicos:
+DB:
+Tabla teams_assets: team_id, primary_color, secondary_color, logo_url, banner_url, jersey_image_url.
+IA Asset Manager:
+Scraper de fuentes oficiales y de prensa para obtener assets actualizados.
+Clasificación y validación de assets.
+Actualización automática de teams_assets.
+Frontend:
+Context React aplica tema y assets en cada render basado en primary_team_id.
+
+UX/UI Guidelines:
+Respetar identidad visual oficial.
+Evitar problemas de contraste.
+Assets adaptados para mobile y desktop.
+
+Criterios de Aceptación:
+Cambio de equipo principal actualiza de forma automática colores/banners/camisetas.
+Assets cargan sin distorsión.
+Nuevos assets detectados por IA y aplicados.
+
+QA Test Cases:
+Cambiar equipo principal → UI actualiza assets.
+Asset dañado o con error → IA repone versión funcional.
+Verificar contraste en colores oscuros/claro.
+
+
+Historia F2-4: Motor de Personalización Explícita Premium
+Objetivo:
+Ajustar el orden/prioridad del feed según preferencias explícitas del usuario sobre tipos de noticias.
+IA clasifica y etiqueta las noticias.
+Disponible sólo con suscripción activa.
+
+Pasos Técnicos:
+DB:
+Tabla user_preferences: user_id, category_id, weight.
+IA Categorization:
+Función categorizeNews(text) asigna categoría: mercado de pases, tácticas, juveniles, etc.
+Feed Ponderado:
+Query ordena noticias por peso categoría + fecha.
+
+UX/UI Guidelines:
+Selector simple con checklist y sliders de prioridad.
+Mostrar categoría de noticia en tarjeta.
+
+Criterios de Aceptación:
+Feed reacciona dinámicamente a cambios en preferencias.
+Categorías correctas en base a contenido.
+UI muestra categoría de cada noticia.
+
+QA Test Cases:
+Seleccionar "Mercado de pases" como prioridad alta → feed muestra más de esa categoría.
+Cambiar slider → feed reordena inmediatamente.
+Validar IA asigna categoría correcta a muestra de artículos.
+
+
+Historia F2-5: Multi-equipo Premium (Principal + Secundarios)
+Objetivo:
+Permitir seguir un equipo principal y varios secundarios en el feed. Rivales automáticos y assets también gestionados por IA.
+Disponible sólo con suscripción activa.
+
+Pasos Técnicos:
+DB:
+primary_team_id y secondary_team_ids en user_profiles.
+Feed Multi:
+Endpoint combina noticias de todos los equipos seleccionados.
+Etiquetas por equipo.
+IA Assets/Rivales:
+IA mantiene lista rivales y assets para secundarios.
+
+UX/UI Guidelines:
+Escudo y nombre del equipo visibles en cada tarjeta.
+Color/acento según equipo.
+Filtro rápido por equipo activo.
+
+Criterios de Aceptación:
+Siempre hay un equipo principal definido.
+Noticias etiquetadas correctamente por equipo.
+Filtro por equipo funciona correctamente.
+
+QA Test Cases:
+River principal + Madrid/Boca secundarios → feed mixto etiquetado.
+Filtrar por Boca → solo noticias Boca.
+IA actualiza rivales y assets secundarios semanalmente.
+
+
+Historia F2-6: Engagement Diario IA
+Objetivo:
+Automatizar completamente el contenido diario (efemérides, foto del día) con IA para todos los equipos configurados por el usuario.
+Disponible sólo con suscripción activa.
+
+Pasos Técnicos:
+IA Content Agent:
+Buscar eventos históricos relevantes según fecha y equipo.
+Ejecutar extractKeyPoints() para efeméride.
+Generar texto contextual desde puntos clave.
+Buscar y seleccionar foto actual en redes oficiales/prensa.
+Validar con segundo agente relevancia y formato contra fuente original antes de guardar.
+DB:
+Tabla daily_content: team_id, date, type (efemeride/photo), content, image_url.
+Cron Diario:
+Ejecuta IA agent y pobla daily_content.
+
+UX/UI Guidelines:
+Tarjeta efeméride con look vintage.
+Tarjeta foto con imagen cuadrada y link a fuente original.
+
+Criterios de Aceptación:
+IA genera efeméride y foto sin intervención humana.
+Contenido relevante y bien formateado.
+Tarjetas visibles y clicables en feed.
+
+QA Test Cases:
+Fecha con evento → IA lo detecta y muestra.
+No hay foto → tarjeta no mostrada.
+Foto clic → abre fuente original.
+
+Fase 3 – IA Full Automation Multi-deporte/Eventos Especiales
+💰 Monetización: Todas las funcionalidades de Fase 3 son Premium, accesibles sólo con suscripción activa.
+
+Historia F3-1: Nuevo Deporte con Equipo Principal (IA Full Automation)
+Objetivo:
+Permitir que el usuario incorpore un nuevo deporte (ej. NBA, Fórmula 1, Rugby, etc.) seleccionando un equipo principal obligatorio y opcionales secundarios, con todo el feed configurado automáticamente por IA —incluyendo rivales, fuentes, assets visuales y contenido de engagement—.
+Disponible sólo con suscripción activa.
+
+Pasos Técnicos:
+DB – Deporte y Equipos:
+Añadir deporte en sports (id, key), si no existe.
+Añadir equipos del deporte en teams con relación sport_id.
+Poner marcas debut_date y last_updated para control de IA.
+IA Agents:
+Discovery Agent:
+Consultar APIs oficiales (NBA, FIA, etc.) y sitios especializados para obtener el listado de equipos, rivales históricos y actuales, assets oficiales (escudo, colores).
+Rivals Agent:
+Construir tabla rivalries automáticamente para estos equipos.
+Feed Sources Agent:
+Buscar y registrar en sources feeds/news API relevantes para cada equipo.
+Frontend:
+UX de selección del deporte y equipo principal vía dropdown con logos auto-cargados de teams_assets.
+Selector opcional de secundarios.
+Backend:
+Adaptar /api/feed y /api/feed?mode=rivals para filtrar por sport_id y equipos seleccionados.
+
+UX/UI Guidelines:
+Paso de selección obligatorio antes de ver contenido del nuevo deporte.
+Cabecera con escudo y colores del equipo principal.
+Modal de confirmación que muestra rivales detectados automáticamente.
+Tarjetas manteniendo estilo global del producto pero adaptadas al deporte (ej. marcador de partido NBA).
+
+Criterios de Aceptación:
+Usuario selecciona deporte y equipo principal; rivales y fuentes se definen automáticamente por IA.
+Feed carga contenido del equipo y rivales sin intervención manual.
+Assets visuales cargan y aplican inmediatamente.
+Enganche diario (efemérides/fotos) de ese equipo generados automáticamente.
+
+QA Test Cases:
+Elegir NBA + Lakers → Feed con noticias Lakers más rivales auto-detectados (ej. Celtics).
+Cambiar equipo principal → UI, rivales y assets se actualizan de inmediato.
+Verificar que las fuentes registradas funcionan y proporcionan contenido relevante.
+Validar que assets visuales cumplen criterios de contraste/responsividad.
+
+
+Historia F3-2: Evento Especial con Equipo(s) a Seguir (IA Full Automation)
+Objetivo:
+Activar un módulo de evento (Copa del Mundo, Champions League, Eurobasket, etc.) donde el usuario debe elegir un equipo principal obligatorio y opcionales secundarios de la competición. IA configura todo: rivales contextuales, fuentes, assets y engagement.
+Disponible sólo con suscripción activa.
+
+Pasos Técnicos:
+DB – Eventos y Equipos:
+Tabla event_modules: id, name, sport_id, status (active/inactive), start_date, end_date.
+Tabla event_teams: equipos participantes, sport_id.
+Assets en event_teams_assets.
+IA Agents:
+Event Discovery Agent:
+Consultar APIs oficiales (FIFA, UEFA, etc.), scraping controlado para fichas de equipos participantes + fixtures.
+Rivals Agent:
+Determinar rivales principales según contexto del evento (ej. misma fase de clasificación, históricos).
+Feed Sources Agent:
+Detectar y registrar fuentes específicas del evento y cada equipo.
+Frontend:
+UX para elegir equipo principal y secundarios del evento: vista con logos y banderas extraídas por IA.
+Indicador de evento activo en cabecera del feed.
+Backend:
+/api/feed?event_id= para filtrar noticias de equipos elegidos y rivales.
+Integrar Modo Rival, personalización visual y motor de preferencias igual que en modos normales.
+
+UX/UI Guidelines:
+Branding del evento visible (logo del torneo, colores secundarios).
+Tarjetas con distinción si es equipo de evento o rival.
+Feed estructurado igual que en fases normales para consistencia.
+
+Criterios de Aceptación:
+Al activar evento, usuario elige equipo principal; IA define rivales y assets del evento automáticamente.
+Feed muestra contenido solo de equipos seleccionados/rivales.
+Assets visuales adaptados al branding del evento y equipo.
+Contenido diario específico del torneo generado por IA.
+
+QA Test Cases:
+Activar Copa del Mundo, elegir Argentina → Feed con Argentina y rivales auto-detectados.
+Cambiar equipo principal del evento → Feed y visuales actualizados.
+Verificar que fuentes funcionan y se actualizan durante el evento.
+Validar que contenido diario se produce sin intervención.
+
+
+Historia F3-3: Extensión IA Premium Cross-Context
+Objetivo:
+Extender todas las funciones premium y IA automation a cualquier equipo, deporte o evento. Garantizar consistencia en clasificación, agrupación, jerarquización y visualización.
+Disponible sólo con suscripción activa.
+
+Pasos Técnicos:
+IA Agents Centralizados:
+Unificar prompts y lógica de:
+Generación de resúmenes.
+Embeddings para agrupación.
+Clasificación de rivalidades.
+Actualización de assets visuales.
+Motor de preferencias.
+Backend:
+Servicios multi-contexto: no duplicar lógica por deporte/evento, parametrizar por sport_id y context_id.
+Frontend:
+UI coherente en todos contextos y dispositivos.
+
+UX/UI Guidelines:
+Experiencia y diseño visual consistente; cambios solo en branding por equipo/evento.
+Modo Rival y preferencias accesibles en cualquier contexto.
+
+Criterios de Aceptación:
+IA produce y actualiza contenido automáticamente en todos contextos (equipo, deporte, evento).
+Modo Rival funciona correctamente en cualquier deporte/evento.
+Motor de personalización mantiene orden/filtrado esperado sin errores cross-contexto.
+
+QA Test Cases:
+Activar modo rival en NBA → ver rivales auto-detectados y noticias priorizadas.
+Ejecutar motor de preferencias en evento Copa del Mundo → feed ordenado según configuración.
+Cambiar equipo principal mientras un evento está activo → todo se actualiza sin intervención manual.
+
+
+💡 Resumen Fase 3:
+Equipo principal siempre obligatorio en cada deporte/evento.
+Rivales, fuentes, assets, efemérides, fotos totalmente gestionados por IA.
+Mínimo mantenimiento manual: solo revisión de anomalías o ajustes de prompts/modelos.
