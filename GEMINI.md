@@ -65,7 +65,7 @@ This directory houses reusable UI components.
 
 ### `lib/`
 This directory contains utility functions, services, and configurations.
-*   `aiService.ts`: Service for interacting with AI models. **Updated**: `clusterArticlesByTheme` prompt is now stricter to avoid generic articles and includes logic to filter out logo images. `summarizeThemedArticles` now generates a JSON object with both a `shortSummary` and a `fullSummary`. The `generateContentWithGemini` function includes a retry mechanism for API stability. The `filterRelevantArticles` prompt now includes article content for more accurate filtering. The `extractRelevantLinksFromHtml` function's HTML content limit has been increased from 15,000 to 50,000 characters to improve link discovery. The `teamKeywords` parameter was removed as it was unused. The `clusterArticlesByTheme` function now includes fallback logic for image selection: it prioritizes valid, non-generic images, but will use any available image as a fallback if no valid ones are found.
+*   `aiService.ts`: Service for interacting with AI models. **Updated**: `clusterArticlesByTheme` prompt is now stricter to avoid generic articles and includes logic to filter out logo images. `summarizeThemedArticles` now generates a JSON object with a `fullSummary` (a single, objective paragraph) and a `shortSummary` (a single, concise sentence). The `generateContentWithGemini` function includes a retry mechanism for API stability. The `filterRelevantArticles` prompt now includes article content for more accurate filtering. The `extractRelevantLinksFromHtml` function's HTML content limit has been increased from 15,000 to 50,000 characters to improve link discovery. The `teamKeywords` parameter was removed as it was unused. The `clusterArticlesByTheme` function now includes fallback logic for image selection: it prioritizes valid, non-generic images, but will use any available image as a fallback if no valid ones are found.
 *   `config.ts`: Application configuration settings.
 *   `sanitize.ts`: Utility for sanitizing content.
 *   `scrapingService.ts`: Service for fetching and parsing HTML content. **Updated**: Import paths for local modules (`aiService`) have been corrected. Type annotations for Cheerio elements (`cheerio.Cheerio<any>` replaced with `cheerio.Cheerio<Element>` and `import { Element } from 'domhandler';`) have been updated for better type safety.
@@ -110,7 +110,6 @@ The database schema has been significantly updated.
     *   `url` (TEXT)
     *   `source_name` (TEXT)
     *   `title` (TEXT)
-    *   **`raw_content` (TEXT, new column for the full text of the original article)**
 
 ## AI-Driven Ingestion Workflow
 
@@ -121,7 +120,7 @@ The ingestion process is orchestrated by `scripts/cluster-and-ingest.ts`.
 3.  **Scrape & Validate**: Scrapes all potential article links from each source. After fetching the content of each link, it uses an improved AI prompt (which now includes the article's content) to filter for articles that are truly relevant to the team.
 4.  **AI Clustering**: Groups validated articles using a strict thematic prompt.
 5.  **AI Summarization**: **Updated** - For each theme, the AI now generates a JSON object with both a `shortSummary` (for previews) and a `fullSummary` (for detail pages).
-6.  **Save to Database**: **Updated** - The script saves the themed article, including both the short and full summaries, to the `themed_articles` table. It also now stores the `raw_content` of each original article in the `original_article_links` table.
+6.  **Save to Database**: **Updated** - The script saves the themed article, including both the short and full summaries, to the `themed_articles` table.
 7.  **Robust Error Handling**: The process includes `try/catch` blocks and an automatic retry mechanism for the AI service calls.
 
 ## Vercel Cron Jobs
