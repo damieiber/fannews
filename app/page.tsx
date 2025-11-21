@@ -5,6 +5,7 @@ import { NewsCard } from '@/components/cards/NewsCard';
 import { EfemeridesCard } from '@/components/cards/EfemeridesCard';
 import type { FeedItem, GroupedNewsItem } from '@/lib/types';
 import Image from 'next/image';
+import Link from 'next/link';
 
 interface Efemeride {
   date: string;
@@ -54,47 +55,67 @@ export default function Home() {
   const previewArticles = items && items.length > 1 ? items.slice(1, 3) : [];
 
   return (
-    <div className="w-full px-4 sm:px-6 lg:px-8 py-8">
-      <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-2">FanNews</h1>
-      <p className="text-lg text-gray-600 dark:text-gray-400 mb-8">
-        Tu dosis diaria de noticias deportivas, seleccionadas por IA.
-      </p>
-
+    <div className="w-full px-4 sm:px-6 lg:px-8 py-2">
       {error && <p className="text-center text-red-600 bg-red-100 dark:bg-red-900/30 p-4 rounded-lg mb-8">{error}</p>}
 
       {/* Main Grid Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Left Column - News */}
-        <div className="lg:col-span-2 space-y-8">
+        <div className="lg:col-span-2 space-y-10">
           {/* Featured Article */}
           {featuredArticle && (
-            <div>
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Noticia Destacada</h2>
+            <section>
+              <h2 className="text-2xl font-black text-foreground mb-6 uppercase tracking-tighter border-l-4 border-primary pl-3">
+                Noticia Destacada
+              </h2>
               <a
                 href={`/news/${featuredArticle.id}`}
-                className="block group bg-white dark:bg-gray-900/50 rounded-lg overflow-hidden border border-gray-200 dark:border-gray-800 hover:border-blue-500 dark:hover:border-blue-500 transition-colors duration-300"
+                className="block group bg-card rounded-xl overflow-hidden border border-border hover:border-primary/50 hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
               >
                 {featuredArticle.imageUrl && (
-                  <div className="relative h-64 md:h-80">
-                    <Image src={featuredArticle.imageUrl} alt={featuredArticle.title} fill style={{ objectFit: 'cover' }} />
+                  <div className="relative h-64 md:h-96 overflow-hidden">
+                    <Image 
+                      src={featuredArticle.imageUrl} 
+                      alt={featuredArticle.title} 
+                      fill 
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-70 transition-opacity duration-300" />
+                    <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8">
+                      <span className="inline-block px-3 py-1 mb-3 text-xs font-bold text-white bg-primary rounded-full uppercase tracking-wider">
+                        {featuredArticle.articles.length > 1 ? 'Cobertura Especial' : featuredArticle.articles[0]?.source.name}
+                      </span>
+                      <h3 className="text-2xl md:text-4xl font-black text-white leading-tight mb-3 group-hover:text-gray-100 transition-colors drop-shadow-lg">
+                        {featuredArticle.title}
+                      </h3>
+                      <p className="text-gray-200 line-clamp-2 md:line-clamp-3 text-sm md:text-base max-w-2xl drop-shadow-md">
+                        {featuredArticle.shortSummary || featuredArticle.aiSummary}
+                      </p>
+                    </div>
                   </div>
                 )}
-                <div className="p-6">
-                  <h3 className="text-2xl font-bold text-gray-900 dark:text-white leading-tight group-hover:underline">
-                    {featuredArticle.title}
-                  </h3>
-                  <p className="mt-3 text-gray-600 dark:text-gray-400 line-clamp-3">
-                    {featuredArticle.shortSummary || featuredArticle.aiSummary}
-                  </p>
-                </div>
+                {!featuredArticle.imageUrl && (
+                   <div className="p-8">
+                      <h3 className="text-3xl font-black text-foreground leading-tight mb-4 group-hover:text-primary transition-colors">
+                        {featuredArticle.title}
+                      </h3>
+                      <p className="text-muted-foreground line-clamp-3 text-lg">
+                        {featuredArticle.shortSummary || featuredArticle.aiSummary}
+                      </p>
+                   </div>
+                )}
               </a>
-            </div>
+            </section>
           )}
 
           {/* Preview Articles */}
           {previewArticles.length > 0 && (
-            <div>
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Últimas Noticias</h2>
+            <section>
+              <Link href="/feed">
+                <h2 className="text-2xl font-black text-foreground mb-6 uppercase tracking-tighter border-l-4 border-primary pl-3 hover:text-primary transition-colors cursor-pointer">
+                  Últimas Noticias
+                </h2>
+              </Link>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {previewArticles.map((item) => {
                   const group = item as GroupedNewsItem;
@@ -113,24 +134,22 @@ export default function Home() {
                   );
                 })}
               </div>
-              <div className="mt-8 text-center">
+              <div className="mt-10 text-center">
                 <a
                   href="/feed"
-                  className="inline-flex items-center justify-center px-8 py-3 text-base font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-full transition-colors duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
+                  className="inline-flex items-center justify-center px-8 py-3 text-sm font-bold text-white bg-black hover:bg-primary rounded-full transition-all duration-300 shadow-lg hover:shadow-primary/30 transform hover:-translate-y-1 uppercase tracking-widest border border-gray-800 hover:border-primary"
                 >
                   Ver más noticias
                 </a>
               </div>
-            </div>
+            </section>
           )}
 
           {/* Loading State */}
           {!items && !error && (
-            <div className="space-y-6">
-              <div className="rounded-xl border border-gray-200 dark:border-gray-800 p-6 animate-pulse bg-white/40 dark:bg-gray-900/40">
-                <div className="h-64 w-full bg-gray-300 dark:bg-gray-700 rounded-lg mb-4"></div>
-                <div className="h-6 w-3/4 bg-gray-300 dark:bg-gray-700 rounded mb-2"></div>
-                <div className="h-4 w-full bg-gray-300 dark:bg-gray-700 rounded"></div>
+            <div className="space-y-10">
+              <div className="rounded-xl border border-border p-0 overflow-hidden animate-pulse bg-card h-96">
+                <div className="h-full w-full bg-muted"></div>
               </div>
             </div>
           )}
@@ -138,12 +157,16 @@ export default function Home() {
 
         {/* Right Column - Efemerides */}
         <div className="lg:col-span-1">
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Efemérides del Día</h2>
+          <Link href="/efemerides">
+            <h2 className="text-2xl font-black text-foreground mb-6 uppercase tracking-tighter border-l-4 border-primary pl-3 hover:text-primary transition-colors cursor-pointer">
+              Efemérides
+            </h2>
+          </Link>
           {todayEfemeride ? (
             <EfemeridesCard efemeride={todayEfemeride} isToday={true} />
           ) : (
-            <div className="rounded-xl border border-gray-200 dark:border-gray-800 p-6 animate-pulse bg-white/40 dark:bg-gray-900/40">
-              <div className="h-48 w-full bg-gray-300 dark:bg-gray-700 rounded-lg"></div>
+            <div className="rounded-xl border border-border p-6 animate-pulse bg-card h-64">
+              <div className="h-full w-full bg-muted rounded-lg"></div>
             </div>
           )}
         </div>

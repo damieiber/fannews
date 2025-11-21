@@ -14,10 +14,10 @@ interface EfemeridesCardProps {
 }
 
 const typeStyles = {
-  match: 'bg-gradient-to-br from-blue-500 to-blue-600',
-  birth: 'bg-gradient-to-br from-purple-500 to-purple-600',
-  title: 'bg-gradient-to-br from-yellow-500 to-orange-500',
-  generic: 'bg-gradient-to-br from-gray-500 to-gray-600',
+  match: 'bg-gradient-to-br from-primary to-red-800',
+  birth: 'bg-gradient-to-br from-zinc-800 to-black',
+  title: 'bg-gradient-to-br from-yellow-500 to-amber-600',
+  generic: 'bg-gradient-to-br from-gray-500 to-gray-700',
 };
 
 const typeIcons = {
@@ -33,33 +33,33 @@ export function EfemeridesCard({ efemeride, isToday = false }: EfemeridesCardPro
 
   return (
     <div
-      className={`relative overflow-hidden rounded-xl border transition-all duration-300 hover:scale-[1.02] ${
+      className={`relative overflow-hidden rounded-xl border transition-all duration-300 hover:scale-[1.02] hover:shadow-xl ${
         isToday
-          ? 'border-red-500 shadow-lg shadow-red-500/20 dark:shadow-red-500/30'
-          : 'border-gray-200 dark:border-gray-800 hover:border-blue-500 dark:hover:border-blue-500'
+          ? 'border-primary shadow-lg shadow-primary/20'
+          : 'border-border hover:border-primary/50'
       }`}
     >
       {/* Background gradient */}
-      <div className={`${typeStyles[efemeride.type]} p-6 text-white`}>
+      <div className={`${typeStyles[efemeride.type]} p-6 text-white h-full flex flex-col`}>
         {/* Date badge */}
         <div className="flex items-start justify-between mb-4">
-          <div className="bg-white/20 backdrop-blur-sm rounded-lg px-3 py-1.5 text-sm font-semibold">
+          <div className="bg-white/20 backdrop-blur-md rounded-lg px-3 py-1.5 text-sm font-bold tracking-wider">
             {formattedDate}
           </div>
-          <div className="text-3xl">{typeIcons[efemeride.type]}</div>
+          <div className="text-3xl drop-shadow-md">{typeIcons[efemeride.type]}</div>
         </div>
 
         {/* Content */}
-        <div>
-          <div className="text-sm font-medium opacity-90 mb-2">{efemeride.year}</div>
-          <h3 className="text-xl font-bold mb-2 leading-tight">{efemeride.title}</h3>
-          <p className="text-white/90 text-sm leading-relaxed">{efemeride.description}</p>
+        <div className="flex-grow">
+          <div className="text-sm font-medium opacity-90 mb-1">{efemeride.year}</div>
+          <h3 className="text-2xl font-black mb-3 leading-tight tracking-tight">{efemeride.title}</h3>
+          <p className="text-white/90 text-sm leading-relaxed font-medium">{efemeride.description}</p>
         </div>
 
         {/* Today badge */}
         {isToday && (
           <div className="absolute top-3 right-3">
-            <span className="bg-red-600 text-white text-xs font-bold px-2 py-1 rounded-full shadow-lg animate-pulse">
+            <span className="bg-white text-primary text-[10px] font-black px-2 py-1 rounded-full shadow-lg animate-pulse uppercase tracking-widest">
               HOY
             </span>
           </div>

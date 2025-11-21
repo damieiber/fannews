@@ -22,43 +22,64 @@ export default async function NewsDetail({ params }: { params: { id: string } })
   }
 
   return (
-    <div className='space-y-6'>
-      <Link href='/' className='inline-flex items-center text-red-600 hover:text-red-700 transition-colors mb-4'>
-        <ChevronLeft className='h-5 w-5 mr-1' /> Volver al Feed
+    <div className='max-w-4xl mx-auto py-6 px-4 sm:px-6 lg:px-8'>
+      <Link href='/' className='inline-flex items-center text-muted-foreground hover:text-primary transition-colors mb-6 font-medium group'>
+        <ChevronLeft className='h-5 w-5 mr-1 group-hover:-translate-x-1 transition-transform' /> Volver al Inicio
       </Link>
 
-      {article.image_url && (
-        <div className="relative w-full h-64 md:h-96 rounded-lg overflow-hidden shadow-lg mb-6">
-          <Image
-            src={article.image_url}
-            alt={`Imagen para la noticia: ${article.title}`}
-            fill
-            style={{ objectFit: 'cover' }}
-            priority // Prioritize loading this image as it's the LCP
-          />
-        </div>
-      )}
-
-      <Card>
-        <CardHeader>
-          <CardTitle className='text-2xl font-bold'>{article.title}</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <p className='text-base mb-4 whitespace-pre-line'>{article.summary}</p>
-          <h3 className='font-semibold mt-6 mb-3'>Fuentes Originales</h3>
-          <div className='space-y-3'>
-            {article.original_article_links.map((link: OriginalArticleLink) => (
-              <div key={link.id} className='border rounded-lg p-3 hover:bg-gray-50 transition-colors'>
-                <div className='font-medium'>{link.title}</div>
-                <div className='text-xs text-gray-500 mb-1'>{link.source_name}</div>
-                <a className='text-red-600 text-sm' href={link.url} target='_blank' rel='noopener noreferrer'>
-                  Leer artículo completo →
-                </a>
-              </div>
-            ))}
+      <article className="bg-card rounded-2xl overflow-hidden border border-border shadow-sm">
+        {article.image_url && (
+          <div className="relative w-full h-64 md:h-[400px]">
+            <Image
+              src={article.image_url}
+              alt={`Imagen para la noticia: ${article.title}`}
+              fill
+              className="object-cover"
+              priority
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+            <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8">
+               <h1 className='text-3xl md:text-4xl font-black text-white leading-tight drop-shadow-lg'>{article.title}</h1>
+            </div>
           </div>
-        </CardContent>
-      </Card>
+        )}
+        
+        {!article.image_url && (
+            <div className="p-6 md:p-8 border-b border-border">
+                <h1 className='text-3xl md:text-4xl font-black text-foreground leading-tight'>{article.title}</h1>
+            </div>
+        )}
+
+        <div className="p-6 md:p-8">
+          <div className='prose prose-lg dark:prose-invert max-w-none mb-10'>
+            <p className='text-lg leading-relaxed text-muted-foreground whitespace-pre-line'>{article.summary}</p>
+          </div>
+
+          <div className="border-t border-border pt-8">
+            <h3 className='text-xl font-bold mb-4 flex items-center gap-2'>
+              <span className="w-1 h-6 bg-primary rounded-full"></span>
+              Fuentes Originales
+            </h3>
+            <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
+              {article.original_article_links.map((link: OriginalArticleLink) => (
+                <a 
+                  key={link.id} 
+                  href={link.url} 
+                  target='_blank' 
+                  rel='noopener noreferrer'
+                  className='block p-4 rounded-xl border border-border bg-muted/30 hover:bg-muted hover:border-primary/30 transition-all duration-300 group'
+                >
+                  <div className='font-bold text-foreground group-hover:text-primary transition-colors line-clamp-1'>{link.title}</div>
+                  <div className='text-xs text-muted-foreground mt-1 flex justify-between items-center'>
+                    <span>{link.source_name}</span>
+                    <span className="text-primary font-medium opacity-0 group-hover:opacity-100 transition-opacity">Leer nota →</span>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </article>
     </div>
   );
 }

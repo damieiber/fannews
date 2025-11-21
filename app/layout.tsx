@@ -28,9 +28,9 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <div className='min-h-screen flex flex-col bg-gradient-to-b from-red-50 via-white to-gray-50 dark:from-gray-950 dark:via-gray-900 dark:to-gray-950'>
+          <div className='min-h-screen flex flex-col bg-background font-sans antialiased selection:bg-primary/20 selection:text-primary'>
             <Header />
-            <main className='w-full max-w-7xl mx-auto flex-grow p-4 pt-32'>
+            <main className='w-full max-w-7xl mx-auto flex-grow px-4 sm:px-6 lg:px-8 pb-8 pt-12 sm:pt-16'>
               {children} {/* Aquí se renderizarán las páginas (como page.tsx) */}
             </main>
             <Footer />
