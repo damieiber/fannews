@@ -20,36 +20,49 @@ export function NewsCard({ id, title, aiSummary, shortSummary, sourceName, publi
 
   return (
     <LinkNext href={href} className="block group h-full">
-      <Card className="h-full flex flex-col bg-white dark:bg-gray-900/50 rounded-lg overflow-hidden border border-gray-200 dark:border-gray-800 group-hover:border-blue-500 dark:group-hover:border-blue-500 group-hover:bg-gray-50 dark:group-hover:bg-gray-900 transition-colors duration-300">
+      <div className="h-full flex flex-col bg-card rounded-xl overflow-hidden border border-border transition-all duration-300 hover:shadow-lg hover:border-primary/30 hover:-translate-y-1">
         {imageUrl && (
-          <div className="relative w-full h-40">
+          <div className="relative w-full h-48 overflow-hidden">
             <Image
               src={imageUrl}
               alt={`Imagen para la noticia: ${title}`}
               fill
-              style={{ objectFit: 'cover' }}
+              className="object-cover transition-transform duration-500 group-hover:scale-105"
             />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
           </div>
         )}
-        <div className="flex flex-col flex-grow p-4">
-          <CardTitle className="text-lg font-bold text-gray-900 dark:text-white mb-2 group-hover:underline">{title}</CardTitle>
-          <CardContent className="flex-grow p-0">
-            <p className="text-gray-600 dark:text-gray-400 line-clamp-3 text-sm">
-              {shortSummary || aiSummary}
-            </p>
-          </CardContent>
-          <CardFooter className="p-0 pt-4 text-xs text-gray-500 dark:text-gray-400 flex justify-between items-center">
-            <span className="inline-flex items-center gap-1.5">
-              {isGrouped ? <Users className="h-4 w-4" /> : <Link className="h-4 w-4" />}
+        <div className="flex flex-col flex-grow p-5">
+          <div className="flex items-center gap-2 mb-3">
+            <span className="px-2 py-0.5 rounded-full bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-wider">
               {sourceName}
             </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Clock className="h-4 w-4" />
+            <span className="text-[10px] text-muted-foreground flex items-center gap-1">
+              <Clock className="h-3 w-3" />
               {new Date(publishedAt).toLocaleDateString()}
             </span>
-          </CardFooter>
+          </div>
+          
+          <h3 className="text-lg font-bold text-foreground mb-3 leading-tight group-hover:text-primary transition-colors">
+            {title}
+          </h3>
+          
+          <p className="text-muted-foreground line-clamp-3 text-sm flex-grow">
+            {shortSummary || aiSummary}
+          </p>
+          
+          <div className="mt-4 pt-4 border-t border-border flex justify-between items-center text-xs text-muted-foreground">
+            <span className="flex items-center gap-1 font-medium group-hover:text-primary transition-colors">
+              Leer más <Link className="h-3 w-3 ml-1" />
+            </span>
+            {isGrouped && (
+              <span className="flex items-center gap-1" title="Agrupada de varias fuentes">
+                <Users className="h-3 w-3" /> +Fuentes
+              </span>
+            )}
+          </div>
         </div>
-      </Card>
+      </div>
     </LinkNext>
   );
 }
