@@ -48,7 +48,7 @@ export function LoanWatch({ players }: LoanWatchProps) {
             </div>
 
             <p className="text-xs text-muted-foreground italic">
-              "{player.summary}"
+              &quot;{player.summary}&quot;
             </p>
           </div>
         ))}

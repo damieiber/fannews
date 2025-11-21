@@ -1,11 +1,3 @@
-import { Card, CardContent, CardFooter, CardTitle } from '@/components/ui/card';
-import { Link, Clock, Users } from 'lucide-react';
-import LinkNext from 'next/link';
-import Image from 'next/image';
-
-// Definición de Tipos (Usaremos la estructura de la base de datos más adelante)
-interface NewsCardProps {
-  id?: string;
   title: string;
   aiSummary: string; // Resumen generado por IA (Historia 1.4a)
   shortSummary?: string; // The new, shorter summary for previews

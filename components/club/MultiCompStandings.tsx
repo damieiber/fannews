@@ -1,6 +1,6 @@
 import { CompetitionStandings } from '@/lib/services/types';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Trophy, ChevronRight } from 'lucide-react';
+import { Trophy } from 'lucide-react';
 
 interface MultiCompStandingsProps {
   competitions: CompetitionStandings[];

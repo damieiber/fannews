@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+
 import Link from 'next/link';
 import { ChevronLeft } from 'lucide-react';
 import { getThemedArticleWithOriginals } from '@/lib/supabaseService';
