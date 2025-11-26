@@ -77,3 +77,11 @@ export interface PhotoOfDayItem extends BaseFeedItem {
 }
 
 export type FeedItem = NewsItem | GroupedNewsItem | EphemerisItem | PhotoOfDayItem;
+
+export interface Efemeride {
+  date: string;
+  year: number;
+  title: string;
+  description: string;
+  type: 'match' | 'birth' | 'title' | 'generic';
+}

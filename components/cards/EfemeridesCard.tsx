@@ -1,5 +1,5 @@
-  type: 'match' | 'birth' | 'title' | 'generic';
-}
+import { Efemeride } from '@/lib/types';
+
 
 interface EfemeridesCardProps {
   efemeride: Efemeride;

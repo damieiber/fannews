@@ -1,12 +1,11 @@
-} from "@/components/ui/select";
+"use client";
 
-interface Efemeride {
-  date: string;
-  year: number;
-  title: string;
-  description: string;
-  type: 'match' | 'birth' | 'title' | 'generic';
-}
+import { useState, useEffect } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { EfemeridesCard } from '@/components/cards/EfemeridesCard';
+import { Efemeride } from '@/lib/types';
+
 
 const MONTHS = [
   "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",

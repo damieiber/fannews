@@ -1,4 +1,15 @@
+"use client";
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { siteConfig } from '@/lib/config';
+import { ThemeSwitcher } from '@/components/ThemeSwitcher';
+
+export function Header() {
+  const pathname = usePathname();
+
   return (
+
     <header
       className="fixed top-0 left-0 right-0 z-50 bg-primary shadow-md py-3 transition-all duration-300 ease-in-out"
     >
