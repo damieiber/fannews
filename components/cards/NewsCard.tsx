@@ -1,4 +1,11 @@
+import LinkNext from 'next/link';
+import Image from 'next/image';
+import { Clock, Link, Users } from 'lucide-react';
+
+interface NewsCardProps {
+  id: string;
   title: string;
+
   aiSummary: string; // Resumen generado por IA (Historia 1.4a)
   shortSummary?: string; // The new, shorter summary for previews
   sourceName: string;
