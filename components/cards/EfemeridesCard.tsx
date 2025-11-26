@@ -1,10 +1,3 @@
-import Link from 'next/link';
-
-interface Efemeride {
-  date: string;
-  year: number;
-  title: string;
-  description: string;
   type: 'match' | 'birth' | 'title' | 'generic';
 }
 

@@ -1,14 +1,3 @@
-'use client';
-
-import { useEffect, useState } from 'react';
-import { EfemeridesCard } from '@/components/cards/EfemeridesCard';
-import { ChevronLeft, ChevronRight, Calendar as CalendarIcon } from 'lucide-react';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
 } from "@/components/ui/select";
 
 interface Efemeride {
