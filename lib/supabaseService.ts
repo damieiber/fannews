@@ -125,7 +125,7 @@ export async function saveThemedArticle(
   }
 
   if (themedArticleId) {
-    await addArticlesToTheme(themedArticleId, originalArticles);
+    await addArticlesToTheme(themedArticleId as string, originalArticles);
   } else {
     console.error(`Could not determine a theme ID for "${title}". Skipping adding articles.`);
   }

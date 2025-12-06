@@ -1,40 +1,64 @@
-23:30:58.935 Running build in Washington, D.C., USA (East) – iad1
-23:30:58.935 Build machine configuration: 2 cores, 8 GB
-23:30:59.065 Cloning github.com/damieiber/fannews (Branch: mejorasPorRodamap, Commit: 8977533)
-23:30:59.395 Cloning completed: 330.000ms
-23:31:00.225 Restored build cache from previous deployment (Bm7vN3Ck3vZsHt12xzfv4T35ii27)
-23:31:00.845 Running "vercel build"
-23:31:01.342 Vercel CLI 48.9.2
-23:31:01.683 Installing dependencies...
-23:31:03.782 
-23:31:03.783 up to date in 2s
-23:31:03.784 
-23:31:03.784 177 packages are looking for funding
-23:31:03.784   run `npm fund` for details
-23:31:03.814 Detected Next.js version: 15.5.4
-23:31:03.818 Running "npm run build"
-23:31:03.927 
-23:31:03.927 > fannews@0.1.0 build
-23:31:03.927 > next build --turbopack
-23:31:03.927 
-23:31:05.017    ▲ Next.js 15.5.4 (Turbopack)
-23:31:05.018 
-23:31:05.091    Creating an optimized production build ...
-23:31:18.820  ✓ Finished writing to disk in 20ms
-23:31:18.850  ✓ Compiled successfully in 13.0s
-23:31:18.858    Linting and checking validity of types ...
-23:31:26.326 Failed to compile.
-23:31:26.326 
-23:31:26.326 ./lib/supabaseService.ts:127:28
-23:31:26.327 Type error: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.
-23:31:26.327   Type 'undefined' is not assignable to type 'string'.
-23:31:26.327 
-23:31:26.327 [0m [90m 125 |[39m   }
-23:31:26.327  [90m 126 |[39m
-23:31:26.327 [31m[1m>[22m[39m[90m 127 |[39m   [36mawait[39m addArticlesToTheme(themedArticleId[33m,[39m originalArticles)[33m;[39m
-23:31:26.327  [90m     |[39m                            [31m[1m^[22m[39m
-23:31:26.327  [90m 128 |[39m }
-23:31:26.327  [90m 129 |[39m [36mexport[39m [36masync[39m [36mfunction[39m getThemedArticleWithOriginals(id[33m:[39m string) {
-23:31:26.327  [90m 130 |[39m   console[33m.[39mlog([32m`Fetching themed article with ID: ${id}`[39m)[33m;[39m[0m
-23:31:26.374 Next.js build worker exited with code: 1 and signal: null
-23:31:26.396 Error: Command "npm run build" exited with 1
+11:27:17.547 Running build in Washington, D.C., USA (East) – iad1
+11:27:17.548 Build machine configuration: 2 cores, 8 GB
+11:27:17.681 Cloning github.com/damieiber/fannews (Branch: main, Commit: fe5ffa3)
+11:27:18.044 Cloning completed: 362.000ms
+11:27:19.426 Restored build cache from previous deployment (EvAoDf3CsmfUN23KcrE8XxNK3rSU)
+11:27:20.030 Running "vercel build"
+11:27:20.445 Vercel CLI 49.0.0
+11:27:20.783 Installing dependencies...
+11:27:22.137 
+11:27:22.138 up to date in 1s
+11:27:22.139 
+11:27:22.139 177 packages are looking for funding
+11:27:22.140   run `npm fund` for details
+11:27:22.169 Detected Next.js version: 15.5.4
+11:27:22.174 Running "npm run build"
+11:27:22.285 
+11:27:22.286 > fannews@0.1.0 build
+11:27:22.286 > next build --turbopack
+11:27:22.286 
+11:27:23.435    ▲ Next.js 15.5.4 (Turbopack)
+11:27:23.436 
+11:27:23.528    Creating an optimized production build ...
+11:27:39.184  ✓ Finished writing to disk in 26ms
+11:27:39.257  ✓ Compiled successfully in 15.0s
+11:27:39.263    Linting and checking validity of types ...
+11:27:48.083    Collecting page data ...
+11:27:49.471    Generating static pages (0/15) ...
+11:27:50.079    Generating static pages (3/15) 
+11:27:50.915    Generating static pages (7/15) 
+11:27:51.515    Generating static pages (11/15) 
+11:27:51.515  ✓ Generating static pages (15/15)
+11:27:52.803    Finalizing page optimization ...
+11:27:52.804    Collecting build traces ...
+11:27:58.274 
+11:27:58.278 Route (app)                         Size  First Load JS
+11:27:58.278 ┌ ○ /                            8.05 kB         138 kB
+11:27:58.278 ├ ○ /_not-found                      0 B         130 kB
+11:27:58.279 ├ ƒ /api/check-quarantined           0 B            0 B
+11:27:58.279 ├ ƒ /api/cleanup                     0 B            0 B
+11:27:58.279 ├ ƒ /api/efemerides                  0 B            0 B
+11:27:58.279 ├ ƒ /api/feed                        0 B            0 B
+11:27:58.279 ├ ƒ /api/ingest                      0 B            0 B
+11:27:58.280 ├ ○ /efemerides                  28.2 kB         158 kB
+11:27:58.280 ├ ○ /feed                        7.07 kB         137 kB
+11:27:58.280 ├ ○ /match-center                    0 B         130 kB
+11:27:58.280 ├ ƒ /news/[id]                   5.23 kB         135 kB
+11:27:58.280 ├ ○ /squad                           0 B         130 kB
+11:27:58.281 └ ○ /standings                       0 B         130 kB
+11:27:58.281 + First Load JS shared by all     144 kB
+11:27:58.281   ├ chunks/150316a471952cee.js   59.2 kB
+11:27:58.281   ├ chunks/743ef0792dd30de1.js   20.6 kB
+11:27:58.281   ├ chunks/8082ab48faca5ea1.js   17.2 kB
+11:27:58.281   ├ chunks/8640edc5ac68c6b1.css  13.8 kB
+11:27:58.282   └ other shared chunks (total)    33 kB
+11:27:58.282 
+11:27:58.282 
+11:27:58.282 ○  (Static)   prerendered as static content
+11:27:58.282 ƒ  (Dynamic)  server-rendered on demand
+11:27:58.282 
+11:27:58.474 Traced Next.js server files in: 90.496ms
+11:27:58.895 Created all serverless functions in: 420.212ms
+11:27:58.906 Collected static files (public/, static/, .next/static): 3.829ms
+11:27:58.990 Build Completed in /vercel/output [38s]
+11:27:59.205 Deploying outputs...
