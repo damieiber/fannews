@@ -1,32 +1,31 @@
 import { NextResponse } from 'next/server';
-import fs from 'fs';
-import path from 'path';
+import { createClient } from '@supabase/supabase-js';
 
-interface Efemeride {
-  date: string; // "MM-DD"
-  year: number;
-  title: string;
-  description: string;
-  type: 'match' | 'birth' | 'title' | 'generic';
-}
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
+const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
+const supabase = createClient(supabaseUrl, supabaseKey);
 
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
     const dateParam = searchParams.get('date'); // Format: "MM-DD"
 
-    const filePath = path.join(process.cwd(), 'public', 'efemerides.json');
-    const fileContent = fs.readFileSync(filePath, 'utf-8');
-    const allEfemerides: Efemeride[] = JSON.parse(fileContent);
+    let query = supabase.from('efemerides').select('*');
 
-    // If date is provided, filter by that date
     if (dateParam) {
-      const filtered = allEfemerides.filter((e) => e.date === dateParam);
-      return NextResponse.json({ efemerides: filtered });
+      query = query.eq('date', dateParam);
     }
 
-    // Otherwise return all
-    return NextResponse.json({ efemerides: allEfemerides });
+    // Sort by year descending by default
+    query = query.order('year', { ascending: false });
+
+    const { data: efemerides, error } = await query;
+
+    if (error) {
+      throw error;
+    }
+
+    return NextResponse.json({ efemerides });
   } catch (error) {
     console.error('Error loading efemerides:', error);
     return NextResponse.json({ error: 'Failed to load efemerides' }, { status: 500 });
