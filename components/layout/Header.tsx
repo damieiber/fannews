@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { siteConfig } from '@/lib/config';
 import { ThemeSwitcher } from '@/components/ThemeSwitcher';
+import { UserNav } from '@/components/layout/UserNav';
+
 
 export function Header() {
   const pathname = usePathname();
@@ -46,9 +48,11 @@ export function Header() {
             })}
           </nav>
           
-          <div className="pl-2 border-l border-white/20">
+          <div className="pl-2 border-l border-white/20 flex gap-2">
             <ThemeSwitcher />
+            <UserNav />
           </div>
+
         </div>
       </div>
     </header>

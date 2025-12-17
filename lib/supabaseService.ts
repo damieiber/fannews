@@ -315,3 +315,35 @@ export const purgeOldArticles = async (daysOld: number) => {
   console.log(`✅ Purge complete. Count of deleted rows: ${count}`);
   return { count };
 };
+
+// --- User Profiles ---
+
+import { UserProfile } from './types';
+
+export async function getUserProfile(userId: string): Promise<UserProfile | null> {
+  const { data, error } = await supabase
+    .from('user_profiles')
+    .select('*')
+    .eq('id', userId)
+    .single();
+
+  if (error) {
+    console.error('Error fetching user profile:', error);
+    return null;
+  }
+  
+  return data;
+}
+
+export async function updateUserProfile(userId: string, updates: Partial<UserProfile>): Promise<void> {
+  const { error } = await supabase
+    .from('user_profiles')
+    .update({ ...updates, updated_at: new Date().toISOString() })
+    .eq('id', userId);
+
+  if (error) {
+    console.error('Error updating user profile:', error);
+    throw error;
+  }
+}
+

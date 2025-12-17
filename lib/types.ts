@@ -1,5 +1,17 @@
 export type SourceStatus = 'active' | 'quarantined';
 
+export interface UserProfile {
+  id: string;
+  email: string | null;
+  full_name: string | null;
+  avatar_url: string | null;
+  primary_team_id: string | null;
+  secondary_team_ids: string[] | null;
+  created_at: string;
+  updated_at: string;
+}
+
+
 export interface Source {
   id: string;
   name: string;
