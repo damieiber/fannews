@@ -27,6 +27,9 @@ export function Header() {
             {[
               { name: 'Home', href: '/' },
               { name: 'Feed', href: '/feed' },
+              { name: 'Match Center', href: '/match-center' },
+              { name: 'Plantel', href: '/squad' },
+              { name: 'Tablas', href: '/standings' },
               { name: 'Efemérides', href: '/efemerides' },
             ].map((link) => {
               const isActive = pathname === link.href;
