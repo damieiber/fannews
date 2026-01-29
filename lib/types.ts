@@ -1,5 +1,16 @@
 export type SourceStatus = 'active' | 'quarantined';
 
+export type SubscriptionStatus = 'free' | 'standard' | 'plus' | 'premium' | 'trial';
+
+export interface Team {
+  id: string;
+  key: string;
+  sport_id: string | null;
+  is_available: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
 export interface UserProfile {
   id: string;
   email: string | null;
@@ -7,8 +18,26 @@ export interface UserProfile {
   avatar_url: string | null;
   primary_team_id: string | null;
   secondary_team_ids: string[] | null;
+  subscription_status: SubscriptionStatus;
+  subscription_expires_at: string | null;
+  preferences: Record<string, any>;
   created_at: string;
   updated_at: string;
+}
+
+export interface Feature {
+  id: string;
+  key: string;
+  name: string;
+  description: string | null;
+  is_active: boolean;
+  created_at: string;
+}
+
+export interface SubscriptionFeature {
+  subscription_status: SubscriptionStatus;
+  feature_id: string;
+  feature?: Feature; // Optional populated relation
 }
 
 
@@ -72,6 +101,7 @@ export interface GroupedNewsItem extends BaseFeedItem {
   publishedAt: string; // ISO date
   articles: ArticleLink[];
   imageUrl?: string;
+  rivalSentiment?: 'NEGATIVE' | 'NEUTRAL' | 'POSITIVE'; // For rival mode
 }
 
 export interface EphemerisItem extends BaseFeedItem {

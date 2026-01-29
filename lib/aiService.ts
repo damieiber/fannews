@@ -381,3 +381,64 @@ export async function generateEmbedding(text: string): Promise<number[]> {
   console.error('All embedding retries failed.');
   throw lastError;
 }
+
+/**
+ * Sentiment type for rival news classification
+ */
+export type RivalSentiment = 'NEGATIVE' | 'NEUTRAL' | 'POSITIVE';
+
+/**
+ * Classifies a news article's sentiment from the perspective of a rival team's fan.
+ * NEGATIVE = bad news for the rival (defeats, injuries, crises)
+ * NEUTRAL = objective news without clear positive/negative impact
+ * POSITIVE = good news for the rival (victories, signings, achievements)
+ * 
+ * @param articleTitle The title of the article
+ * @param articleSummary The summary or content of the article
+ * @param rivalTeamName The name of the rival team the article is about
+ * @returns A promise that resolves to the sentiment classification
+ */
+export async function classifyRivalSentiment(
+  articleTitle: string,
+  articleSummary: string,
+  rivalTeamName: string
+): Promise<RivalSentiment> {
+  if (!genAI) {
+    console.warn('AI disabled. Returning NEUTRAL as default.');
+    return 'NEUTRAL';
+  }
+
+  const prompt = `
+    Eres un analista de noticias deportivas. Tu tarea es clasificar el sentimiento de una noticia desde la perspectiva de un hincha RIVAL del equipo mencionado.
+
+    Equipo de la noticia: "${rivalTeamName}"
+    
+    Título: "${articleTitle}"
+    Resumen: "${articleSummary}"
+
+    Clasifica la noticia según cómo la percibiría un hincha rival:
+    
+    - NEGATIVE: Noticia MALA para ${rivalTeamName} (derrotas, lesiones graves, crisis institucional, sanciones, fracasos). Esto es lo que un rival querría ver.
+    - NEUTRAL: Noticia objetiva sin impacto emocional claro (fichajes menores, entrenamientos, declaraciones neutrales).
+    - POSITIVE: Noticia BUENA para ${rivalTeamName} (victorias, clasificaciones, fichajes importantes, logros). Esto es lo que un rival NO querría ver.
+
+    IMPORTANTE: Responde ÚNICAMENTE con una de estas tres palabras exactas: NEGATIVE, NEUTRAL, o POSITIVE
+    
+    Clasificación:
+  `;
+
+  try {
+    const response = await generateContentWithGemini(prompt, false);
+    const sentiment = response.trim().toUpperCase();
+    
+    if (sentiment === 'NEGATIVE' || sentiment === 'NEUTRAL' || sentiment === 'POSITIVE') {
+      return sentiment as RivalSentiment;
+    }
+    
+    console.warn(`Unexpected sentiment response: "${response}". Defaulting to NEUTRAL.`);
+    return 'NEUTRAL';
+  } catch (error) {
+    console.error('Error classifying rival sentiment:', error);
+    return 'NEUTRAL';
+  }
+}

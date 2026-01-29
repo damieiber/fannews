@@ -318,7 +318,7 @@ export const purgeOldArticles = async (daysOld: number) => {
 
 // --- User Profiles ---
 
-import { UserProfile } from './types';
+import { UserProfile, Team, Feature, SubscriptionStatus } from './types';
 
 export async function getUserProfile(userId: string): Promise<UserProfile | null> {
   const { data, error } = await supabase
@@ -346,4 +346,231 @@ export async function updateUserProfile(userId: string, updates: Partial<UserPro
     throw error;
   }
 }
+
+/**
+ * Fetches all available teams from the database
+ */
+export async function getAllTeams(): Promise<Team[]> {
+  const { data, error } = await supabase
+    .from('teams')
+    .select('*')
+    .order('key', { ascending: true });
+
+  if (error) {
+    console.error('Error fetching teams:', error);
+    throw error;
+  }
+
+  return data || [];
+}
+
+/**
+ * Checks if a user has an active premium subscription (standard, plus, or premium tiers)
+ * Also handles trial subscriptions if they haven't expired
+ * @param userId The user ID to check
+ * @returns true if user has active premium access, false otherwise
+ */
+export async function isUserPremium(userId: string): Promise<boolean> {
+  const profile = await getUserProfile(userId);
+  
+  if (!profile) {
+    return false;
+  }
+
+  // Check for paid tiers
+  if (['standard', 'plus', 'premium'].includes(profile.subscription_status)) {
+    // If there's an expiration date, check if it's still valid
+    if (profile.subscription_expires_at) {
+      return new Date(profile.subscription_expires_at) > new Date();
+    }
+    // If no expiration date, subscription is active
+    return true;
+  }
+
+  // Check for trial tier with valid expiration
+  if (profile.subscription_status === 'trial' && profile.subscription_expires_at) {
+    return new Date(profile.subscription_expires_at) > new Date();
+  }
+
+  return false;
+}
+
+// --- Features Management ---
+
+/**
+ * Fetches all features from the database
+ * @returns Array of all features (including inactive ones)
+ */
+export async function getAllFeatures(): Promise<Feature[]> {
+  const { data, error } = await supabase
+    .from('features')
+    .select('*')
+    .order('name', { ascending: true });
+
+  if (error) {
+    console.error('Error fetching features:', error);
+    throw error;
+  }
+
+  return data || [];
+}
+
+/**
+ * Fetches features available for a specific subscription status
+ * @param subscriptionStatus The subscription tier to query
+ * @returns Array of features available for that tier
+ */
+export async function getSubscriptionFeatures(subscriptionStatus: SubscriptionStatus): Promise<Feature[]> {
+  const { data, error } = await supabase
+    .from('subscription_features')
+    .select('feature:features(*)')
+    .eq('subscription_status', subscriptionStatus);
+
+  if (error) {
+    console.error('Error fetching subscription features:', error);
+    throw error;
+  }
+
+  // Extract and filter features from the join result
+  const features = data
+    ?.map((item: any) => item.feature)
+    .filter((f: any): f is Feature => f !== null && f.is_active) || [];
+
+  return features;
+}
+
+/**
+ * Fetches all active features available to a specific user based on their subscription
+ * @param userId The user ID to check
+ * @returns Array of features the user has access to
+ */
+export async function getUserFeatures(userId: string): Promise<Feature[]> {
+  const profile = await getUserProfile(userId);
+  
+  if (!profile) {
+    return [];
+  }
+
+  return getSubscriptionFeatures(profile.subscription_status);
+}
+
+/**
+ * Checks if a user has access to a specific feature
+ * @param userId The user ID to check
+ * @param featureKey The feature key to verify (e.g., 'secondary_teams')
+ * @returns true if user has access to the feature, false otherwise
+ */
+export async function hasFeature(userId: string, featureKey: string): Promise<boolean> {
+  const features = await getUserFeatures(userId);
+  return features.some(f => f.key === featureKey && f.is_active);
+}
+
+/**
+ * Fetches only teams that are available for selection
+ * @returns Array of available teams
+ */
+export async function getAvailableTeams(): Promise<Team[]> {
+  const { data, error } = await supabase
+    .from('teams')
+    .select('*')
+    .eq('is_available', true)
+    .order('key', { ascending: true });
+
+  if (error) {
+    console.error('Error fetching available teams:', error);
+    throw error;
+  }
+
+  return data || [];
+}
+
+// --- Rivalries ---
+
+export interface Rivalry {
+  team_id: string;
+  rival_team_id: string;
+  rank: number;
+  rival_team?: Team;
+}
+
+/**
+ * Fetches all rivalries for a given team, ordered by rank
+ * @param teamId The team ID to get rivalries for
+ * @returns Array of rivalries with rival team info
+ */
+export async function getTeamRivalries(teamId: string): Promise<Rivalry[]> {
+  const { data, error } = await supabase
+    .from('rivalries')
+    .select(`
+      team_id,
+      rival_team_id,
+      rank,
+      rival_team:teams!rival_team_id (id, key, is_available)
+    `)
+    .eq('team_id', teamId)
+    .order('rank', { ascending: true });
+
+  if (error) {
+    console.error('Error fetching team rivalries:', error);
+    throw error;
+  }
+
+  return (data || []).map((r: any) => ({
+    team_id: r.team_id,
+    rival_team_id: r.rival_team_id,
+    rank: r.rank,
+    rival_team: r.rival_team,
+  }));
+}
+
+/**
+ * Gets all rival team IDs for a given team
+ * @param teamId The team ID to get rival IDs for
+ * @returns Array of rival team IDs
+ */
+export async function getRivalTeamIds(teamId: string): Promise<string[]> {
+  const rivalries = await getTeamRivalries(teamId);
+  return rivalries.map(r => r.rival_team_id);
+}
+
+/**
+ * Updates the rival sentiment of a themed article
+ * @param articleId The themed article ID
+ * @param sentiment The sentiment classification
+ */
+export async function updateArticleSentiment(
+  articleId: string, 
+  sentiment: 'NEGATIVE' | 'NEUTRAL' | 'POSITIVE'
+): Promise<void> {
+  const { error } = await supabase
+    .from('themed_articles')
+    .update({ rival_sentiment: sentiment })
+    .eq('id', articleId);
+
+  if (error) {
+    console.error(`Error updating sentiment for article ${articleId}:`, error);
+    throw error;
+  }
+}
+
+/**
+ * Gets the team name/key by ID
+ * @param teamId The team ID
+ * @returns The team key or null if not found
+ */
+export async function getTeamKey(teamId: string): Promise<string | null> {
+  const { data, error } = await supabase
+    .from('teams')
+    .select('key')
+    .eq('id', teamId)
+    .single();
+
+  if (error) {
+    console.error('Error fetching team key:', error);
+    return null;
+  }
+
+  return data?.key || null;
+}
+
 

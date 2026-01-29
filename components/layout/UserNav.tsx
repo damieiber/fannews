@@ -110,9 +110,11 @@ export function UserNav() {
         <DropdownMenuSeparator />
         {/* Future Premium Features */}
         <DropdownMenuGroup>
-          <DropdownMenuItem disabled>
-            <User className="mr-2 h-4 w-4" />
-            <span>Perfil</span>
+          <DropdownMenuItem asChild>
+            <Link href="/profile" className="cursor-pointer">
+              <User className="mr-2 h-4 w-4" />
+              <span>Perfil</span>
+            </Link>
           </DropdownMenuItem>
           <DropdownMenuItem disabled>
             <Trophy className="mr-2 h-4 w-4" />

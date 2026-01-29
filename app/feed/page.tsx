@@ -1,25 +1,36 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { NewsCard } from '@/components/cards/NewsCard';
+import { Swords } from 'lucide-react';
 import type { FeedItem, GroupedNewsItem } from '@/lib/types';
 
 export default function FeedPage() {
   const [items, setItems] = useState<FeedItem[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [feedMode, setFeedMode] = useState<string>('normal');
+  const searchParams = useSearchParams();
+
+  const mode = searchParams.get('mode');
 
   useEffect(() => {
     let mounted = true;
-    fetch('/api/feed')
+    const fetchUrl = mode === 'rivals' ? '/api/feed?mode=rivals' : '/api/feed';
+    
+    fetch(fetchUrl)
       .then((r) => r.json())
       .then((data) => {
-        if (mounted) setItems(data.items ?? []);
+        if (mounted) {
+          setItems(data.items ?? []);
+          setFeedMode(data.mode || 'normal');
+        }
       })
       .catch(() => setError('No se pudo cargar el feed.'));
     return () => {
       mounted = false;
     };
-  }, []);
+  }, [mode]);
 
   const renderNewsCard = (item: GroupedNewsItem) => {
     const group = item as GroupedNewsItem;
@@ -34,18 +45,31 @@ export default function FeedPage() {
         publishedAt={group.publishedAt}
         isGrouped={true}
         imageUrl={group.imageUrl}
+        rivalSentiment={feedMode === 'rivals' ? group.rivalSentiment : undefined}
       />
     );
   };
 
+  const isRivalMode = feedMode === 'rivals';
+
   return (
     <div className="w-full px-4 sm:px-6 lg:px-8 py-4">
       <div className="mb-8 border-b border-border pb-4">
-        <h1 className="text-4xl font-black text-foreground uppercase tracking-tighter mb-2">
-          Feed de Noticias
-        </h1>
+        <div className="flex items-center gap-3 mb-2">
+          {isRivalMode && (
+            <span className="px-3 py-1 rounded-full bg-red-500 text-white text-sm font-bold flex items-center gap-2">
+              <Swords className="h-4 w-4" />
+              Modo Rival
+            </span>
+          )}
+          <h1 className="text-4xl font-black text-foreground uppercase tracking-tighter">
+            {isRivalMode ? 'Noticias de Rivales' : 'Feed de Noticias'}
+          </h1>
+        </div>
         <p className="text-lg text-muted-foreground font-medium">
-          Todas las noticias de River Plate en un solo lugar
+          {isRivalMode 
+            ? 'Lo que está pasando con tus rivales - ordenado por impacto' 
+            : 'Todas las noticias de River Plate en un solo lugar'}
         </p>
       </div>
 
@@ -69,8 +93,14 @@ export default function FeedPage() {
 
       {items && items.length === 0 && (
         <div className="text-center py-16">
-          <p className="text-xl text-muted-foreground font-medium">Aún no hay noticias.</p>
-          <p className="text-muted-foreground/80">Vuelve a intentarlo en unos minutos, la IA está trabajando.</p>
+          <p className="text-xl text-muted-foreground font-medium">
+            {isRivalMode ? '🏟️ No hay noticias de rivales aún' : 'Aún no hay noticias.'}
+          </p>
+          <p className="text-muted-foreground/80 mt-2">
+            {isRivalMode 
+              ? 'Los rivales se configuran automáticamente. La IA está trabajando.' 
+              : 'Vuelve a intentarlo en unos minutos, la IA está trabajando.'}
+          </p>
         </div>
       )}
 

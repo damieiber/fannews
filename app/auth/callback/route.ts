@@ -18,18 +18,34 @@ export async function GET(request: Request) {
             return cookieStore.get(name)?.value;
           },
           set(name: string, value: string, options: CookieOptions) {
-            cookieStore.set({ name, value, ...options });
+            try {
+              cookieStore.set({ name, value, ...options });
+            } catch (error) {
+              // Handle cookie setting errors (e.g., in Server Components)
+              console.error('Error setting cookie:', error);
+            }
           },
           remove(name: string, options: CookieOptions) {
-            cookieStore.delete({ name, ...options });
+            try {
+              cookieStore.delete({ name, ...options });
+            } catch (error) {
+              console.error('Error removing cookie:', error);
+            }
           },
         },
       }
     );
+    
     const { error } = await supabase.auth.exchangeCodeForSession(code);
+    
     if (!error) {
+      console.log('✅ Auth successful, redirecting to:', next);
       return NextResponse.redirect(`${origin}${next}`);
     }
+    
+    console.error('❌ Auth callback error:', error);
+  } else {
+    console.error('❌ No code provided in auth callback');
   }
 
   // return the user to an error page with instructions
