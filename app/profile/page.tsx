@@ -1,14 +1,48 @@
-import { redirect } from 'next/navigation';
+'use client';
+
+import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabaseService';
 import ProfileForm from '@/components/profile/ProfileForm';
 
-export default async function ProfilePage() {
-  // Get the current session server-side
-  const { data: { session } } = await supabase.auth.getSession();
+export default function ProfilePage() {
+  const router = useRouter();
+  const [userId, setUserId] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
 
-  // Redirect to login if not authenticated
-  if (!session) {
-    redirect('/login');
+  useEffect(() => {
+    // Check authentication
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (!session) {
+        router.push('/login');
+      } else {
+        setUserId(session.user.id);
+        setLoading(false);
+      }
+    });
+
+    // Listen for auth changes
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (!session) {
+        router.push('/login');
+      } else {
+        setUserId(session.user.id);
+      }
+    });
+
+    return () => subscription.unsubscribe();
+  }, [router]);
+
+  if (loading || !userId) {
+    return (
+      <div className="container mx-auto px-4 py-8 max-w-4xl">
+        <div className="animate-pulse space-y-6">
+          <div className="h-8 bg-muted rounded w-1/3"></div>
+          <div className="h-4 bg-muted rounded w-1/2"></div>
+          <div className="h-64 bg-muted rounded"></div>
+        </div>
+      </div>
+    );
   }
 
   return (
@@ -21,7 +55,7 @@ export default async function ProfilePage() {
           </p>
         </div>
 
-        <ProfileForm userId={session.user.id} />
+        <ProfileForm userId={userId} />
       </div>
     </div>
   );
