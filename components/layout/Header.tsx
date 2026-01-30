@@ -3,9 +3,15 @@
 import Link from 'next/link';
 import { usePathname, useSearchParams, useRouter } from 'next/navigation';
 import { siteConfig } from '@/lib/config';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import { ThemeSwitcher } from '@/components/ThemeSwitcher';
 import { UserNav } from '@/components/layout/UserNav';
-import { Swords } from 'lucide-react';
+import { ChevronDown, Swords, BarChart3, Users, Trophy } from 'lucide-react';
 import { useEffect, useState, Suspense } from 'react';
 import { supabase } from '@/lib/supabaseService';
 
@@ -126,6 +132,30 @@ function HeaderContent() {
                 </Link>
               );
             })}
+
+            {/* Club Dropdown */}
+            <DropdownMenu>
+              <DropdownMenuTrigger className="px-4 py-2 rounded-full text-sm font-bold uppercase tracking-wide transition-all duration-200 text-white/90 hover:text-white hover:bg-white/20 flex items-center gap-1 outline-none">
+                Club <ChevronDown className="h-4 w-4" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem asChild>
+                  <Link href="/match-center" className="flex items-center cursor-pointer">
+                    <BarChart3 className="mr-2 h-4 w-4" /> Match Center
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link href="/squad" className="flex items-center cursor-pointer">
+                    <Users className="mr-2 h-4 w-4" /> Plantel
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link href="/standings" className="flex items-center cursor-pointer">
+                    <Trophy className="mr-2 h-4 w-4" /> Tablas
+                  </Link>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
             
             {/* Rival Mode Toggle - only visible for premium users */}
             {!isLoadingAccess && hasRivalAccess && (
