@@ -6,10 +6,18 @@ import { siteConfig } from '@/lib/config';
 import { ThemeSwitcher } from '@/components/ThemeSwitcher';
 import { UserNav } from '@/components/layout/UserNav';
 import { Swords } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, Suspense } from 'react';
 import { supabase } from '@/lib/supabaseService';
 
 export function Header() {
+  return (
+    <Suspense fallback={<div className="h-16 bg-primary shadow-md" />}>
+      <HeaderContent />
+    </Suspense>
+  );
+}
+
+function HeaderContent() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const router = useRouter();

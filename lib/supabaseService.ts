@@ -433,7 +433,7 @@ export async function getSubscriptionFeatures(subscriptionStatus: SubscriptionSt
 
   // Extract and filter features from the join result
   const features = (data as unknown[])
-    ?.map((item: any) => item.feature)
+    ?.map((item) => (item as { feature: Feature | null }).feature)
     .filter((f): f is Feature => f !== null && typeof f === 'object' && 'is_active' in f && f.is_active) || [];
 
   return features;
@@ -517,12 +517,13 @@ export async function getTeamRivalries(teamId: string): Promise<Rivalry[]> {
     throw error;
   }
 
-  return (data || []).map((r: any) => {
-    const rivalTeamData = Array.isArray(r.rival_team) ? r.rival_team[0] : r.rival_team;
+  return (data || []).map((r) => {
+    const rTyped = r as { team_id: string; rival_team_id: string; rank: number; rival_team: Team | Team[] };
+    const rivalTeamData = Array.isArray(rTyped.rival_team) ? rTyped.rival_team[0] : rTyped.rival_team;
     return {
-      team_id: r.team_id,
-      rival_team_id: r.rival_team_id,
-      rank: r.rank,
+      team_id: rTyped.team_id,
+      rival_team_id: rTyped.rival_team_id,
+      rank: rTyped.rank,
       rival_team: rivalTeamData,
     };
   });

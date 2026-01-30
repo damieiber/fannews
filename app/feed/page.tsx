@@ -6,7 +6,17 @@ import { NewsCard } from '@/components/cards/NewsCard';
 import { Swords } from 'lucide-react';
 import type { FeedItem, GroupedNewsItem } from '@/lib/types';
 
+import { Suspense } from 'react';
+
 export default function FeedPage() {
+  return (
+    <Suspense fallback={<div className="w-full h-96 animate-pulse bg-muted rounded-xl" />}>
+      <FeedContent />
+    </Suspense>
+  );
+}
+
+function FeedContent() {
   const [items, setItems] = useState<FeedItem[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [feedMode, setFeedMode] = useState<string>('normal');

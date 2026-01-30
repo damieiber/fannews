@@ -133,7 +133,7 @@ export async function GET(request: Request) {
               .select('rival_team_id')
               .eq('team_id', teamIdFilter);
 
-            rivalTeamIds = (rivalries || []).map((r: any) => r.rival_team_id);
+            rivalTeamIds = (rivalries || []).map((r) => (r as unknown as { rival_team_id: string }).rival_team_id);
             console.log(`Rival mode enabled. Rival team IDs: ${rivalTeamIds.join(', ')}`);
           } else {
             console.log('User does not have access to rival mode');
