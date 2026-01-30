@@ -35,7 +35,7 @@ export async function getOrCreateTeamId(teamKey: string): Promise<string> {
   return newTeam!.id;
 }
 
-interface OriginalArticleLink {
+export interface OriginalArticleLink {
   url: string;
   source_name: string;
   title: string;
@@ -432,12 +432,14 @@ export async function getSubscriptionFeatures(subscriptionStatus: SubscriptionSt
   }
 
   // Extract and filter features from the join result
-  const features = data
+  const features = (data as unknown[])
     ?.map((item: any) => item.feature)
-    .filter((f: any): f is Feature => f !== null && f.is_active) || [];
+    .filter((f): f is Feature => f !== null && typeof f === 'object' && 'is_active' in f && f.is_active) || [];
 
   return features;
 }
+
+
 
 /**
  * Fetches all active features available to a specific user based on their subscription
@@ -515,12 +517,15 @@ export async function getTeamRivalries(teamId: string): Promise<Rivalry[]> {
     throw error;
   }
 
-  return (data || []).map((r: any) => ({
-    team_id: r.team_id,
-    rival_team_id: r.rival_team_id,
-    rank: r.rank,
-    rival_team: r.rival_team,
-  }));
+  return (data || []).map((r: any) => {
+    const rivalTeamData = Array.isArray(r.rival_team) ? r.rival_team[0] : r.rival_team;
+    return {
+      team_id: r.team_id,
+      rival_team_id: r.rival_team_id,
+      rank: r.rank,
+      rival_team: rivalTeamData,
+    };
+  });
 }
 
 /**

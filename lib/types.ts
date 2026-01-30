@@ -20,7 +20,7 @@ export interface UserProfile {
   secondary_team_ids: string[] | null;
   subscription_status: SubscriptionStatus;
   subscription_expires_at: string | null;
-  preferences: Record<string, any>;
+  preferences: Record<string, unknown>;
   created_at: string;
   updated_at: string;
 }

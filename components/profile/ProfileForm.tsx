@@ -10,7 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Loader2, Trophy, Crown, User } from 'lucide-react';
+import { Loader2, Trophy, Crown, User, LucideIcon } from 'lucide-react';
 import { getUserProfile, updateUserProfile, getAllTeams, getUserFeatures } from '@/lib/supabaseService';
 import { UserProfile, Team, SubscriptionStatus, Feature } from '@/lib/types';
 import TeamSelector from './TeamSelector';
@@ -28,7 +28,7 @@ interface ProfileFormProps {
   userId: string;
 }
 
-const SUBSCRIPTION_LABELS: Record<SubscriptionStatus, { label: string; icon: any; color: string }> = {
+const SUBSCRIPTION_LABELS: Record<SubscriptionStatus, { label: string; icon: LucideIcon | null; color: string }> = {
   free: { label: 'Gratuito', icon: null, color: 'text-muted-foreground' },
   standard: { label: 'Standard', icon: Trophy, color: 'text-blue-600' },
   plus: { label: 'Plus', icon: Trophy, color: 'text-purple-600' },
@@ -61,7 +61,6 @@ export default function ProfileForm({ userId }: ProfileFormProps) {
   });
 
   const primaryTeamId = watch('primary_team_id');
-  const secondaryTeamIds = watch('secondary_team_ids');
 
   useEffect(() => {
     async function loadData() {

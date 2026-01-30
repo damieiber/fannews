@@ -2,6 +2,21 @@ import { NextResponse } from 'next/server';
 import { createServerClient, type CookieOptions } from '@supabase/ssr';
 import { cookies } from 'next/headers';
 import type { FeedItem, GroupedNewsItem } from '@/lib/types';
+import { OriginalArticleLink } from '@/lib/supabaseService';
+
+// Define the shape of the data returned by Supabase
+interface ThemedArticleDB {
+  id: string;
+  title: string;
+  summary: string;
+  short_summary: string;
+  published_at: string;
+  created_at: string;
+  team_id: string;
+  image_url: string | null;
+  rival_sentiment: 'NEGATIVE' | 'NEUTRAL' | 'POSITIVE';
+  original_article_links: OriginalArticleLink[];
+}
 
 export async function GET(request: Request) {
   try {
@@ -19,10 +34,10 @@ export async function GET(request: Request) {
           get(name: string) {
             return cookieStore.get(name)?.value;
           },
-          set(name: string, value: string, options: CookieOptions) {
+          set(_name: string, _value: string, _options: CookieOptions) {
              // API routes usually don't set auth cookies, but we define it to satisfy interface
           },
-          remove(name: string, options: CookieOptions) {
+          remove(_name: string, _options: CookieOptions) {
              // Same as set
           },
         },
@@ -31,7 +46,7 @@ export async function GET(request: Request) {
 
     if (id) {
       console.log(`🚀 Fetching feed item with id ${id} from Supabase...`);
-      const { data: themedArticle, error } = await supabaseClient
+      const { data, error } = await supabaseClient
         .from('themed_articles')
         .select(`
           id,
@@ -50,6 +65,8 @@ export async function GET(request: Request) {
         `)
         .eq('id', id)
         .single();
+      
+      const themedArticle = data as unknown as ThemedArticleDB;
 
       if (error) {
         console.error(`Error fetching themed article with id ${id}:`, error);
@@ -68,8 +85,8 @@ export async function GET(request: Request) {
         teamId: themedArticle.team_id,
         createdAt: themedArticle.created_at,
         publishedAt: themedArticle.published_at,
-        articles: themedArticle.original_article_links.map((link: any) => ({
-          id: link.id,
+        articles: themedArticle.original_article_links.map((link) => ({
+          id: (link as unknown as { id: string }).id, 
           title: link.title,
           originalUrl: link.url,
           source: { name: link.source_name },
@@ -163,9 +180,11 @@ export async function GET(request: Request) {
         query = query.eq('team_id', teamIdFilter);
       }
 
-      const { data: themedArticles, error } = await query
+      const { data: themedArticlesData, error } = await query
         .order('published_at', { ascending: false })
         .limit(50);
+        
+      const themedArticles = themedArticlesData as unknown as ThemedArticleDB[];
 
       if (error) {
         console.error('Error fetching themed articles:', error);
@@ -182,8 +201,8 @@ export async function GET(request: Request) {
       if (mode === 'rivals' && hasRivalAccess) {
         const sentimentOrder = { 'NEGATIVE': 0, 'NEUTRAL': 1, 'POSITIVE': 2 };
         sortedThemedArticles = [...themedArticles].sort((a, b) => {
-          const sentimentA = sentimentOrder[a.rival_sentiment as keyof typeof sentimentOrder] ?? 1;
-          const sentimentB = sentimentOrder[b.rival_sentiment as keyof typeof sentimentOrder] ?? 1;
+          const sentimentA = sentimentOrder[a.rival_sentiment] ?? 1;
+          const sentimentB = sentimentOrder[b.rival_sentiment] ?? 1;
           if (sentimentA !== sentimentB) {
             return sentimentA - sentimentB;
           }
@@ -206,7 +225,7 @@ export async function GET(request: Request) {
       console.log(`✅ Feed built successfully with ${sortedThemedArticles.length} items (mode: ${mode || 'normal'})`);
 
       // Map to the GroupedNewsItem type
-      const groupedNewsItems: GroupedNewsItem[] = sortedThemedArticles.map((article: any) => ({
+      const groupedNewsItems: GroupedNewsItem[] = sortedThemedArticles.map((article) => ({
         id: article.id,
         type: 'news_group',
         title: article.title,
@@ -215,10 +234,10 @@ export async function GET(request: Request) {
         publishedAt: article.published_at,
         teamId: article.team_id,
         createdAt: article.created_at,
-        imageUrl: article.image_url,
+        imageUrl: article.image_url || undefined,
         rivalSentiment: article.rival_sentiment, // Include sentiment in response
-        articles: article.original_article_links.map((link: any) => ({
-          id: link.id,
+        articles: article.original_article_links.map((link) => ({
+          id: (link as unknown as { id: string }).id,
           title: link.title,
           originalUrl: link.url,
           source: {

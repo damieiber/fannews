@@ -29,7 +29,7 @@ export default function LoginPage() {
         <div className="relative z-20 mt-auto">
           <blockquote className="space-y-2">
             <p className="text-lg">
-              "La mejor forma de seguir a tu equipo. Noticias personalizadas, efemérides y estadísticas en un solo lugar."
+              &quot;La mejor forma de seguir a tu equipo. Noticias personalizadas, efemérides y estadísticas en un solo lugar.&quot;
             </p>
           </blockquote>
         </div>
