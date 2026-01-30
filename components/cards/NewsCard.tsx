@@ -1,25 +1,62 @@
 import LinkNext from 'next/link';
 import Image from 'next/image';
-import { Clock, Link, Users } from 'lucide-react';
+import { Clock, Link, Users, ThumbsDown, Minus, ThumbsUp } from 'lucide-react';
 
 interface NewsCardProps {
   id: string;
   title: string;
-
-  aiSummary: string; // Resumen generado por IA (Historia 1.4a)
-  shortSummary?: string; // The new, shorter summary for previews
+  aiSummary: string;
+  shortSummary?: string;
   sourceName: string;
-  publishedAt: string; // Fecha de publicación
+  publishedAt: string;
   isGrouped: boolean;
   imageUrl?: string;
+  rivalSentiment?: 'NEGATIVE' | 'NEUTRAL' | 'POSITIVE';
 }
 
-export function NewsCard({ id, title, aiSummary, shortSummary, sourceName, publishedAt, isGrouped, imageUrl }: NewsCardProps) {
+const sentimentConfig = {
+  NEGATIVE: {
+    label: 'Mala para ellos',
+    icon: ThumbsDown,
+    bgColor: 'bg-red-500/10',
+    textColor: 'text-red-500',
+    borderColor: 'border-red-500/30',
+  },
+  NEUTRAL: {
+    label: 'Neutral',
+    icon: Minus,
+    bgColor: 'bg-gray-500/10',
+    textColor: 'text-gray-500',
+    borderColor: 'border-gray-500/30',
+  },
+  POSITIVE: {
+    label: 'Buena para ellos',
+    icon: ThumbsUp,
+    bgColor: 'bg-green-500/10',
+    textColor: 'text-green-500',
+    borderColor: 'border-green-500/30',
+  },
+};
+
+export function NewsCard({ 
+  id, 
+  title, 
+  aiSummary, 
+  shortSummary, 
+  sourceName, 
+  publishedAt, 
+  isGrouped, 
+  imageUrl,
+  rivalSentiment 
+}: NewsCardProps) {
   const href = `/news/${id ?? 'unknown'}`;
+  const sentiment = rivalSentiment ? sentimentConfig[rivalSentiment] : null;
 
   return (
     <LinkNext href={href} className="block group h-full">
-      <div className="h-full flex flex-col bg-card rounded-xl overflow-hidden border border-border transition-all duration-300 hover:shadow-lg hover:border-primary/30 hover:-translate-y-1">
+      <div className={`h-full flex flex-col bg-card rounded-xl overflow-hidden border transition-all duration-300 hover:shadow-lg hover:-translate-y-1 ${
+        sentiment ? `${sentiment.borderColor} hover:${sentiment.borderColor}` : 'border-border hover:border-primary/30'
+      }`}>
         {imageUrl && (
           <div className="relative w-full h-48 overflow-hidden">
             <Image
@@ -29,6 +66,14 @@ export function NewsCard({ id, title, aiSummary, shortSummary, sourceName, publi
               className="object-cover transition-transform duration-500 group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            
+            {/* Sentiment badge on image */}
+            {sentiment && (
+              <div className={`absolute top-3 right-3 px-2 py-1 rounded-full ${sentiment.bgColor} ${sentiment.textColor} text-[10px] font-bold uppercase flex items-center gap-1`}>
+                <sentiment.icon className="h-3 w-3" />
+                {sentiment.label}
+              </div>
+            )}
           </div>
         )}
         <div className="flex flex-col flex-grow p-5">
@@ -40,6 +85,14 @@ export function NewsCard({ id, title, aiSummary, shortSummary, sourceName, publi
               <Clock className="h-3 w-3" />
               {new Date(publishedAt).toLocaleDateString()}
             </span>
+            
+            {/* Sentiment badge without image */}
+            {sentiment && !imageUrl && (
+              <span className={`px-2 py-0.5 rounded-full ${sentiment.bgColor} ${sentiment.textColor} text-[10px] font-bold flex items-center gap-1`}>
+                <sentiment.icon className="h-3 w-3" />
+                {sentiment.label}
+              </span>
+            )}
           </div>
           
           <h3 className="text-lg font-bold text-foreground mb-3 leading-tight group-hover:text-primary transition-colors">
