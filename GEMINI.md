@@ -35,31 +35,28 @@
 
 ## Estado Actual del MVP
 
-### ✅ Completado (Epic 1)
+### ✅ Completado (Epic 1 & 2)
 
 | Historia | Estado | Descripción |
 |----------|--------|-------------|
 | 1.1 Configuración Multi-equipo | ✅ | Tablas `teams`, `sports`, relaciones con `team_id` |
-| 1.2 Ingesta + Health Management | ✅ | Scraping, cuarentena de fuentes, 24 migraciones |
-| 1.3 Feed Básico | ✅ | Página principal con artículo destacado, cards |
-| 1.4a Resúmenes IA | ✅ | Gemini API, `fullSummary` + `shortSummary` |
-| 1.4b Agrupación Semántica | ✅ | pgvector, embeddings, threshold 0.8 |
-| 1.4c Jerarquización | ✅ | Artículo destacado = más fuentes del día |
-| 1.5 Engagement Diario | ✅ | Efemérides (JSON + tabla DB), feed integrado |
+| 1.2 Ingesta + Health Management | ✅ | Scraping, cuarentena de fuentes, 24 migraciones, scripts optimizados |
+| 1.3 Feed Básico | ✅ | Página principal, cards, Suspense boundaries para build |
+| 1.4 Resúmenes y Clustering IA | ✅ | Gemini API, deduplicación vectoria con pgvector |
+| 1.5 Engagement Diario | ✅ | Efemérides (JSON + tabla DB), integration en UI |
+| F2-1 Autenticación | ✅ | Email/Password + Google OAuth (corregido UserNav) |
+| F2-1 Perfil de Usuario | ✅ | Edición de perfil, Avatar, manejo de estado de sesión |
+| F2-1 Sistema de Suscripciones | ✅ | 5 tiers, lógica de features en backend y frontend |
+| F2-2 Modo Rival (Base) | ✅ | Toggle en Header, filtro por query param, indicación visual |
 
-### ✅ Fase 2 - Parcialmente Implementado
+### 🚧 En Progreso / Pendiente (Fase 2)
 
 | Historia | Estado | Descripción |
 |----------|--------|-------------|
-| F2-1 Auth + Perfil | ✅ | Email/password + Google OAuth, profiles |
-| F2-1 Suscripciones | ✅ | 5 tiers (free/standard/plus/premium/trial) |
-| F2-1 Features System | ✅ | Features dinámicas por suscripción |
-| F2-1 Team Selection | ✅ | Equipo principal, secundarios (disabled) |
-| F2-2 Modo Rival | ✅ | Toggle + sentimiento + feed filtrado |
-| F2-3 Personalización Visual | ❌ | Pendiente (assets por equipo) |
-| F2-4 Motor Explícito | ❌ | Pendiente (thumbs up/down) |
-| F2-5 Multi-equipo Premium | 🔄 | Estructura lista, UI disabled |
-| F2-6 Engagement IA | ❌ | Pendiente (efemérides auto-generadas) |
+| F2-3 Personalización Visual | ❌ | Teams Assets pendientes (theme switcher funciona global) |
+| F2-4 Motor Explícito | ❌ | Feed ponderado por preferencias (likes/dislikes) |
+| F2-5 Multi-equipo UI | 🔄 | Backend listo, UI de selección secundaria disabled |
+| F2-6 Engagement IA | ❌ | Generación automática de contenido diario |
 
 ---
 
