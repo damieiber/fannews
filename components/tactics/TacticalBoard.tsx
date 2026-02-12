@@ -7,7 +7,6 @@ interface TacticalBoardProps {
 }
 
 export function TacticalBoard({ data }: TacticalBoardProps) {
-  // Helper to get color based on percentage
   const getZoneColor = (percentage: number) => {
     if (percentage >= 40) return 'bg-primary';
     if (percentage >= 30) return 'bg-primary/70';
@@ -23,7 +22,6 @@ export function TacticalBoard({ data }: TacticalBoardProps) {
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-6">
-        {/* Possession */}
         <div className="flex items-center justify-between p-4 bg-muted/30 rounded-xl border border-border/50">
           <div className="flex flex-col">
             <span className="text-sm text-muted-foreground font-medium uppercase tracking-wider">Posesión Media</span>
@@ -32,13 +30,12 @@ export function TacticalBoard({ data }: TacticalBoardProps) {
           <div className="h-16 w-16 rounded-full border-4 border-muted relative flex items-center justify-center">
             <div 
               className="absolute inset-0 rounded-full border-4 border-primary border-t-transparent transform -rotate-45"
-              style={{ clipPath: `polygon(0 0, 100% 0, 100% ${data.possession}%, 0 ${data.possession}%)` }} // Simple visual hack, ideally use SVG
+              style={{ clipPath: `polygon(0 0, 100% 0, 100% ${data.possession}%, 0 ${data.possession}%)` }}
             ></div>
              <Activity className="w-6 h-6 text-primary opacity-80" />
           </div>
         </div>
 
-        {/* Attack Zones */}
         <div>
           <h4 className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-3 flex items-center gap-1">
             <BarChart3 className="w-3 h-3" /> Zonas de Ataque
@@ -49,7 +46,7 @@ export function TacticalBoard({ data }: TacticalBoardProps) {
                 <div className="relative w-full bg-muted/30 rounded-t-lg overflow-hidden h-full flex items-end">
                   <div 
                     className={`w-full transition-all duration-500 ${getZoneColor(zone.percentage)} group-hover:opacity-90`}
-                    style={{ height: `${zone.percentage * 2}%` }} // Scale for visual drama
+                    style={{ height: `${zone.percentage * 2}%` }}
                   >
                     <div className="w-full text-center text-[10px] font-bold text-white py-1 opacity-0 group-hover:opacity-100 transition-opacity">
                       {zone.percentage}%
@@ -62,7 +59,6 @@ export function TacticalBoard({ data }: TacticalBoardProps) {
           </div>
         </div>
 
-        {/* Shot Stats */}
         <div>
            <h4 className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-3 flex items-center gap-1">
             <Target className="w-3 h-3" /> Tiros por partido

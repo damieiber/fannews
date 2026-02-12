@@ -32,6 +32,7 @@ const RETRY_DELAY = 5000; // 5 seconds
 function hasStatus(error) {
     return typeof error === 'object' && error !== null && 'status' in error && typeof error.status === 'number';
 }
+
 async function generateContentWithGemini(prompt, json = false) {
     if (!genAI) {
         throw new Error('Gemini AI not available. Check API_KEY.');
@@ -52,31 +53,24 @@ async function generateContentWithGemini(prompt, json = false) {
         }
         catch (error) {
             lastError = error;
-            console.error('Detailed error:', error); // Log the full error object
+            console.error('Detailed error:', error);
             let errorMessage = 'Unknown error';
             if (error instanceof Error) {
                 errorMessage = error.message;
             }
-            // Check if the error is a 503 Service Unavailable or a fetch failure
             if ((hasStatus(error) && error.status === 503) || (error instanceof TypeError && errorMessage.includes('fetch failed'))) {
                 console.warn(`Attempt ${attempt} failed with error: ${errorMessage}. Retrying in ${RETRY_DELAY / 1000}s...`);
                 await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY));
             }
             else {
-                // For other errors, don't retry
                 throw error;
             }
         }
     }
-    // If all retries failed
     console.error('All retries failed.');
     throw lastError;
 }
-/**
- * Takes a list of articles and groups them by common themes using an AI model.
- * @param articles An array of article data objects.
- * @returns A promise that resolves to an array of themed article groups.
- */
+
 async function clusterArticlesByTheme(articles) {
     if (!genAI) {
         console.warn('AI disabled. Returning empty array for clustering.');
@@ -107,28 +101,23 @@ async function clusterArticlesByTheme(articles) {
     try {
         const rawJson = await generateContentWithGemini(prompt, true);
         const clusters = JSON.parse(rawJson);
-        // Map the clustered URLs back to the full article data
         const themedGroups = clusters.map((cluster) => ({
             theme: cluster.theme,
             articles: cluster.urls.map((url) => articles.find((a) => a.url === url)).filter((a) => !!a),
         }));
-        // Assign the first available and valid image URL to the themed group
         themedGroups.forEach((group) => {
             let selectedImageUrl = null;
             let fallbackImageUrl = null;
-            // First, try to find a "valid" image (not a logo, icon, etc.)
             const firstArticleWithValidImage = group.articles.find((article) => {
                 if (!article.imageUrl)
                     return false;
                 const lowercasedUrl = article.imageUrl.toLowerCase();
-                // Filter out common logo, icon, or placeholder names
                 return !lowercasedUrl.includes('logo') && !lowercasedUrl.includes('favicon') && !lowercasedUrl.includes('icon') && !lowercasedUrl.includes('placeholder') && !lowercasedUrl.includes('default');
             });
             if (firstArticleWithValidImage) {
                 selectedImageUrl = firstArticleWithValidImage.imageUrl || null;
             }
             else {
-                // If no "valid" image is found, try to find any image
                 const firstArticleWithAnyImage = group.articles.find((article) => article.imageUrl);
                 if (firstArticleWithAnyImage) {
                     fallbackImageUrl = firstArticleWithAnyImage.imageUrl || null;
@@ -140,22 +129,15 @@ async function clusterArticlesByTheme(articles) {
     }
     catch (error) {
         console.error('Error clustering articles by theme:', error);
-        return []; // Return empty on error
+        return [];
     }
 }
-/**
- * Analyzes the HTML of a page to extract news article links relevant to a specific team.
- * @param htmlContent The HTML content of the page.
- * @param teamName The name of the team to find news for.
- * @param teamKeywords Keywords associated with the team.
- * @returns A promise that resolves to an array of objects, each with a URL and a title.
- */
+
 async function extractRelevantLinksFromHtml(htmlContent, teamName) {
     if (!genAI) {
         console.warn('AI disabled. Cannot extract links from HTML.');
         return [];
     }
-    // Reduce the size of the HTML to avoid hitting token limits, focusing on the body.
     const bodyMatch = htmlContent.match(/<body[^>]*>([\s\S]*)<\/body>/i);
     const focusedHtml = bodyMatch ? bodyMatch[1] : htmlContent;
     const cleanHtml = focusedHtml
@@ -163,7 +145,7 @@ async function extractRelevantLinksFromHtml(htmlContent, teamName) {
         .replace(/<style[^>]*>[\s\S]*?<\/style>/gi, '')
         .replace(/<svg[^>]*>[\s\S]*?<\/svg>/gi, '')
         .replace(/\s\s+/g, ' ')
-        .substring(0, 50000); // Limit to a reasonable size
+        .substring(0, 50000);
     const prompt = `
     Actúa como un experto en web scraping. Tu tarea es analizar el siguiente contenido HTML y extraer todos los enlaces que apunten a noticias relevantes sobre el equipo "${teamName}".
 
@@ -199,20 +181,14 @@ async function extractRelevantLinksFromHtml(htmlContent, teamName) {
     }
     catch (error) {
         console.error('Error extracting relevant links from HTML:', error);
-        return []; // Return empty on error
+        return [];
     }
 }
-/**
- * Filters a list of articles to keep only those relevant to a specific team.
- * @param articles An array of article data objects.
- * @param teamName The name of the team.
- * @param teamKeywords Additional keywords for the team.
- * @returns A promise that resolves to a filtered array of relevant article data objects.
- */
+
 async function filterRelevantArticles(articles, teamName, teamKeywords) {
     if (!genAI) {
         console.warn('AI disabled. Assuming all articles are relevant.');
-        return articles; // Return all articles if AI is not available
+        return articles;
     }
     if (articles.length === 0) {
         return [];
@@ -239,21 +215,15 @@ async function filterRelevantArticles(articles, teamName, teamKeywords) {
     try {
         const rawJson = await generateContentWithGemini(prompt, true);
         const { relevantUrls } = JSON.parse(rawJson);
-        // Filter the original articles array based on the relevant URLs
         const relevantArticles = articles.filter((a) => relevantUrls.includes(a.url));
         return relevantArticles;
     }
     catch (error) {
         console.error('Error filtering articles for relevance:', error);
-        return []; // Return empty on error
+        return [];
     }
 }
-/**
- * Generates a single, consolidated summary in Spanish from a group of articles on the same theme.
- * @param theme The theme of the articles.
- * @param articles The articles belonging to the theme.
- * @returns A promise that resolves to a consolidated summary string.
- */
+
 async function summarizeThemedArticles(theme, articles) {
     if (!genAI) {
         console.warn('AI disabled. Returning placeholder summary.');
@@ -280,12 +250,10 @@ async function summarizeThemedArticles(theme, articles) {
   `;
     try {
         const rawJson = await generateContentWithGemini(prompt, true);
-        // Basic cleanup to find the JSON object
         const startIndex = rawJson.indexOf('{');
         const endIndex = rawJson.lastIndexOf('}');
         const jsonString = rawJson.substring(startIndex, endIndex + 1);
         const summaries = JSON.parse(jsonString);
-        // Sanitize the output
         summaries.fullSummary = (0, sanitize_1.sanitizeHtml)(summaries.fullSummary || '');
         summaries.shortSummary = (0, sanitize_1.sanitizeHtml)(summaries.shortSummary || '');
         return summaries;
@@ -298,11 +266,7 @@ async function summarizeThemedArticles(theme, articles) {
         };
     }
 }
-/**
- * Generates a vector embedding for a given text.
- * @param text The text to generate an embedding for.
- * @returns A promise that resolves to an array of numbers representing the embedding.
- */
+
 async function generateEmbedding(text) {
     if (!genAI) {
         throw new Error('Gemini AI not available. Check API_KEY.');
@@ -325,7 +289,7 @@ async function generateEmbedding(text) {
                 await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY));
             }
             else {
-                throw error; // Don't retry on other errors
+                throw error;
             }
         }
     }

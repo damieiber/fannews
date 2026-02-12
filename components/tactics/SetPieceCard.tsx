@@ -34,7 +34,6 @@ export function SetPieceCard({ data, teamName }: SetPieceCardProps) {
       <CardContent className="space-y-6">
         <div className="text-xs font-bold text-muted-foreground uppercase text-center mb-2">{teamName}</div>
         
-        {/* Corners */}
         <div className="space-y-3">
           <h4 className="text-xs font-bold text-muted-foreground uppercase tracking-wider flex items-center gap-1">
             Córners
@@ -59,7 +58,6 @@ export function SetPieceCard({ data, teamName }: SetPieceCardProps) {
           </div>
         </div>
 
-        {/* Free Kicks */}
         <div className="space-y-3">
           <h4 className="text-xs font-bold text-muted-foreground uppercase tracking-wider flex items-center gap-1">
             Tiros Libres

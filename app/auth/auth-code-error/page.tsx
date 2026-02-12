@@ -9,7 +9,6 @@ export default function AuthCodeErrorPage() {
   const router = useRouter();
 
   useEffect(() => {
-    // Auto-redirect to home after 5 seconds
     const timer = setTimeout(() => {
       router.push('/');
     }, 5000);

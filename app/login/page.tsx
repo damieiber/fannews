@@ -22,7 +22,6 @@ export default function LoginPage() {
         <div className="absolute inset-0 bg-black" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent opacity-80" />
         
-        {/* You can verify later if we can put a nice background image here related to sports */}
         <div className="relative z-20 flex items-center text-lg font-medium">
             <span className="font-black tracking-tighter text-2xl">FAN<span className="text-primary">NEWS</span></span>
         </div>

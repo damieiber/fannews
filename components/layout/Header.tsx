@@ -32,7 +32,6 @@ function HeaderContent() {
 
   const isRivalMode = searchParams.get('mode') === 'rivals';
 
-  // Check if user has access to rival mode
   useEffect(() => {
     async function checkRivalAccess() {
       setIsLoadingAccess(true);
@@ -45,7 +44,6 @@ function HeaderContent() {
           return;
         }
 
-        // Get user's subscription status
         const { data: profile } = await supabase
           .from('user_profiles')
           .select('subscription_status')
@@ -58,7 +56,6 @@ function HeaderContent() {
           return;
         }
 
-        // Check if subscription has rival_mode feature
         const { data: featureAccess } = await supabase
           .from('subscription_features')
           .select('feature:features!inner(key)')
@@ -75,7 +72,6 @@ function HeaderContent() {
 
     checkRivalAccess();
 
-    // Re-check on auth state change
     const { data: { subscription } } = supabase.auth.onAuthStateChange(() => {
       checkRivalAccess();
     });
@@ -92,7 +88,6 @@ function HeaderContent() {
         router.push(`${targetPath}?mode=rivals`);
       }
     } else {
-      // Navigate to feed with rival mode
       router.push('/feed?mode=rivals');
     }
   };
@@ -136,7 +131,6 @@ function HeaderContent() {
               );
             })}
 
-            {/* Club Dropdown */}
             <DropdownMenu>
               <DropdownMenuTrigger className="px-4 py-2 rounded-full text-sm font-bold uppercase tracking-wide transition-all duration-200 text-white/90 hover:text-white hover:bg-white/20 flex items-center gap-1 outline-none">
                 Club <ChevronDown className="h-4 w-4" />
@@ -160,7 +154,6 @@ function HeaderContent() {
               </DropdownMenuContent>
             </DropdownMenu>
             
-            {/* Rival Mode Toggle - only visible for premium users */}
             {!isLoadingAccess && hasRivalAccess && (
               <button
                 onClick={toggleRivalMode}

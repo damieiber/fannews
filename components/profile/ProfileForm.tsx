@@ -124,7 +124,6 @@ export default function ProfileForm({ userId }: ProfileFormProps) {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-      {/* Personal Info Card */}
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
@@ -163,7 +162,6 @@ export default function ProfileForm({ userId }: ProfileFormProps) {
         </CardContent>
       </Card>
 
-      {/* Subscription Status Card */}
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
@@ -204,7 +202,6 @@ export default function ProfileForm({ userId }: ProfileFormProps) {
               </div>
             )}
 
-            {/* Display active features */}
             {features.length > 0 && (
               <div>
                 <Label className="text-sm text-muted-foreground mb-2 block">Características Activas</Label>
@@ -225,7 +222,6 @@ export default function ProfileForm({ userId }: ProfileFormProps) {
         </CardContent>
       </Card>
 
-      {/* Team Selection Card */}
       <Card>
         <CardHeader>
           <CardTitle>Equipos Favoritos</CardTitle>
@@ -247,7 +243,6 @@ export default function ProfileForm({ userId }: ProfileFormProps) {
             </p>
           </div>
 
-          {/* Secondary teams - disabled for now but structure is ready */}
           <div className="space-y-2 opacity-50">
             <Label htmlFor="secondary_teams" className="flex items-center gap-2">
               Equipos Secundarios
@@ -267,7 +262,6 @@ export default function ProfileForm({ userId }: ProfileFormProps) {
         </CardContent>
       </Card>
 
-      {/* Save Button */}
       <div className="flex justify-end">
         <Button 
           type="submit" 

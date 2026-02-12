@@ -66,8 +66,6 @@ export function NewsCard({
               className="object-cover transition-transform duration-500 group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-            
-            {/* Sentiment badge on image */}
             {sentiment && (
               <div className={`absolute top-3 right-3 px-2 py-1 rounded-full ${sentiment.bgColor} ${sentiment.textColor} text-[10px] font-bold uppercase flex items-center gap-1`}>
                 <sentiment.icon className="h-3 w-3" />
@@ -85,8 +83,6 @@ export function NewsCard({
               <Clock className="h-3 w-3" />
               {new Date(publishedAt).toLocaleDateString()}
             </span>
-            
-            {/* Sentiment badge without image */}
             {sentiment && !imageUrl && (
               <span className={`px-2 py-0.5 rounded-full ${sentiment.bgColor} ${sentiment.textColor} text-[10px] font-bold flex items-center gap-1`}>
                 <sentiment.icon className="h-3 w-3" />
@@ -94,15 +90,12 @@ export function NewsCard({
               </span>
             )}
           </div>
-          
           <h3 className="text-lg font-bold text-foreground mb-3 leading-tight group-hover:text-primary transition-colors">
             {title}
           </h3>
-          
           <p className="text-muted-foreground line-clamp-3 text-sm flex-grow">
             {shortSummary || aiSummary}
           </p>
-          
           <div className="mt-4 pt-4 border-t border-border flex justify-between items-center text-xs text-muted-foreground">
             <span className="flex items-center gap-1 font-medium group-hover:text-primary transition-colors">
               Leer más <Link className="h-3 w-3 ml-1" />

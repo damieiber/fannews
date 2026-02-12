@@ -16,9 +16,6 @@ const sourcesToRecover = [
 ];
 const TEAM_KEY = 'River Plate';
 async function main() {
-    console.log('🚀 Starting source recovery script...');
-    // 1. Get the Team ID for 'River Plate'
-    console.log(`Fetching ID for team: ${TEAM_KEY}...`);
     const { data: team, error: teamError } = await supabase
         .from('teams')
         .select('id')
@@ -31,20 +28,13 @@ async function main() {
         return;
     }
     const teamId = team.id;
-    console.log(`✅ Found team ID: ${teamId}`);
-    // 2. Prepare source data with the correct team_id
     const sourcesWithTeamId = sourcesToRecover.map(source => ({ ...source, team_id: teamId }));
-    // 3. Upsert the sources
-    console.log(`Inserting/updating ${sourcesWithTeamId.length} sources...`);
     const { data, error: upsertError } = await supabase
         .from('sources')
         .upsert(sourcesWithTeamId, { onConflict: 'url' });
     if (upsertError) {
         console.error('❌ An error occurred while recovering sources:');
         console.error(upsertError);
-    }
-    else {
-        console.log('✅ All sources have been successfully recovered!');
     }
 }
 main().catch(console.error);

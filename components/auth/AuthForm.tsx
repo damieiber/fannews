@@ -48,7 +48,7 @@ export function AuthForm() {
         }
 
         toast.success('Sesión iniciada correctamente');
-        window.location.href = '/'; // Force reload to update auth state
+        window.location.href = '/';
       } else {
         const { error } = await supabase.auth.signUp({
           email: data.email,

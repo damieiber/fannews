@@ -32,8 +32,6 @@ export function OddsComparison({ data }: OddsComparisonProps) {
           <div className="text-xs font-bold text-muted-foreground uppercase mb-2">Local</div>
           <div className="text-xs font-bold text-muted-foreground uppercase mb-2">Empate</div>
           <div className="text-xs font-bold text-muted-foreground uppercase mb-2">Visitante</div>
-
-          {/* Home Odds */}
           <div className="space-y-2">
             {data.homeWin.map((opt, i) => (
               <div key={i} className="bg-muted/30 p-2 rounded border border-border/50 flex justify-between items-center">
@@ -45,8 +43,6 @@ export function OddsComparison({ data }: OddsComparisonProps) {
               </div>
             ))}
           </div>
-
-          {/* Draw Odds */}
           <div className="space-y-2">
             {data.draw.map((opt, i) => (
               <div key={i} className="bg-muted/30 p-2 rounded border border-border/50 flex justify-between items-center">
@@ -58,8 +54,6 @@ export function OddsComparison({ data }: OddsComparisonProps) {
               </div>
             ))}
           </div>
-
-          {/* Away Odds */}
           <div className="space-y-2">
             {data.awayWin.map((opt, i) => (
               <div key={i} className="bg-muted/30 p-2 rounded border border-border/50 flex justify-between items-center">

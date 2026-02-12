@@ -1,17 +1,15 @@
 import { GoogleGenerativeAI, HarmCategory, HarmBlockThreshold } from '@google/generative-ai';
 import { sanitizeHtml } from './sanitize';
 
-// Define the structure for the articles we'll be processing
 export interface ArticleData {
   url: string;
   title: string;
   sourceName: string;
-  teamId: string; // Added teamId
+  teamId: string;
   imageUrl?: string | null;
   content?: string;
 }
 
-// Define the structure for the output of the clustering function
 export interface ThemedArticleGroup {
   theme: string;
   articles: ArticleData[];
@@ -29,10 +27,7 @@ if (API_KEY) {
 }
 
 const generationConfig = {
-  // temperature: 0.7, // A bit more creative for summarization
-  // topK: 1,
-  // topP: 1,
-  // maxOutputTokens: 4096,
+
 };
 
 const safetySettings = [
@@ -43,7 +38,7 @@ const safetySettings = [
 ];
 
 const MAX_RETRIES = 3;
-const RETRY_DELAY = 5000; // 5 seconds
+const RETRY_DELAY = 5000;
 
 function hasStatus(error: unknown): error is { status: number } {
   return typeof error === 'object' && error !== null && 'status' in error && typeof (error as { status: unknown }).status === 'number';
@@ -71,34 +66,26 @@ async function generateContentWithGemini(prompt: string, json: boolean = false):
       return result.response.text();
     } catch (error: unknown) {
       lastError = error;
-      console.error('Detailed error:', error); // Log the full error object
+      console.error('Detailed error:', error);
       let errorMessage = 'Unknown error';
       if (error instanceof Error) {
         errorMessage = error.message;
       }
 
-      // Check if the error is a 503 Service Unavailable or a fetch failure
       if ((hasStatus(error) && (error.status === 503 || error.status === 500)) || (error instanceof TypeError && errorMessage.includes('fetch failed'))) {
-        const delay = RETRY_DELAY * Math.pow(2, attempt - 1); // Exponential backoff
+        const delay = RETRY_DELAY * Math.pow(2, attempt - 1);
         console.warn(`Attempt ${attempt} failed with error: ${errorMessage}. Retrying in ${delay / 1000}s...`);
         await new Promise((resolve) => setTimeout(resolve, delay));
       } else {
-        // For other errors, don't retry
         throw error;
       }
     }
   }
 
-  // If all retries failed
   console.error('All retries failed.');
   throw lastError;
 }
 
-/**
- * Takes a list of articles and groups them by common themes using an AI model.
- * @param articles An array of article data objects.
- * @returns A promise that resolves to an array of themed article groups.
- */
 export async function clusterArticlesByTheme(articles: ArticleData[]): Promise<ThemedArticleGroup[]> {
   if (!genAI) {
     console.warn('AI disabled. Returning empty array for clustering.');
@@ -133,29 +120,24 @@ export async function clusterArticlesByTheme(articles: ArticleData[]): Promise<T
     const rawJson = await generateContentWithGemini(prompt, true);
     const clusters: { theme: string; urls: string[] }[] = JSON.parse(rawJson);
 
-    // Map the clustered URLs back to the full article data
     const themedGroups: ThemedArticleGroup[] = clusters.map((cluster) => ({
       theme: cluster.theme,
       articles: cluster.urls.map((url) => articles.find((a) => a.url === url)).filter((a): a is ArticleData => !!a),
     }));
 
-    // Assign the first available and valid image URL to the themed group
     themedGroups.forEach((group) => {
       let selectedImageUrl: string | null = null;
       let fallbackImageUrl: string | null = null;
 
-      // First, try to find a "valid" image (not a logo, icon, etc.)
       const firstArticleWithValidImage = group.articles.find((article) => {
         if (!article.imageUrl) return false;
         const lowercasedUrl = article.imageUrl.toLowerCase();
-        // Filter out common logo, icon, or placeholder names
         return !lowercasedUrl.includes('logo') && !lowercasedUrl.includes('favicon') && !lowercasedUrl.includes('icon') && !lowercasedUrl.includes('placeholder') && !lowercasedUrl.includes('default');
       });
 
       if (firstArticleWithValidImage) {
         selectedImageUrl = firstArticleWithValidImage.imageUrl || null;
       } else {
-        // If no "valid" image is found, try to find any image
         const firstArticleWithAnyImage = group.articles.find((article) => article.imageUrl);
         if (firstArticleWithAnyImage) {
           fallbackImageUrl = firstArticleWithAnyImage.imageUrl || null;
@@ -168,24 +150,16 @@ export async function clusterArticlesByTheme(articles: ArticleData[]): Promise<T
     return themedGroups;
   } catch (error) {
     console.error('Error clustering articles by theme:', error);
-    return []; // Return empty on error
+    return [];
   }
 }
 
-/**
- * Analyzes the HTML of a page to extract news article links relevant to a specific team.
- * @param htmlContent The HTML content of the page.
- * @param teamName The name of the team to find news for.
- * @param teamKeywords Keywords associated with the team.
- * @returns A promise that resolves to an array of objects, each with a URL and a title.
- */
 export async function extractRelevantLinksFromHtml(htmlContent: string, teamName: string): Promise<{ url: string; title: string }[]> {
   if (!genAI) {
     console.warn('AI disabled. Cannot extract links from HTML.');
     return [];
   }
 
-  // Reduce the size of the HTML to avoid hitting token limits, focusing on the body.
   const bodyMatch = htmlContent.match(/<body[^>]*>([\s\S]*)<\/body>/i);
   const focusedHtml = bodyMatch ? bodyMatch[1] : htmlContent;
   const cleanHtml = focusedHtml
@@ -193,7 +167,7 @@ export async function extractRelevantLinksFromHtml(htmlContent: string, teamName
     .replace(/<style[^>]*>[\s\S]*?<\/style>/gi, '')
     .replace(/<svg[^>]*>[\s\S]*?<\/svg>/gi, '')
     .replace(/\s\s+/g, ' ')
-    .substring(0, 50000); // Limit to a reasonable size
+    .substring(0, 50000);
 
   const prompt = `
     Actúa como un experto en web scraping. Tu tarea es analizar el siguiente contenido HTML y extraer todos los enlaces que apunten a noticias relevantes sobre el equipo "${teamName}".
@@ -212,7 +186,7 @@ export async function extractRelevantLinksFromHtml(htmlContent: string, teamName
 
     Formato de Salida:
     Devuelve un objeto JSON válido con una única clave "links". El valor de "links" debe ser un array de objetos, donde cada objeto tiene "url" y "title".
-    Ejemplo: { "links": [{ "url": "https://example.com/noticia-1", "title": "El gran partido de..." }] }
+
 
     JSON Output:
   `;
@@ -223,21 +197,14 @@ export async function extractRelevantLinksFromHtml(htmlContent: string, teamName
     return links || [];
   } catch (error) {
     console.error('Error extracting relevant links from HTML:', error);
-    return []; // Return empty on error
+    return [];
   }
 }
 
-/**
- * Filters a list of articles to keep only those relevant to a specific team.
- * @param articles An array of article data objects.
- * @param teamName The name of the team.
- * @param teamKeywords Additional keywords for the team.
- * @returns A promise that resolves to a filtered array of relevant article data objects.
- */
 export async function filterRelevantArticles(articles: ArticleData[], teamName: string, teamKeywords: string[]): Promise<ArticleData[]> {
   if (!genAI) {
     console.warn('AI disabled. Assuming all articles are relevant.');
-    return articles; // Return all articles if AI is not available
+    return articles;
   }
 
   if (articles.length === 0) {
@@ -270,22 +237,15 @@ export async function filterRelevantArticles(articles: ArticleData[], teamName: 
     const rawJson = await generateContentWithGemini(prompt, true);
     const { relevantUrls }: { relevantUrls: string[] } = JSON.parse(rawJson);
 
-    // Filter the original articles array based on the relevant URLs
     const relevantArticles = articles.filter((a) => relevantUrls.includes(a.url));
 
     return relevantArticles;
   } catch (error) {
     console.error('Error filtering articles for relevance:', error);
-    return []; // Return empty on error
+    return [];
   }
 }
 
-/**
- * Generates a single, consolidated summary in Spanish from a group of articles on the same theme.
- * @param theme The theme of the articles.
- * @param articles The articles belonging to the theme.
- * @returns A promise that resolves to a consolidated summary string.
- */
 export async function summarizeThemedArticles(theme: string, articles: ArticleData[]): Promise<{ shortSummary: string; fullSummary: string }> {
   if (!genAI) {
     console.warn('AI disabled. Returning placeholder summary.');
@@ -329,7 +289,6 @@ export async function summarizeThemedArticles(theme: string, articles: ArticleDa
       shortSummary = `No se pudo generar el resumen corto para el tema "${theme}".`;
     }
 
-    // Sanitize the output
     fullSummary = sanitizeHtml(fullSummary || '');
     shortSummary = sanitizeHtml(shortSummary || '');
 
@@ -343,11 +302,6 @@ export async function summarizeThemedArticles(theme: string, articles: ArticleDa
   }
 }
 
-/**
- * Generates a vector embedding for a given text.
- * @param text The text to generate an embedding for.
- * @returns A promise that resolves to an array of numbers representing the embedding.
- */
 export async function generateEmbedding(text: string): Promise<number[]> {
   if (!genAI) {
     throw new Error('Gemini AI not available. Check API_KEY.');
@@ -369,11 +323,11 @@ export async function generateEmbedding(text: string): Promise<number[]> {
       }
 
       if ((hasStatus(error) && (error.status === 503 || error.status === 500)) || (error instanceof TypeError && errorMessage.includes('fetch failed'))) {
-        const delay = RETRY_DELAY * Math.pow(2, attempt - 1); // Exponential backoff
+        const delay = RETRY_DELAY * Math.pow(2, attempt - 1);
         console.warn(`Embedding attempt ${attempt} failed with error: ${errorMessage}. Retrying in ${delay / 1000}s...`);
         await new Promise((resolve) => setTimeout(resolve, delay));
       } else {
-        throw error; // Don't retry on other errors
+        throw error;
       }
     }
   }
@@ -382,22 +336,8 @@ export async function generateEmbedding(text: string): Promise<number[]> {
   throw lastError;
 }
 
-/**
- * Sentiment type for rival news classification
- */
 export type RivalSentiment = 'NEGATIVE' | 'NEUTRAL' | 'POSITIVE';
 
-/**
- * Classifies a news article's sentiment from the perspective of a rival team's fan.
- * NEGATIVE = bad news for the rival (defeats, injuries, crises)
- * NEUTRAL = objective news without clear positive/negative impact
- * POSITIVE = good news for the rival (victories, signings, achievements)
- * 
- * @param articleTitle The title of the article
- * @param articleSummary The summary or content of the article
- * @param rivalTeamName The name of the rival team the article is about
- * @returns A promise that resolves to the sentiment classification
- */
 export async function classifyRivalSentiment(
   articleTitle: string,
   articleSummary: string,

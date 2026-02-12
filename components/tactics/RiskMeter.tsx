@@ -25,7 +25,6 @@ export function RiskMeter({ data }: RiskMeterProps) {
 
   return (
     <Card className="h-full border-border bg-card shadow-sm relative overflow-hidden">
-       {/* Background Gradient for drama */}
       <div className={`absolute top-0 right-0 w-32 h-32 ${bgClass} opacity-5 blur-3xl rounded-full -mr-10 -mt-10 pointer-events-none`}></div>
 
       <CardHeader className="pb-2">
@@ -35,7 +34,6 @@ export function RiskMeter({ data }: RiskMeterProps) {
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-6">
-        {/* Meter */}
         <div className="flex flex-col items-center justify-center py-4">
           <div className="relative w-full h-4 bg-muted rounded-full overflow-hidden mb-2">
             <div 
@@ -54,7 +52,6 @@ export function RiskMeter({ data }: RiskMeterProps) {
           </div>
         </div>
 
-        {/* Factors */}
         <div className="space-y-3">
            <h4 className="text-xs font-bold text-muted-foreground uppercase tracking-wider flex items-center gap-1">
             <Info className="w-3 h-3" /> Factores Clave

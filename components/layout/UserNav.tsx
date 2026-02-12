@@ -28,7 +28,6 @@ export function UserNav() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Get initial session
     supabase.auth.getSession().then(({ data: { session } }) => {
       setUser(session?.user ?? null);
       if (session?.user) {
@@ -38,7 +37,6 @@ export function UserNav() {
       }
     });
 
-    // Listen for changes
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, session) => {
@@ -55,9 +53,6 @@ export function UserNav() {
   }, []);
 
   async function fetchProfile(userId: string) {
-    // We import getUserProfile dynamically or just define a quick fetch query here
-    // to avoid circular dependencies if any.
-    // simpler to just call supabase directly here for now to ensure this component is self-contained
     const { data } = await supabase
       .from('user_profiles')
       .select('*')
@@ -74,7 +69,6 @@ export function UserNav() {
   };
 
   if (loading) {
-     // A subtle placeholder or null
      return <div className="h-8 w-8 rounded-full bg-white/20 animate-pulse" />;
   }
 
@@ -110,7 +104,6 @@ export function UserNav() {
           </div>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
-        {/* Future Premium Features */}
         <DropdownMenuGroup>
           <DropdownMenuItem asChild>
             <Link href="/profile" className="cursor-pointer">

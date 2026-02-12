@@ -73,7 +73,6 @@ export default function EfemeridesPage() {
     setSelectedDate(newDate);
   };
 
-  // Calculate days in current selected month
   const daysInMonth = new Date(selectedDate.getFullYear(), selectedDate.getMonth() + 1, 0).getDate();
   const days = Array.from({ length: daysInMonth }, (_, i) => i + 1);
 
@@ -88,7 +87,6 @@ export default function EfemeridesPage() {
         </p>
       </div>
 
-      {/* Compact Date Navigation */}
       <div className="mb-10 flex flex-col items-center gap-4">
         <div className="inline-flex items-center gap-1 bg-card/80 backdrop-blur-sm rounded-full border border-border p-1.5 shadow-lg hover:shadow-xl transition-all duration-300">
           <button
@@ -148,7 +146,6 @@ export default function EfemeridesPage() {
         )}
       </div>
 
-      {/* Efemerides List */}
       {loading && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {[...Array(3)].map((_, i) => (

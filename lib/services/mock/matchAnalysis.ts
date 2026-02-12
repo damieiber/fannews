@@ -2,7 +2,6 @@ import { IMatchAnalysisService, MatchPreviewData, TacticalData } from '../types'
 
 export class MockMatchAnalysisService implements IMatchAnalysisService {
   async getTacticalData(teamId: string): Promise<TacticalData> {
-    // Mock data for River Plate (High possession, right-side bias)
     if (teamId === 'river-plate') {
       return {
         teamId: 'river-plate',
@@ -11,7 +10,7 @@ export class MockMatchAnalysisService implements IMatchAnalysisService {
         attackZones: [
           { zone: 'left', percentage: 30, label: 'Izquierda' },
           { zone: 'center', percentage: 25, label: 'Centro' },
-          { zone: 'right', percentage: 45, label: 'Derecha' }, // Solari/Simón influence
+          { zone: 'right', percentage: 45, label: 'Derecha' },
         ],
         shotStats: {
           total: 15.2,
@@ -22,7 +21,6 @@ export class MockMatchAnalysisService implements IMatchAnalysisService {
       };
     }
     
-    // Mock data for Racing (Balanced, direct)
     return {
       teamId: 'racing',
       teamName: 'Racing Club',

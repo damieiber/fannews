@@ -39,7 +39,6 @@ export default function TeamSelector({
 
   const selectedTeam = teams.find((team) => team.id === value);
 
-  // Separate available and unavailable teams
   const availableTeams = teams.filter(t => t.is_available);
   const unavailableTeams = teams.filter(t => !t.is_available);
 
@@ -63,7 +62,6 @@ export default function TeamSelector({
           <CommandList>
             <CommandEmpty>No se encontró el equipo.</CommandEmpty>
             <CommandGroup heading="Disponibles">
-              {/* Option to clear selection */}
               {value && (
                 <CommandItem
                   value="__clear__"
@@ -101,7 +99,6 @@ export default function TeamSelector({
               ))}
             </CommandGroup>
             
-            {/* Unavailable teams section */}
             {unavailableTeams.length > 0 && (
               <CommandGroup heading="Próximamente">
                 {unavailableTeams.map((team) => (

@@ -23,7 +23,6 @@ export default function Home() {
   useEffect(() => {
     let mounted = true;
 
-    // Fetch news
     fetch('/api/feed')
       .then((r) => r.json())
       .then((data) => {
@@ -31,7 +30,6 @@ export default function Home() {
       })
       .catch(() => setError('No se pudo cargar el feed.'));
 
-    // Fetch today's efemeride
     const today = new Date();
     const month = String(today.getMonth() + 1).padStart(2, '0');
     const day = String(today.getDate()).padStart(2, '0');
@@ -58,11 +56,8 @@ export default function Home() {
     <div className="w-full px-4 sm:px-6 lg:px-8 py-2">
       {error && <p className="text-center text-red-600 bg-red-100 dark:bg-red-900/30 p-4 rounded-lg mb-8">{error}</p>}
 
-      {/* Main Grid Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Left Column - News */}
         <div className="lg:col-span-2 space-y-10">
-          {/* Featured Article */}
           {featuredArticle && (
             <section>
               <h2 className="text-2xl font-black text-foreground mb-6 uppercase tracking-tighter border-l-4 border-primary pl-3">
@@ -108,7 +103,6 @@ export default function Home() {
             </section>
           )}
 
-          {/* Preview Articles */}
           {previewArticles.length > 0 && (
             <section>
               <Link href="/feed">
@@ -145,7 +139,6 @@ export default function Home() {
             </section>
           )}
 
-          {/* Loading State */}
           {!items && !error && (
             <div className="space-y-10">
               <div className="rounded-xl border border-border p-0 overflow-hidden animate-pulse bg-card h-96">
@@ -155,7 +148,6 @@ export default function Home() {
           )}
         </div>
 
-        {/* Right Column - Efemerides */}
         <div className="lg:col-span-1">
           <Link href="/efemerides">
             <h2 className="text-2xl font-black text-foreground mb-6 uppercase tracking-tighter border-l-4 border-primary pl-3 hover:text-primary transition-colors cursor-pointer">

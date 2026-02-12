@@ -8,7 +8,7 @@ const supabase = createClient(supabaseUrl, supabaseKey);
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
-    const dateParam = searchParams.get('date'); // Format: "MM-DD"
+    const dateParam = searchParams.get('date');
 
     let query = supabase.from('efemerides').select('*');
 
@@ -16,7 +16,6 @@ export async function GET(request: Request) {
       query = query.eq('date', dateParam);
     }
 
-    // Sort by year descending by default
     query = query.order('year', { ascending: false });
 
     const { data: efemerides, error } = await query;

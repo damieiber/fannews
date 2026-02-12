@@ -19,7 +19,6 @@ export function SquadLoadMap({ players }: SquadLoadMapProps) {
     return <BatteryWarning className="w-4 h-4 text-red-500" />;
   };
 
-  // Group by position
   const grouped = {
     DEF: players.filter(p => p.position === 'DEF'),
     MID: players.filter(p => p.position === 'MID'),

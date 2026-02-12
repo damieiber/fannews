@@ -83,7 +83,6 @@ function FeedContent() {
         </p>
       </div>
 
-      {/* Skeleton Loader */}
       {!items && !error && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {[...Array(6)].map((_, i) => (
@@ -114,7 +113,6 @@ function FeedContent() {
         </div>
       )}
 
-      {/* News Grid */}
       {items && items.length > 0 && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {items.map((item) => renderNewsCard(item as GroupedNewsItem))}

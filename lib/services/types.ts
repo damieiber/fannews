@@ -16,7 +16,7 @@ export interface TacticalData {
   teamName: string;
   attackZones: ZoneStats[];
   shotStats: ShotStats;
-  possession: number; // Average possession in last 5 games
+  possession: number;
 }
 
 export interface SetPieceStats {
@@ -37,7 +37,7 @@ export interface SetPieceStats {
 
 export interface MatchRisk {
   level: 'low' | 'medium' | 'high';
-  score: number; // 0-100
+  score: number;
   factors: string[];
 }
 
@@ -80,13 +80,11 @@ export interface IMatchAnalysisService {
   getTacticalData(teamId: string): Promise<TacticalData>;
 }
 
-// --- Phase 2: Squad Management ---
-
 export interface PlayerForm {
   id: string;
   name: string;
   position: string;
-  rating: number; // Average rating last 5 games
+  rating: number;
   trend: 'up' | 'down' | 'stable';
   avatarUrl?: string;
 }
@@ -95,7 +93,7 @@ export interface PlayerLoad {
   id: string;
   name: string;
   position: 'GK' | 'DEF' | 'MID' | 'FWD';
-  minutesPlayed: number; // Last 5 games
+  minutesPlayed: number;
   status: 'optimal' | 'warning' | 'overload';
   avatarUrl?: string;
 }
@@ -104,10 +102,10 @@ export interface TransferImpact {
   id: string;
   name: string;
   fromTeam: string;
-  toTeam: string; // Usually 'River Plate'
+  toTeam: string;
   type: 'arrival' | 'departure';
   impactScore: 'high' | 'medium' | 'low';
-  analysis: string; // Short factual analysis
+  analysis: string;
   date: string;
 }
 
@@ -121,16 +119,16 @@ export interface LoanPlayer {
     assists: number;
     rating: number;
   };
-  highlight: boolean; // If they had a standout performance
+  highlight: boolean;
   summary: string;
 }
 
 export interface YouthProspect {
   id: string;
   name: string;
-  category: string; // e.g., "Reserva", "4ta División"
+  category: string;
   position: string;
-  stats: string; // e.g., "2 Goles vs Boca"
+  stats: string;
   description: string;
   imageUrl?: string;
 }
@@ -142,8 +140,6 @@ export interface ISquadService {
   getLoanWatch(): Promise<LoanPlayer[]>;
   getYouthProspect(): Promise<YouthProspect>;
 }
-
-// --- Phase 3: Club Context ---
 
 export interface OddsOption {
   provider: string;

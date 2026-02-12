@@ -78,8 +78,6 @@ Noticias de River Plate | Bolavip Argentina  Es tendencia:  Defensa – Boca Riv
       console.error('Error processing HTML:', error);
     }
   }
-
-  console.log(JSON.stringify(allNews, null, 2));
 }
 
 run();

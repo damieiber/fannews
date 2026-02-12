@@ -21,7 +21,6 @@ export async function GET(request: Request) {
             try {
               cookieStore.set({ name, value, ...options });
             } catch (error) {
-              // Handle cookie setting errors (e.g., in Server Components)
               console.error('Error setting cookie:', error);
             }
           },
@@ -39,7 +38,7 @@ export async function GET(request: Request) {
     const { error } = await supabase.auth.exchangeCodeForSession(code);
     
     if (!error) {
-      console.log('✅ Auth successful, redirecting to:', next);
+
       return NextResponse.redirect(`${origin}${next}`);
     }
     
@@ -48,6 +47,5 @@ export async function GET(request: Request) {
     console.error('❌ No code provided in auth callback');
   }
 
-  // return the user to an error page with instructions
   return NextResponse.redirect(`${origin}/auth/auth-code-error`);
 }

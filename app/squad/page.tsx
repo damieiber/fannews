@@ -24,22 +24,16 @@ export default async function SquadPage() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {/* Column 1: Performance & Load */}
         <div className="space-y-6">
           <PlayerFormList players={topPlayers} />
           <SquadLoadMap players={squadLoad} />
         </div>
-
-        {/* Column 2: Market & Youth */}
         <div className="space-y-6">
           <TransferImpactCard transfers={transfers} />
           <YouthProspectCard prospect={youthProspect} />
         </div>
-
-        {/* Column 3: Loans & Extra */}
         <div className="space-y-6">
           <LoanWatch players={loanPlayers} />
-          {/* Placeholder for future expansion */}
           <div className="border-2 border-dashed border-border rounded-xl flex items-center justify-center p-8 text-muted-foreground font-medium h-48">
             Próximamente: Estadísticas Históricas
           </div>

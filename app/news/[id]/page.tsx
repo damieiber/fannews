@@ -13,7 +13,6 @@ interface OriginalArticleLink {
 }
 
 export default async function NewsDetail({ params }: { params: { id: string } }) {
-  // In Next.js 15+, `params` is a promise and must be awaited.
   const { id } = await params;
   const article = await getThemedArticleWithOriginals(id);
 
